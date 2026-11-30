@@ -48,7 +48,7 @@
     </n-form>
     <template #action>
       <div class="dialog-footer">
-        <n-button @click="openMore">{{ t('dialogs.fontSettingsDialog.moreSettings') }}</n-button>
+        <n-button @click="handleOpenMore" @pointerup="handleOpenMore">{{ t('dialogs.fontSettingsDialog.moreSettings') }}</n-button>
         <n-button @click="handleCancel" @pointerup="handleCancel">{{ t('dialogs.fontSettingsDialog.cancel') }}</n-button>
         <n-button type="primary" @click="handleConfirm" @pointerup="handleConfirm">{{ t('dialogs.fontSettingsDialog.confirm') }}</n-button>
       </div>
@@ -62,8 +62,7 @@ import { NModal, NForm, NFormItem, NInput, NInputNumber, NButton } from 'naive-u
 import { useI18n } from 'vue-i18n'
 import { useProjectStore } from '@/stores/project'
 import { createDebouncedHandler } from '@/utils/debounce-click'
-import { hasChineseChar } from '@/fontManager/utils'
-import { convertToPinyin } from 'tiny-pinyin'
+import { getSafeEnName, hasChineseChar } from '@/fontManager/utils'
 
 const { t, tm } = useI18n()
 const projectStore = useProjectStore()
@@ -135,42 +134,47 @@ function openMore() {
   visible.value = false
 }
 
+const handleOpenMore = createDebouncedHandler(openMore, 'FontSettingsDialog.openMore')
+
 function _handleCancel() {
   visible.value = false
 }
 
 const handleCancel = createDebouncedHandler(_handleCancel, 'FontSettingsDialog.cancel')
 
-/** 工程名称 → PostScript 名（与 ProjectCreator/font.ts 导出侧净化规则一致） */
-function buildPostScriptName(projectName: string): string {
-  let en = hasChineseChar(projectName) ? convertToPinyin(projectName) : projectName
-  en = en.replace(/[^\x21-\x7E]/g, '').replace(/\s/g, '')
-  if (!en) en = 'Untitled'
-  return (en + '-Regular').slice(0, 63)
+/** 英文名 → PostScript 名（净化到纯 ASCII） */
+function buildPostScriptName(enName: string): string {
+  const en = enName.replace(/[^\x21-\x7E]/g, '').replace(/\s/g, '')
+  return ((en || 'Untitled') + '-Regular').slice(0, 63)
 }
 
 /**
  * 单向联动：工程名称 → name 表 default 条目（nameID 1/4/6）。
  * 仅同步 default 条目（用户手工新增/编辑的非 default 条目不受影响）；
  * 反向（修改 name 表 → 工程名称）不联动。
+ * 英文名优先复用 name 表中已维护的 ASCII 英文族名；拼音转换在 WKWebView
+ * 中可能漏字，含中文即视为失败并走 charcode 兜底（见 getSafeEnName）。
  */
 function syncNameTableWithProjectName(
   entries: unknown[] | undefined,
   projectName: string,
 ): unknown[] {
   if (!Array.isArray(entries)) return entries ?? []
-  // 英文记录（0x409 等）同步拼音/ASCII 名（与 font.ts 导出侧同步规则一致）
-  const enName = hasChineseChar(projectName) ? convertToPinyin(projectName) : projectName
+  const storedEn = (entries as any[]).find((e: any) => e?.nameID === 1
+    && e?.langID !== 0x804 && typeof e?.value === 'string'
+    && e.value.trim() && !hasChineseChar(e.value))?.value?.trim()
+  const enName = getSafeEnName(projectName, storedEn)
   return entries.map((entry: any) => {
     if (!entry || entry.default !== true) return entry
     const familyValue = entry.langID === 0x804 ? projectName : enName
     if (entry.nameID === 1) return { ...entry, value: familyValue }
-    // nameID 3（uniqueID）与 nameID 4（fullName）同格式：族名 + 样式名
-    if (entry.nameID === 3 || entry.nameID === 4) {
+    // nameID 3（uniqueID）与字库名称一致；nameID 4（fullName）为族名 + 样式名
+    if (entry.nameID === 3) return { ...entry, value: familyValue }
+    if (entry.nameID === 4) {
       const suffix = entry.langID === 0x804 ? ' 常规体' : ' Regular'
       return { ...entry, value: familyValue + suffix }
     }
-    if (entry.nameID === 6) return { ...entry, value: buildPostScriptName(projectName) }
+    if (entry.nameID === 6) return { ...entry, value: buildPostScriptName(enName) }
     return entry
   })
 }

@@ -12,6 +12,22 @@ import { nextTick } from 'vue'
 import { isTauri } from './env'
 
 /**
+ * 同步提交当前聚焦 input 的内容到响应式模型。
+ *
+ * naive-ui 的 n-input-number 只在 blur 时才把输入框内容写回 v-model；
+ * Tauri/WKWebView 下「输入完直接点按钮」时 blur 与 click 的时序不可靠，
+ * 未 blur 的输入框内容不会进入模型，确认保存时拿到的是旧值。
+ * 在确认处理函数开头主动 blur 一次：blur 事件同步触发 naive-ui 的提交逻辑，
+ * 保证读到的模型值就是输入框里显示的内容（无焦点时是安全的空操作）。
+ */
+export function commitActiveInput(): void {
+  const activeElement = document.activeElement as HTMLElement | null
+  if (activeElement && typeof activeElement.blur === 'function') {
+    activeElement.blur()
+  }
+}
+
+/**
  * 确保当前活动的 input 元素失去焦点，并等待响应式更新完成
  * 这应该在按钮点击处理函数的开始处调用
  * 

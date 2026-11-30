@@ -37,6 +37,12 @@ export interface NameTableEntry {
   langID: number
   value: string
   default?: boolean
+  /**
+   * 是否允许删除：在加载/创建时按「非默认条目且非生产企业(nameID 8)」判定一次，
+   * 之后不再变化。编辑默认条目会把 default 清掉（避免联动覆盖用户值），
+   * 但 removable 保持 false，删除按钮不会因编辑而出现。
+   */
+  removable?: boolean
 }
 
 export function createDefaultNameEntry(): NameTableEntry {
@@ -48,6 +54,7 @@ export function createDefaultNameEntry(): NameTableEntry {
     langID: 0x804,
     value: '',
     default: false,
+    removable: true,
   }
 }
 
@@ -83,6 +90,7 @@ export function normalizeNameEntry(entry: Record<string, unknown>): NameTableEnt
     langID: Number(entry.langID) ?? 0x804,
     value: String(entry.value ?? ''),
     default: Boolean(entry.default),
+    removable: nameID !== 8 && !Boolean(entry.default),
   }
 }
 

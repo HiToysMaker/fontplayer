@@ -9,7 +9,15 @@
     @update:show="(v: boolean) => emit('update:show', v)"
   >
     <n-config-provider :theme-overrides="tabsThemeOverrides">
-      <n-tabs type="line" placement="left" class="font-settings-tabs" style="height: 460px">
+      <n-tabs
+        type="line"
+        placement="left"
+        class="font-settings-tabs"
+        style="height: 460px"
+        :value="activeTab"
+        @update:value="onTabActivated"
+        @pointerup="onTabPointerUp"
+      >
         <n-tab-pane name="head" tab="head">
           <HeadTab :data="tables.head" />
         </n-tab-pane>
@@ -38,10 +46,11 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { NConfigProvider, NModal, NTabs, NTabPane, NButton } from 'naive-ui'
+import { NConfigProvider, NModal, NTabs, NTabPane, NButton, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { getCSSVariable } from '@/utils/theme'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { commitActiveInput } from '@/utils/tauri-input-fix'
 import { useProjectStore } from '@/stores/project'
 import * as R from 'ramda'
 import HeadTab from './fontSettings/HeadTab.vue'
@@ -61,6 +70,7 @@ import {
 
 const { t, tm } = useI18n()
 const projectStore = useProjectStore()
+const message = useMessage()
 
 const props = defineProps<{
   show: boolean
@@ -97,6 +107,33 @@ const tables = ref<{
   os2: defaultOs2(),
   post: defaultPost(),
 })
+
+const activeTab = ref('head')
+
+/**
+ * WKWebView 下 input 聚焦时首次点击 tab 的 click 会被 blur 吞掉（要点两次）。
+ * pointer 事件不受影响：在 pointerup 里直接从 tab 元素 data-name 取目标 tab
+ * 立即切换；先提交聚焦 input 的内容（未 blur 的 n-input-number 值不进模型，
+ * 切换 pane 卸载后内容会丢失）。随后的 native click / 全局补发 click 只会
+ * 设置同名 tab，重复激活是空操作。
+ */
+function onTabPointerUp(e: PointerEvent) {
+  if (e.button !== 0) return
+  const target = e.target as HTMLElement | null
+  const tabEl = target?.closest?.('[data-name]') as HTMLElement | null
+  if (!tabEl) return
+  if (tabEl.getAttribute('data-disabled') !== null) return
+  const name = tabEl.getAttribute('data-name')
+  if (!name) return
+  // 确认点到 tab 才切换：先提交聚焦 input 的内容（未 blur 的 n-input-number
+  // 值不进模型，pane 卸载后内容会丢失），再立即切到目标 tab
+  commitActiveInput()
+  activeTab.value = name
+}
+
+function onTabActivated(name: string) {
+  activeTab.value = name
+}
 
 function loadTables() {
   const file = selectedFile.value
@@ -143,6 +180,30 @@ const handleCancel = createDebouncedHandler(_handleCancel, 'FontSettingsMoreDial
 function _handleConfirm() {
   const file = selectedFile.value
   if (!file) return
+
+  // 输入完直接点按钮时，聚焦的 n-input-number 可能还未 blur，内容没写入模型；
+  // 主动 blur 一次让 naive-ui 同步提交，再读取 tables（无焦点时是空操作）
+  commitActiveInput()
+
+  // 表版本号格式为 uint16，校验不合规内容并提示（不关闭对话框）
+  const versionFields: Array<['head' | 'hhea', 'majorVersion' | 'minorVersion']> = [
+    ['head', 'majorVersion'],
+    ['head', 'minorVersion'],
+    ['hhea', 'majorVersion'],
+    ['hhea', 'minorVersion'],
+  ]
+  const invalidFields: string[] = []
+  for (const [table, field] of versionFields) {
+    const value = tables.value[table][field]
+    if (!Number.isInteger(value) || value < 0 || value > 0xffff) {
+      invalidFields.push(`${table}.${field}`)
+    }
+  }
+  if (invalidFields.length > 0) {
+    message.warning(t('dialogs.fontSettingsDialog.invalidVersion', { field: invalidFields.join(', ') }))
+    return
+  }
+
   const current = file.fontSettings || {}
   projectStore.updateFile(file.uuid, {
     fontSettings: {

@@ -1,3 +1,7 @@
+import { convertToPinyin } from 'tiny-pinyin'
+import { pinyin as pinyinPro } from 'pinyin-pro'
+import { isTauri } from '@/utils/env'
+
 const getTag = (data: DataView, offset: number) => {
 	const tagArr: Array<number> = []
 	let tagStr: string = ''
@@ -166,6 +170,44 @@ const isChineseChar = (char) => {
 	return /^[\u4E00-\u9FFF]$/.test(char);
 }
 
+/**
+ * 中文 → 无调拼音串。
+ * tiny-pinyin 依赖 Intl.Collator(zh-CN) 对字典做二分查找，在 Tauri WKWebView
+ * （Safari ICU）中排序与字典不一致时会漏字（如「字」「验」被原样返回），
+ * 桌面端改用纯字典查找的 pinyin-pro（跨环境行为一致）；web 端保留 tiny-pinyin。
+ */
+const toPinyin = (name: string): string => {
+	if (isTauri()) {
+		return (pinyinPro(name, { toneType: 'none', type: 'array' }) as string[]).join('').toUpperCase()
+	}
+	return convertToPinyin(name)
+}
+
+/**
+ * 中文名 → 安全 ASCII 英文名。
+ * 优先级：① 已维护的英文名（如 name 表 nameID 1 英文条目）② 拼音转换
+ * （转换结果含中文即视为失败弃用）③ 非 ASCII 字符转 charcode 的硬托底
+ * （保证永远返回纯 ASCII）。
+ */
+const getSafeEnName = (chineseName: string, storedEnName?: string): string => {
+	const stored = (storedEnName || '').trim()
+	if (stored && !hasChineseChar(stored)) {
+		return stored
+	}
+	if (hasChineseChar(chineseName)) {
+		const pinyin = toPinyin(chineseName)
+		if (!hasChineseChar(pinyin)) {
+			return pinyin
+		}
+	}
+	let fallback = ''
+	for (let i = 0; i < chineseName.length; i++) {
+		const charcode = chineseName[i].charCodeAt(0)
+		fallback += (charcode >= 0x21 && charcode <= 0x7E) ? chineseName[i] : `${charcode}`
+	}
+	return fallback
+}
+
 export {
 	getTag,
 	getVersion,
@@ -173,4 +215,6 @@ export {
 	computeCheckSum,
 	hasChineseChar,
 	isChineseChar,
+	getSafeEnName,
+	toPinyin,
 }

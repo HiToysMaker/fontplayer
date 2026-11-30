@@ -33,7 +33,7 @@
             @update:value="() => onEntryEdited(item)"
           />
           <n-button
-            v-if="!item.default && item.nameID !== 8"
+            v-if="item.removable"
             type="error"
             quaternary
             size="small"
@@ -99,8 +99,8 @@ function addItem() {
 
 function removeItem(index: number) {
   const item = props.data[index]
-  // 生产企业（nameID 8）不可删除（可修改值）
-  if (!item?.default && item.nameID !== 8) {
+  // 仅用户新增条目（removable）可删除；默认条目与生产企业（nameID 8）不可删
+  if (item?.removable) {
     props.data.splice(index, 1)
   }
 }
@@ -108,7 +108,8 @@ function removeItem(index: number) {
 /**
  * 用户编辑默认条目时清除 default 标记：
  * default: true 的条目会被「工程名称 → name 表」联动同步覆盖，
- * 编辑后转为用户自定义条目，导出时保留用户设置的值
+ * 编辑后转为用户自定义条目，导出时保留用户设置的值。
+ * 注意：removable 在加载/创建时已固定，编辑不会让它变成可删除。
  */
 function onEntryEdited(item: NameTableEntry) {
   if (item.default) {

@@ -17,10 +17,9 @@ import { create as createFontData, parse as parseFontData } from './tables/sfnt'
 import { createTable as createCmapTable } from './tables/cmap'
 import { createTable as createNameTable, nameTableNames, createTable2 as createNameTable2 } from './tables/name'
 import { createTable as createCffTable } from './tables/cff'
-import { computeCheckSum, hasChineseChar, isChineseChar } from './utils'
+import { computeCheckSum, getSafeEnName, hasChineseChar, isChineseChar, toPinyin } from './utils'
 import JSZip from 'jszip'
 import { saveAs } from 'file-saver'
-import { convertToPinyin } from 'tiny-pinyin'
 import { encoder } from './encode'
 import { loaded, total, loading } from './utils/loading'
 import { incrementProgress, reserveProgressBudget, setProgressMessage, yieldToEventLoop } from './utils/progress'
@@ -175,19 +174,14 @@ const parseFont = (buffer: ArrayBuffer) => {
  * @returns font object
  */
 const createFont = async (characters: Array<ICharacter>, options: IOption) => {
-	let enName = ''
-	for(let i = 0; i < options.familyName.length; i++) {
-		const charcode = options.familyName[i].charCodeAt(0)
-		if (!(charcode >= 0x21 && charcode <= 0x7E)) {
-			enName += `${charcode}`
-		} else {
-			enName += `${options.familyName[i]}`
-		}
-	}
-
-	if (hasChineseChar(options.familyName)) {
-		enName = convertToPinyin(options.familyName)
-	}
+	// 英文名：优先取工程 name 表已维护的英文族名（ASCII 干净值），
+	// 缺失时拼音转换（WKWebView 中 tiny-pinyin 可能漏字，含中文即失败），
+	// 再兜底为非 ASCII 转 charcode。见 getSafeEnName。
+	const storedEnFamily = (options.tables?.name as any[])
+		?.find((e: any) => e?.nameID === 1 && e?.langID !== 0x804
+			&& typeof e?.value === 'string' && e.value.trim()
+			&& !hasChineseChar(e.value))?.value?.trim()
+	const enName = getSafeEnName(options.familyName, storedEnFamily)
 
 	const fontNames = {
 		fontFamily: {
@@ -253,7 +247,7 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	for (let i = 0; i < name_keys.length; i++) {
 		const enName = fontNames[name_keys[i]].en
 		if (hasChineseChar(enName)) {
-			fontNames[name_keys[i]].en = convertToPinyin(enName)
+			fontNames[name_keys[i]].en = toPinyin(enName)
 		}
 	}
 
@@ -413,9 +407,9 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	// 定义head表
 	// define head table
 	const headTable = {
-		majorVersion: _headTable.majorVersion || 0x0001,
-		minorVersion: _headTable.minorVersion || 0x0000,
-		fontRevision: _headTable.fontRevision || 0x00010000,
+		majorVersion: _headTable.majorVersion ?? 0x0001,
+		minorVersion: _headTable.minorVersion ?? 0x0000,
+		fontRevision: _headTable.fontRevision ?? 0x00010000,
 		checkSumAdjustment: 0,
 		magicNumber: 0x5F0F3CF5,
 		flags: _headTable.flags ? convertToFlags(_headTable.flags) : 3,
@@ -428,8 +422,8 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 		xMax: Number.isFinite(globals.xMax) ? globals.xMax : 1000,
 		yMax: Number.isFinite(globals.yMax) ? globals.yMax : 800,
 		macStyle: _headTable.macStyle ? convertToMacStyle(_headTable.macStyle) : 0,
-		lowestRecPPEM: _headTable.lowestRecPPEM || 7,
-		fontDirectionHint: _headTable.fontDirectionHint || 2,
+		lowestRecPPEM: _headTable.lowestRecPPEM ?? 7,
+		fontDirectionHint: _headTable.fontDirectionHint ?? 2,
 		indexToLocFormat: 0,
 		glyphDataFormat: 0,
 	}
@@ -439,8 +433,8 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	// 定义hhea表
 	// define hhea table
 	const hheaTable = {
-		majorVersion: _hheaTable.majorVersion || 0x0001,
-		minorVersion: _hheaTable.minorVersion || 0x0000,
+		majorVersion: _hheaTable.majorVersion ?? 0x0001,
+		minorVersion: _hheaTable.minorVersion ?? 0x0000,
 		ascender: options.ascender,
 		descender: options.descender,
 		lineGap: _hheaTable.lineGap || 0,
@@ -600,7 +594,7 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	const sanitizePostScriptName = (value: string): string => {
 		let out = value ?? ''
 		if (hasChineseChar(out)) {
-			out = convertToPinyin(out)
+			out = toPinyin(out)
 		}
 		out = out.replace(/[^\x21-\x7E]/g, '')
 		if (!out) out = 'Untitled-Regular'
@@ -638,9 +632,10 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	//const nameTable = createNameTable(names, languageTags)
 	
 	// 如果是可变字体，需要传入variants信息以添加axis names
-	// 名称类条目（nameID 1/3/4/6）一律按工程名自动重新生成，不依赖 name 表中的历史值：
+	// 名称类条目（nameID 1/4/6）一律按工程名自动重新生成，不依赖 name 表中的历史值：
 	// 历史工程改名（如 字玩标准黑体 → 字玩实验黑体）只会同步部分条目，残留的旧拼音名
 	// （如 ZIWANBIAOZHUNHEITI）与手工编辑产生的乱码值会原样进入导出字库。
+	// nameID 3（uniqueID）例外：默认条目跟随字库名称，用户修改过的条目保留用户值。
 	let nameTableEntries = options.tables?.name
 	if (nameTableEntries && options.familyName) {
 		const postScriptValue = sanitizePostScriptName(`${enName}-${options.styleName || 'Regular'}`)
@@ -653,13 +648,26 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 			// （如 测试111 → CESHI111），避免英文记录出现中文名
 			const familyValue = entry.langID === 0x804 ? options.familyName : enName
 			if (entry.nameID === 1) return { ...entry, value: familyValue }
-			// nameID 3（uniqueID）与 nameID 4（fullName）同格式：族名 + 样式名
-			if (entry.nameID === 3 || entry.nameID === 4) {
+			// nameID 3（uniqueID）：默认条目与字库名称一致；用户修改过的条目
+			// （编辑时 default 已清除）保留用户设置的值
+			if (entry.nameID === 3) {
+				if (entry.default !== true) return entry
+				return { ...entry, value: familyValue }
+			}
+			// nameID 4（fullName）：族名 + 样式名
+			if (entry.nameID === 4) {
 				const suffix = entry.langID === 0x804 ? ' 常规体' : ' Regular'
 				return { ...entry, value: familyValue + suffix }
 			}
 			return entry
 		})
+		// uniqueID（nameID 3）缺失时补默认条目（中英，与字库名称一致）
+		if (!nameTableEntries.some((entry: any) => entry.nameID === 3)) {
+			nameTableEntries.push(
+				{ nameID: 3, nameLabel: 'uniqueID', platformID: 3, encodingID: 1, langID: 0x804, value: options.familyName, default: true },
+				{ nameID: 3, nameLabel: 'uniqueID', platformID: 3, encodingID: 1, langID: 0x409, value: enName, default: true },
+			)
+		}
 		// 生产企业（nameID 8）默认值：name 表中缺失时自动补入（中英），
 		// 用户已设置时不覆盖、不重复添加
 		if (!nameTableEntries.some((entry: any) => entry.nameID === 8)) {

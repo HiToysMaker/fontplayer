@@ -100,20 +100,6 @@ export class ProjectLoader {
     if (typeof rt === 'string') f.tag = rt
   }
 
-  /** 打开工程时确保生产企业（nameID 8）默认条目存在：缺失时补入（中英），已有（含用户修改值）不覆盖 */
-  private ensureManufacturerNameEntries(data: any): void {
-    const name = data?.file?.fontSettings?.tables?.name
-    if (!Array.isArray(name)) return
-    if (name.some((e: any) => e?.nameID === 8)) return
-    name.push(
-      { nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x804, value: '字玩', default: true },
-      { nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x409, value: 'fontplayer', default: true },
-    )
-    if (import.meta.env.DEV) {
-      console.log('[ProjectLoader] 已为工程 name 表补入默认生产企业条目（nameID 8）')
-    }
-  }
-
   /**
    * 字符已写入 IDB 后补全 decomposition 数据。
    * 在需要此逻辑的 tag（DECOMPOSITION_TAGS）下自动触发。
@@ -223,7 +209,6 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      this.ensureManufacturerNameEntries(data)
       const projectTag = typeof data.file?.tag === 'string' ? data.file.tag : undefined
 
       // MARK 临时脚本
@@ -358,7 +343,6 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      this.ensureManufacturerNameEntries(data)
 
       store.loadingTotal = this.calculateTotal(data)
       store.loadingProgress = 0
@@ -462,7 +446,6 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      this.ensureManufacturerNameEntries(data)
 
       store.loadingTotal = this.calculateTotal(data)
       store.loadingProgress = 0

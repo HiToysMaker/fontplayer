@@ -7,8 +7,7 @@ import type { IFile, IFontSettings } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { useProjectStore } from '@/stores/project'
 import { loadDecompositionData } from '@/features/decomposition/processing'
-import { hasChineseChar } from '@/fontManager/utils'
-import { convertToPinyin } from 'tiny-pinyin'
+import { getSafeEnName } from '@/fontManager/utils'
 import { createDefaultManufacturerEntries } from '@/ui/dialogs/fontSettings/types'
 
 /** Name table entry shape for fontSettings.tables.name (matches FontSettingsMoreDialog) */
@@ -23,10 +22,7 @@ interface NameTableEntry {
 }
 
 function getEnName(name: string): string {
-  if (hasChineseChar(name)) {
-    return convertToPinyin(name)
-  }
-  return name
+  return getSafeEnName(name)
 }
 
 /**
@@ -37,9 +33,11 @@ function createDefaultNameTable(fontName: string): NameTableEntry[] {
   const postScriptValue = (enName + '-Regular').replace(/\s/g, '').slice(0, 63)
   return [
     { nameID: 1, nameLabel: 'fontFamily', platformID: 3, encodingID: 1, langID: 0x804, value: fontName, default: true },
-    { nameID: 1, nameLabel: 'fontFamily', platformID: 3, encodingID: 1, langID: 0x409, value: fontName, default: true },
+    { nameID: 1, nameLabel: 'fontFamily', platformID: 3, encodingID: 1, langID: 0x409, value: enName, default: true },
     { nameID: 2, nameLabel: 'fontSubfamily', platformID: 3, encodingID: 1, langID: 0x804, value: '常规体', default: true },
     { nameID: 2, nameLabel: 'fontSubfamily', platformID: 3, encodingID: 1, langID: 0x409, value: 'Regular', default: true },
+    { nameID: 3, nameLabel: 'uniqueID', platformID: 3, encodingID: 1, langID: 0x804, value: fontName, default: true },
+    { nameID: 3, nameLabel: 'uniqueID', platformID: 3, encodingID: 1, langID: 0x409, value: enName, default: true },
     { nameID: 4, nameLabel: 'fullName', platformID: 3, encodingID: 1, langID: 0x804, value: fontName + ' 常规体', default: true },
     { nameID: 4, nameLabel: 'fullName', platformID: 3, encodingID: 1, langID: 0x409, value: fontName + ' Regular', default: true },
     { nameID: 5, nameLabel: 'version', platformID: 3, encodingID: 1, langID: 0x804, value: 'Version 1.0', default: true },

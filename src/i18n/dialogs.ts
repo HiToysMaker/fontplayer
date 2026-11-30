@@ -365,6 +365,7 @@ const dialogs = {
 			addItem: '添加',
 			delete: '删除',
 			moreSettings: '更多设置',
+			invalidVersion: '{field} 必须是 0-65535 之间的整数',
 		},
 		preferenceDialog: {
 			title: '偏好设置',
@@ -850,6 +851,7 @@ const dialogs = {
 			addItem: 'Add Item',
 			delete: 'Delete',
 			moreSettings: 'More Settings',
+			invalidVersion: '{field} must be an integer between 0 and 65535',
 		},
 		preferenceDialog: {
 			title: 'Preference',

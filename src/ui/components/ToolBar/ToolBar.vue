@@ -603,6 +603,9 @@ const handleToList = createDebouncedHandler(_handleToList, 'ToolBar.handleToList
   align-items: center;
   justify-content: center;
   flex: 0 0 100px;
+  /* 图标字形内部自带左侧留白，视觉上左边空隙大于右边；
+     固定宽度内压缩右 padding 使「图标+文本」整体左移约 4px（不依赖文案长度） */
+  padding-right: 8px;
   color: var(--primary-5);
   cursor: pointer;
   background-color: var(--primary-0);

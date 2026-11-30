@@ -74,7 +74,7 @@ import { useI18n } from 'vue-i18n'
 import { projectCreator } from '@/features/editor/services/ProjectCreator'
 import type { ProjectConfig } from '@/features/editor/services/ProjectCreator'
 import { isTauri } from '@/utils/env'
-import { ensureInputBlur } from '@/utils/tauri-input-fix'
+import { ensureInputBlur, commitActiveInput } from '@/utils/tauri-input-fix'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 
 const { t } = useI18n()
@@ -130,6 +130,10 @@ const _handleConfirm = async () => {
   //   // 额外等待一小段时间，确保验证完成
   //   await new Promise(resolve => setTimeout(resolve, 50))
   // }
+
+  // 输入完直接点按钮时，聚焦的 n-input-number（unitsPerEm/ascender/descender）
+  // 可能还未 blur，内容没写入模型；主动 blur 一次让 naive-ui 同步提交
+  commitActiveInput()
 
   nameInputRef.value.blur()
 
