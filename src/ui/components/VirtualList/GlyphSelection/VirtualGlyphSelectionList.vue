@@ -448,7 +448,8 @@ watch(
   right: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, 86px);
-  justify-content: flex-start;
+  /* 居中排列：滚动条占宽导致列数余量变化时（3~23px），余量左右均分，避免全部堆在右侧 */
+  justify-content: center;
   row-gap: 8px;
   column-gap: 8px;
   padding: 8px 12px 8px 12px;

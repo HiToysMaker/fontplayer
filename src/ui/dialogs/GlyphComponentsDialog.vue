@@ -4,7 +4,7 @@
     preset="dialog"
     :title="isStylePickMode || isSingleReplaceMode ? t('panels.advancedEditPanel.strokeStyleReplace.title') : t('dialogs.glyphComponentDialog.title')"
     class="glyph-components-dialog"
-    :style="{ width: '805px', height: '560px' }"
+    :style="{ width: '825px', height: '560px' }"
     :mask-closable="true"
     @update:show="(v: boolean) => emit('update:show', v)"
   >
