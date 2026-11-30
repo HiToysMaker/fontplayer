@@ -9,6 +9,7 @@ import { useProjectStore } from '@/stores/project'
 import { loadDecompositionData } from '@/features/decomposition/processing'
 import { hasChineseChar } from '@/fontManager/utils'
 import { convertToPinyin } from 'tiny-pinyin'
+import { createDefaultManufacturerEntries } from '@/ui/dialogs/fontSettings/types'
 
 /** Name table entry shape for fontSettings.tables.name (matches FontSettingsMoreDialog) */
 interface NameTableEntry {
@@ -45,6 +46,8 @@ function createDefaultNameTable(fontName: string): NameTableEntry[] {
     { nameID: 5, nameLabel: 'version', platformID: 3, encodingID: 1, langID: 0x409, value: 'Version 1.0', default: true },
     { nameID: 6, nameLabel: 'postScriptName', platformID: 3, encodingID: 1, langID: 0x804, value: postScriptValue, default: true },
     { nameID: 6, nameLabel: 'postScriptName', platformID: 3, encodingID: 1, langID: 0x409, value: postScriptValue, default: true },
+    // 生产企业默认值（用户可在「更多设置」中修改，导出时不覆盖用户值）
+    ...createDefaultManufacturerEntries(),
   ]
 }
 

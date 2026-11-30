@@ -165,7 +165,8 @@ function syncNameTableWithProjectName(
     if (!entry || entry.default !== true) return entry
     const familyValue = entry.langID === 0x804 ? projectName : enName
     if (entry.nameID === 1) return { ...entry, value: familyValue }
-    if (entry.nameID === 4) {
+    // nameID 3（uniqueID）与 nameID 4（fullName）同格式：族名 + 样式名
+    if (entry.nameID === 3 || entry.nameID === 4) {
       const suffix = entry.langID === 0x804 ? ' 常规体' : ' Regular'
       return { ...entry, value: familyValue + suffix }
     }

@@ -33,7 +33,7 @@
             @update:value="() => onEntryEdited(item)"
           />
           <n-button
-            v-if="!item.default"
+            v-if="!item.default && item.nameID !== 8"
             type="error"
             quaternary
             size="small"
@@ -99,7 +99,8 @@ function addItem() {
 
 function removeItem(index: number) {
   const item = props.data[index]
-  if (!item?.default) {
+  // 生产企业（nameID 8）不可删除（可修改值）
+  if (!item?.default && item.nameID !== 8) {
     props.data.splice(index, 1)
   }
 }

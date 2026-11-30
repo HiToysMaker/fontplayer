@@ -55,6 +55,7 @@ import {
   defaultOs2,
   defaultPost,
   normalizeNameEntry,
+  ensureDefaultManufacturerEntries,
   type NameTableEntry,
 } from './fontSettings/types'
 
@@ -104,6 +105,9 @@ function loadTables() {
     const nameList = Array.isArray(existing.name)
       ? (existing.name as Record<string, unknown>[]).map(normalizeNameEntry)
       : []
+    // 生产企业（nameID 8）缺失时补入默认条目（中英），供用户查看/修改；
+    // 已有条目（含用户自定义值）不覆盖
+    ensureDefaultManufacturerEntries(nameList)
     tables.value = {
       head: R.mergeDeepRight(defaultHead(), existing.head || {}),
       hhea: R.mergeDeepRight(defaultHhea(), existing.hhea || {}),

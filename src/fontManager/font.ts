@@ -638,28 +638,36 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	//const nameTable = createNameTable(names, languageTags)
 	
 	// 如果是可变字体，需要传入variants信息以添加axis names
-	// 同步 familyName 到 tables.name 中的 default 条目，确保字体名更改后导出正确
+	// 名称类条目（nameID 1/3/4/6）一律按工程名自动重新生成，不依赖 name 表中的历史值：
+	// 历史工程改名（如 字玩标准黑体 → 字玩实验黑体）只会同步部分条目，残留的旧拼音名
+	// （如 ZIWANBIAOZHUNHEITI）与手工编辑产生的乱码值会原样进入导出字库。
 	let nameTableEntries = options.tables?.name
 	if (nameTableEntries && options.familyName) {
-		const postScriptValue = enName.replace(/\s/g, '').slice(0, 63) + '-Regular'
+		const postScriptValue = sanitizePostScriptName(`${enName}-${options.styleName || 'Regular'}`)
 		nameTableEntries = nameTableEntries.map((entry: any) => {
-			// nameID 6（PostScript 名）必须 ASCII：无论 default 与否都做净化，
-			// 用户手工录入的中文 PostScript 名会产生非法字体（Windows/fontTools 拒绝）
+			// nameID 6（PostScript 名）必须 ASCII：无条件重新生成
 			if (entry.nameID === 6) {
-				const value = entry.default ? postScriptValue : sanitizePostScriptName(entry.value)
-				return { ...entry, value }
+				return { ...entry, value: postScriptValue }
 			}
-			if (!entry.default) return entry
 			// 中文记录（0x804）用原始工程名；英文记录（0x409 等）用拼音/ASCII 名
 			// （如 测试111 → CESHI111），避免英文记录出现中文名
 			const familyValue = entry.langID === 0x804 ? options.familyName : enName
 			if (entry.nameID === 1) return { ...entry, value: familyValue }
-			if (entry.nameID === 4) {
+			// nameID 3（uniqueID）与 nameID 4（fullName）同格式：族名 + 样式名
+			if (entry.nameID === 3 || entry.nameID === 4) {
 				const suffix = entry.langID === 0x804 ? ' 常规体' : ' Regular'
 				return { ...entry, value: familyValue + suffix }
 			}
 			return entry
 		})
+		// 生产企业（nameID 8）默认值：name 表中缺失时自动补入（中英），
+		// 用户已设置时不覆盖、不重复添加
+		if (!nameTableEntries.some((entry: any) => entry.nameID === 8)) {
+			nameTableEntries.push(
+				{ nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x804, value: '字玩', default: true },
+				{ nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x409, value: 'fontplayer', default: true },
+			)
+		}
 	}
 	const nameTable = nameTableEntries ?
 		createNameTable2(nameTableEntries, options.variants) :

@@ -51,6 +51,27 @@ export function createDefaultNameEntry(): NameTableEntry {
   }
 }
 
+/** 生产企业（nameID 8）默认条目：中文「字玩」、英文「fontplayer」 */
+export function createDefaultManufacturerEntries(): NameTableEntry[] {
+  return [
+    { nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x804, value: '字玩', default: true },
+    { nameID: 8, nameLabel: 'manufacturer', platformID: 3, encodingID: 1, langID: 0x409, value: 'fontplayer', default: true },
+  ]
+}
+
+/**
+ * 确保生产企业（nameID 8）默认条目存在：
+ * - 缺失时补入默认（中英）
+ * - 已有条目（含用户修改过的值）不覆盖、不重复添加
+ * 返回原数组（就地补入）。
+ */
+export function ensureDefaultManufacturerEntries(entries: NameTableEntry[]): NameTableEntry[] {
+  if (!Array.isArray(entries)) return entries
+  if (entries.some((e) => e?.nameID === 8)) return entries
+  entries.push(...createDefaultManufacturerEntries())
+  return entries
+}
+
 export function normalizeNameEntry(entry: Record<string, unknown>): NameTableEntry {
   const rawID = Number(entry.nameID)
   const nameID = rawID >= 0 && rawID < nameTableNames.length ? rawID : 1
