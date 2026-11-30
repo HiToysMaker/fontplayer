@@ -25,7 +25,7 @@ function definitionParameterMap(library: ICustomGlyph[]): Map<string, IParameter
 
 /**
  * 为 components 树中 type==='glyph' 的项补全 Enum 的 options（仅当当前缺失且库中同名/同 uuid 参数有 options）。
- * 递归子字形，保证后续临时脚本（如方圆黑体参数放宽）在整棵树与库同步之后再跑。
+ * 递归子字形，保证后续临时脚本（如实验黑体参数放宽）在整棵树与库同步之后再跑。
  */
 export function hydrateGlyphComponentEnumOptionsFromLibrary(
   components: IComponent[] | undefined,

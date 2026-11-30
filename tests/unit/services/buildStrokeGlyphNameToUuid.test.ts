@@ -11,7 +11,7 @@ function defGlyph(name: string, uuid: string, script: string): ICustomGlyph {
   return {
     uuid, name, type: 'system', components: [], groups: [], orderedList: [],
     selectedComponentsUUIDs: [], view: { zoom: 100, translateX: 0, translateY: 0 },
-    parameters: [], joints: [], script, style: '字玩方圆黑体',
+    parameters: [], joints: [], script, style: '字玩实验黑体',
   }
 }
 

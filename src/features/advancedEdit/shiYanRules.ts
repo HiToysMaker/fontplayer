@@ -1,20 +1,20 @@
 /**
- * 字玩方圆黑体 — 风格规则实现
+ * 字玩实验黑体 — 风格规则实现
  *
  * 每个规则对应一种设计约束。
- * 规则通过 fangYuanStyleRules 注册，在 applyStyleToGlyphParameter 中被调用。
+ * 规则通过 shiYanStyleRules 注册，在 applyStyleToGlyphParameter 中被调用。
  *
  * 添加新规则：
  * 1. 在本文件中实现 StyleRule 对象
- * 2. 在 fangYuanStyleConfig.ts 的 fangYuanStyleRules 数组中注册
- * 3. 如需额外上下文数据，扩展 FangYuanRuleExtra 并在 store 中传入
+ * 2. 在 shiYanStyleConfig.ts 的 shiYanStyleRules 数组中注册
+ * 3. 如需额外上下文数据，扩展 ShiYanRuleExtra 并在 store 中传入
  */
 
 import type { ICharacterFileLite, ICustomGlyph, IGlyphComponent } from '@/core/types'
 import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
-import { fangYuanStyleRules, type StyleRule } from './fangYuanStyleConfig'
+import { shiYanStyleRules, type StyleRule } from './shiYanStyleConfig'
 
 // ========== 类型定义 ==========
 
@@ -33,7 +33,7 @@ export interface ComponentJointData {
 }
 
 /** 传给 StyleRuleContext.extra 的规则上下文数据 */
-export interface FangYuanRuleExtra {
+export interface ShiYanRuleExtra {
   /** 字符中所有组件的关节/辅助线数据 */
   allComponents: ComponentJointData[]
   /** 当前正在检查的组件数据 */
@@ -122,7 +122,7 @@ export function collectCharacterJointData(char: ICharacterFileLite): ComponentJo
       executeGlyphScript(glyph, gc.uuid)
     } catch (e) {
       if (import.meta.env.DEV) {
-        console.warn(`[FangYuanRules] executeGlyphScript failed for ${glyph.name} (${gc.uuid.slice(-8)}):`, e)
+        console.warn(`[ShiYanRules] executeGlyphScript failed for ${glyph.name} (${gc.uuid.slice(-8)}):`, e)
       }
       continue
     }
@@ -130,7 +130,7 @@ export function collectCharacterJointData(char: ICharacterFileLite): ComponentJo
     const instance = instanceManager.getPooledInstance(gc.uuid) as CustomGlyph | undefined
     if (!instance) {
       if (import.meta.env.DEV) {
-        console.warn(`[FangYuanRules] no pooled instance for ${glyph.name} (${gc.uuid.slice(-8)})`)
+        console.warn(`[ShiYanRules] no pooled instance for ${glyph.name} (${gc.uuid.slice(-8)})`)
       }
       continue
     }
@@ -160,7 +160,7 @@ export function collectCharacterJointData(char: ICharacterFileLite): ComponentJo
 
     if (import.meta.env.DEV) {
       console.log(
-        `[FangYuanRules] collected ${glyph.name} ox=${gc.ox} oy=${gc.oy} ` +
+        `[ShiYanRules] collected ${glyph.name} ox=${gc.ox} oy=${gc.oy} ` +
         `joints=[${[...jointMap.keys()].join(',')}] ` +
         `reflines=[${entry.reflines.map((r) => r.name + (r.type ? `(${r.type})` : '')).join(',')}]`,
       )
@@ -170,7 +170,7 @@ export function collectCharacterJointData(char: ICharacterFileLite): ComponentJo
   }
 
   if (import.meta.env.DEV) {
-    console.log(`[FangYuanRules] total collected: ${result.length} components`)
+    console.log(`[ShiYanRules] total collected: ${result.length} components`)
   }
   return result
 }
@@ -195,11 +195,11 @@ export const hengStartVerticalConnectionRule: StyleRule = {
   paramName: '起笔风格',
 
   shouldApply(context) {
-    const extra = context.extra as unknown as FangYuanRuleExtra | undefined
+    const extra = context.extra as unknown as ShiYanRuleExtra | undefined
 
     if (!extra?.allComponents?.length) {
       if (import.meta.env.DEV) {
-        console.log('[FangYuanRules:hengStartVertical] no extra data, allowing')
+        console.log('[ShiYanRules:hengStartVertical] no extra data, allowing')
       }
       return true
     }
@@ -208,7 +208,7 @@ export const hengStartVerticalConnectionRule: StyleRule = {
     const currentData = extra.currentComponent
     if (!currentData) {
       if (import.meta.env.DEV) {
-        console.log(`[FangYuanRules:hengStartVertical] ${context.glyphName}: currentComponent not found, allowing`)
+        console.log(`[ShiYanRules:hengStartVertical] ${context.glyphName}: currentComponent not found, allowing`)
       }
       return true
     }
@@ -216,7 +216,7 @@ export const hengStartVerticalConnectionRule: StyleRule = {
     const startPoint = findHengStartJoint(currentData.joints)
     if (!startPoint) {
       if (import.meta.env.DEV) {
-        console.log(`[FangYuanRules:hengStartVertical] ${context.glyphName}: no heng start joint, allowing`)
+        console.log(`[ShiYanRules:hengStartVertical] ${context.glyphName}: no heng start joint, allowing`)
       }
       return true
     }
@@ -228,7 +228,7 @@ export const hengStartVerticalConnectionRule: StyleRule = {
 
     if (import.meta.env.DEV) {
       console.log(
-        `[FangYuanRules:hengStartVertical] ${context.glyphName}: ` +
+        `[ShiYanRules:hengStartVertical] ${context.glyphName}: ` +
         `startLocal=(${startPoint.x.toFixed(0)},${startPoint.y.toFixed(0)}) ` +
         `compPos=(${currentData.position.x},${currentData.position.y}) ` +
         `absStart=(${absStart.x.toFixed(0)},${absStart.y.toFixed(0)})`,
@@ -249,14 +249,14 @@ export const hengStartVerticalConnectionRule: StyleRule = {
         const dist = pointToSegmentDistance(absStart, absS, absE)
         if (import.meta.env.DEV) {
           console.log(
-            `[FangYuanRules:hengStartVertical] ${context.glyphName} → ${compData.glyphName}.${refline.name}: ` +
+            `[ShiYanRules:hengStartVertical] ${context.glyphName} → ${compData.glyphName}.${refline.name}: ` +
             `dist=${dist.toFixed(1)} threshold=${threshold}`,
           )
         }
         if (dist < threshold) {
           if (import.meta.env.DEV) {
             console.log(
-              `[FangYuanRules:hengStartVertical] ${context.glyphName}: ` +
+              `[ShiYanRules:hengStartVertical] ${context.glyphName}: ` +
               `BLOCKED (connected to ${compData.glyphName}.${refline.name})`,
             )
           }
@@ -266,7 +266,7 @@ export const hengStartVerticalConnectionRule: StyleRule = {
     }
 
     if (import.meta.env.DEV) {
-      console.log(`[FangYuanRules:hengStartVertical] ${context.glyphName}: no connection found, allowing`)
+      console.log(`[ShiYanRules:hengStartVertical] ${context.glyphName}: no connection found, allowing`)
     }
     return true
   },
@@ -278,10 +278,10 @@ export const hengStartVerticalConnectionRule: StyleRule = {
  * 将本模块定义的所有规则注册到全局规则表。
  * 在模块加载时自动执行，确保规则在任何 store 操作前已就绪。
  */
-export function initFangYuanRules(): void {
-  if (fangYuanStyleRules.includes(hengStartVerticalConnectionRule)) return
-  fangYuanStyleRules.push(hengStartVerticalConnectionRule)
+export function initShiYanRules(): void {
+  if (shiYanStyleRules.includes(hengStartVerticalConnectionRule)) return
+  shiYanStyleRules.push(hengStartVerticalConnectionRule)
 }
 
 // 模块加载时自动注册
-initFangYuanRules()
+initShiYanRules()

@@ -41,18 +41,18 @@ import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { collectProjectConstantUsageHitsForUuidsAsync } from '@/features/editor/globalParam/traverseConstantUsages'
 import {
-  FANG_YUAN_STYLE_ITEMS,
+  SHI_YAN_STYLE_ITEMS,
   applyStyleToGlyphParameter,
   getValueParamName,
   VALUE_PARAM_DEFAULTS,
   applyNumericValueToGlyph,
   type StyleItem,
-} from '../features/advancedEdit/fangYuanStyleConfig'
+} from '../features/advancedEdit/shiYanStyleConfig'
 import {
   collectCharacterJointData,
-  initFangYuanRules,
-} from '../features/advancedEdit/fangYuanRules'
-import type { FangYuanRuleExtra } from '../features/advancedEdit/fangYuanRules'
+  initShiYanRules,
+} from '../features/advancedEdit/shiYanRules'
+import type { ShiYanRuleExtra } from '../features/advancedEdit/shiYanRules'
 
 function dispatchForceListRefresh(eventName: string): Promise<void> {
   return Promise.race([
@@ -75,7 +75,7 @@ export const PanelType = {
   Script: 'script',
   /** 笔画替换 + 风格切换 合并后的统一面板 */
   StrokeStyleReplace: 'strokeStyleReplace',
-  FangYuanStyleDesign: 'fangYuanStyleDesign',
+  ShiYanStyleDesign: 'shiYanStyleDesign',
   FreeLayout: 'freeLayout',
 } as const
 
@@ -1105,41 +1105,41 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
     restoreProjectConstantsMap()
   }
 
-  // ========== 字玩方圆黑体专属设计通道 ==========
+  // ========== 字玩实验黑体专属设计通道 ==========
 
   // 注册风格规则（在 store 初始化时调用一次）
-  initFangYuanRules()
+  initShiYanRules()
 
-  const fangYuanStyleItems = ref<StyleItem[]>(FANG_YUAN_STYLE_ITEMS)
-  const fangYuanStyleSelections = ref<Record<string, number>>({})
-  const fangYuanStyleNumericValues = ref<Record<string, number>>({})
+  const shiYanStyleItems = ref<StyleItem[]>(SHI_YAN_STYLE_ITEMS)
+  const shiYanStyleSelections = ref<Record<string, number>>({})
+  const shiYanStyleNumericValues = ref<Record<string, number>>({})
 
   /**
    * 关节/辅助线数据缓存。
    * 数值 slider 变化时关节位置不变，复用缓存避免重复执行脚本。
-   * 风格选择变化时（refreshFangYuanStylePreviews）清空缓存。
+   * 风格选择变化时（refreshShiYanStylePreviews）清空缓存。
    */
-  const fangYuanJointDataCache = new Map<string, ReturnType<typeof collectCharacterJointData>>()
+  const shiYanJointDataCache = new Map<string, ReturnType<typeof collectCharacterJointData>>()
 
-  function initFangYuanStyleSelections() {
+  function initShiYanStyleSelections() {
     const sel: Record<string, number> = {}
     const num: Record<string, number> = {}
-    for (const item of FANG_YUAN_STYLE_ITEMS) {
+    for (const item of SHI_YAN_STYLE_ITEMS) {
       sel[item.label] = 0
       const valueParamName = getValueParamName(item.paramName)
       num[item.label] = VALUE_PARAM_DEFAULTS[valueParamName]?.value ?? 1
     }
-    fangYuanStyleSelections.value = sel
-    fangYuanStyleNumericValues.value = num
+    shiYanStyleSelections.value = sel
+    shiYanStyleNumericValues.value = num
   }
 
   /**
    * 构建规则检查所需的上下文数据（预执行脚本采集关节/辅助线 + 当前组件定位）
    */
-  function buildFangYuanRuleExtra(
+  function buildShiYanRuleExtra(
     allJointData: ReturnType<typeof collectCharacterJointData>,
     compUuid: string,
-  ): FangYuanRuleExtra {
+  ): ShiYanRuleExtra {
     return {
       allComponents: allJointData,
       currentComponent: allJointData.find((d) => d.uuid === compUuid)!,
@@ -1154,28 +1154,28 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
    * 规则检查需要关节/辅助线数据，首次执行时会调用 collectCharacterJointData
    * 并缓存结果。后续 numeric slider 变化时跳过采集，直接复用缓存。
    */
-  function applyFangYuanStylesToCharacterData(
+  function applyShiYanStylesToCharacterData(
     char: ICharacterFileLite,
     charIndex: number,
     options?: { skipJointCollection?: boolean },
   ) {
     const cacheKey = char.uuid
-    const skipCollection = options?.skipJointCollection && fangYuanJointDataCache.has(cacheKey)
+    const skipCollection = options?.skipJointCollection && shiYanJointDataCache.has(cacheKey)
 
     let allJointData: ReturnType<typeof collectCharacterJointData>
     if (skipCollection) {
-      allJointData = fangYuanJointDataCache.get(cacheKey)!
+      allJointData = shiYanJointDataCache.get(cacheKey)!
     } else {
       if (import.meta.env.DEV) {
-        console.log(`[FangYuanStore] collectJointData for charIndex=${charIndex}`)
+        console.log(`[ShiYanStore] collectJointData for charIndex=${charIndex}`)
       }
       allJointData = collectCharacterJointData(char)
-      fangYuanJointDataCache.set(cacheKey, allJointData)
+      shiYanJointDataCache.set(cacheKey, allJointData)
     }
 
-    for (const item of FANG_YUAN_STYLE_ITEMS) {
-      const selectedValue = fangYuanStyleSelections.value[item.label]
-      const numericValue = fangYuanStyleNumericValues.value[item.label]
+    for (const item of SHI_YAN_STYLE_ITEMS) {
+      const selectedValue = shiYanStyleSelections.value[item.label]
+      const numericValue = shiYanStyleNumericValues.value[item.label]
       if (selectedValue === undefined || selectedValue === 0) continue
       const glyphNameSet = new Set(item.glyphNames)
       const valueParamName = getValueParamName(item.paramName)
@@ -1184,7 +1184,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
         const gc = comp as IGlyphComponent
         const glyph = gc.value as ICustomGlyph
         if (!glyphNameSet.has(glyph.name)) continue
-        const extra = buildFangYuanRuleExtra(allJointData, gc.uuid)
+        const extra = buildShiYanRuleExtra(allJointData, gc.uuid)
         applyStyleToGlyphParameter(glyph, item.paramName, selectedValue, charIndex, extra as any)
         if (numericValue !== undefined) {
           applyNumericValueToGlyph(glyph, valueParamName, numericValue)
@@ -1200,12 +1200,12 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
    * 注：规则检查需要关节/辅助线数据，因此在修改参数前先执行一次脚本采集数据。
    * 修改参数后会再次执行脚本以应用新参数值。
    */
-  function applyFangYuanStylesToCharacterWithScripts(char: ICharacterFileLite, charIndex: number) {
+  function applyShiYanStylesToCharacterWithScripts(char: ICharacterFileLite, charIndex: number) {
     const allJointData = collectCharacterJointData(char)
 
-    for (const item of FANG_YUAN_STYLE_ITEMS) {
-      const selectedValue = fangYuanStyleSelections.value[item.label]
-      const numericValue = fangYuanStyleNumericValues.value[item.label]
+    for (const item of SHI_YAN_STYLE_ITEMS) {
+      const selectedValue = shiYanStyleSelections.value[item.label]
+      const numericValue = shiYanStyleNumericValues.value[item.label]
       if (selectedValue === undefined || selectedValue === 0) continue
       const glyphNameSet = new Set(item.glyphNames)
       const valueParamName = getValueParamName(item.paramName)
@@ -1214,7 +1214,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
         const gc = comp as IGlyphComponent
         const glyph = gc.value as ICustomGlyph
         if (!glyphNameSet.has(glyph.name)) continue
-        const extra = buildFangYuanRuleExtra(allJointData, gc.uuid)
+        const extra = buildShiYanRuleExtra(allJointData, gc.uuid)
         applyStyleToGlyphParameter(glyph, item.paramName, selectedValue, charIndex, extra as any)
         if (numericValue !== undefined) {
           applyNumericValueToGlyph(glyph, valueParamName, numericValue)
@@ -1225,14 +1225,14 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
   }
 
   /** 从 originSampleCharactersList 克隆并应用样式 */
-  function applyFangYuanStylesToClones(options?: { skipJointCollection?: boolean }) {
+  function applyShiYanStylesToClones(options?: { skipJointCollection?: boolean }) {
     const next: ICharacterFileLite[] = []
     let idx = 0
     for (const orig of originSampleCharactersList.value) {
       const c = R.clone(orig)
       // 预览克隆使用专用组件 uuid，避免脚本执行/骨架重绑污染真实字符的实例池
       uniquifyComponentUUIDsForPreview(c)
-      applyFangYuanStylesToCharacterData(c, idx, options)
+      applyShiYanStylesToCharacterData(c, idx, options)
       if (strokeStyleTagSelected.value) {
         replaceGlyphComponentsByStyleTag(c, strokeStyleTagSelected.value)
       }
@@ -1244,7 +1244,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
   }
 
   /** 将 sampleCharactersList 渲染到 canvas */
-  function renderFangYuanPreviews() {
+  function renderShiYanPreviews() {
     runWithAdvancedConstantsMap(() => {
       for (const character of sampleCharactersList.value) {
         const canvas = document.getElementById(
@@ -1264,24 +1264,24 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
     })
   }
 
-  /** 刷新字玩方圆黑体风格预览（完整：从 DB 加载，清空关节数据缓存） */
-  async function refreshFangYuanStylePreviews() {
-    fangYuanJointDataCache.clear()
+  /** 刷新字玩实验黑体风格预览（完整：从 DB 加载，清空关节数据缓存） */
+  async function refreshShiYanStylePreviews() {
+    shiYanJointDataCache.clear()
     await updateSampleCharactersList()
-    applyFangYuanStylesToClones()
+    applyShiYanStylesToClones()
     await nextTick()
     await waitForAdvancedEditSampleGridPaint()
-    renderFangYuanPreviews()
+    renderShiYanPreviews()
   }
 
   /** 快速刷新预览（跳过 DB 加载和关节采集，用于 slider 等高频交互） */
-  function quickRefreshFangYuanStylePreviews() {
-    applyFangYuanStylesToClones({ skipJointCollection: true })
-    renderFangYuanPreviews()
+  function quickRefreshShiYanStylePreviews() {
+    applyShiYanStylesToClones({ skipJointCollection: true })
+    renderShiYanPreviews()
   }
 
   /** 一键更新全部字库：将当前风格选择写入所有字符 */
-  async function applyFangYuanStylesToEntireProject() {
+  async function applyShiYanStylesToEntireProject() {
     const file = projectStore.selectedFile
     if (!file) return
 
@@ -1290,7 +1290,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
     projectStore.loading = true
     projectStore.loadingTotal = n
     projectStore.loadingProgress = 0
-    projectStore.loadingMessage = '正在应用字玩方圆黑体风格到全部字符…'
+    projectStore.loadingMessage = '正在应用字玩实验黑体风格到全部字符…'
     let lastYield = performance.now()
     let bulkCompleted = false
 
@@ -1299,7 +1299,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
         const meta = list[i]
         const ch = await characterDataManager.loadCharacter(file.uuid, meta.uuid)
         if (!ch) continue
-        applyFangYuanStylesToCharacterWithScripts(ch, i)
+        applyShiYanStylesToCharacterWithScripts(ch, i)
         if (strokeStyleTagSelected.value) {
           replaceGlyphComponentsByStyleTag(ch, strokeStyleTagSelected.value)
         }
@@ -1314,7 +1314,7 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
       projectStore.markFileUnsaved(file.uuid)
       restoreProjectConstantsMap()
       await characterStore.invalidateAllCachedCharacterPreviews()
-      await refreshFangYuanStylePreviews()
+      await refreshShiYanStylePreviews()
       bulkCompleted = true
     } finally {
       projectStore.loading = false
@@ -1599,13 +1599,13 @@ export const useAdvancedEditStore = defineStore('advancedEdit', () => {
     switchStyle2OnCharacterWithScripts,
     getStrokeListByStyle,
     projectHasStrokeStyle,
-    fangYuanStyleItems,
-    fangYuanStyleSelections,
-    fangYuanStyleNumericValues,
-    initFangYuanStyleSelections,
-    refreshFangYuanStylePreviews,
-    quickRefreshFangYuanStylePreviews,
-    applyFangYuanStylesToEntireProject,
+    shiYanStyleItems,
+    shiYanStyleSelections,
+    shiYanStyleNumericValues,
+    initShiYanStyleSelections,
+    refreshShiYanStylePreviews,
+    quickRefreshShiYanStylePreviews,
+    applyShiYanStylesToEntireProject,
     strokeStyleTagSelected,
     strokeStyleTagOptions,
     replaceGlyphComponentsByStyleTag,

@@ -1,5 +1,5 @@
 /**
- * 临时代码验证：fangYuanStrokePairMerge 的 8 条笔画组合替换规则。
+ * 临时代码验证：shiYanStrokePairMerge 的 8 条笔画组合替换规则。
  * 使用 public/templates/private/v1 真实脚本执行，构造相连/不相连的笔画对验证合并结果。
  */
 import { describe, it, expect, beforeAll } from 'vitest'
@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createPinia, setActivePinia } from 'pinia'
 import type { ICharacterFileLite, ICustomGlyph } from '@/core/types'
-import { mergeFangYuanStrokePairsInCharacter } from '@/features/temporaryScripts/fangYuanStrokePairMerge'
+import { mergeShiYanStrokePairsInCharacter } from '@/features/temporaryScripts/shiYanStrokePairMerge'
 
 beforeAll(() => {
   setActivePinia(createPinia())
@@ -19,7 +19,7 @@ function loadScript(name: string): string {
   return readFileSync(resolve(TEMPLATE_DIR, `${name}.js`), 'utf-8')
 }
 
-const STYLE = '字玩方圆黑体'
+const STYLE = '字玩实验黑体'
 
 function strokeComp(
   name: string,
@@ -98,7 +98,7 @@ function mergedParamsOf(char: ICharacterFileLite): Record<string, number> {
   return map
 }
 
-describe('fangYuanStrokePairMerge 八条规则', () => {
+describe('shiYanStrokePairMerge 八条规则', () => {
   it('规则一：直角捺 + 横（end 与 start y 相同、x 相隔字重*比率）→ 平捺（弯笔起笔）', () => {
     // 直角捺 start(400,400) 水平延伸300 竖直延伸200 字重50 → end 局部(700,600)
     // 横 start(250,500)：oy2+500 = oy1+600 → oy2=oy1+100；ox2+250 = ox1+700+50 → ox2=ox1+500
@@ -106,7 +106,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     const heng = strokeComp('横', 600, 200, { 水平延伸: 400 })
     const char = makeCharacter([na, heng])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -133,7 +133,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     })
     const char = makeCharacter([heng, shupie])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -157,7 +157,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     const zjp = strokeComp('直角撇', 150, 160, { 水平延伸: 200, 竖直延伸: 250, 弯曲度: 1.4, 字重: 60 })
     const char = makeCharacter([heng, zjp])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -182,7 +182,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     })
     const char = makeCharacter([qingxie, shupie])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -206,7 +206,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     const zjp = strokeComp('直角撇', 50, -50, { 水平延伸: 180, 竖直延伸: 220, 弯曲度: 1.3, 字重: 80 })
     const char = makeCharacter([qingxie, zjp])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -229,7 +229,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     })
     const char = makeCharacter([heng, swg])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -256,7 +256,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
 
     // y 间隔 = 字重*比率 = 50 → 合并
     const char = makeCharacter([shuzhe, shupie(300)])
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
     const merged = comps[0] as any
@@ -275,12 +275,12 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
 
     // y 间隔 = 0（刚好相连）→ 也合并
     const charTouch = makeCharacter([shuzhe, shupie(250)])
-    mergeFangYuanStrokePairsInCharacter(charTouch, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(charTouch, nameToUuid)
     expect(charTouch.components.filter((c: any) => c.type === 'glyph').length).toBe(1)
 
     // y 间隔 = 150（超过 字重*比率 + delta = 100）→ 不合并
     const charFar = makeCharacter([shuzhe, shupie(400)])
-    mergeFangYuanStrokePairsInCharacter(charFar, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(charFar, nameToUuid)
     expect(charFar.components.filter((c: any) => c.type === 'glyph').length).toBe(2)
   })
 
@@ -291,7 +291,7 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     const zjp = strokeComp('直角撇', 50, 110, { 水平延伸: 150, 竖直延伸: 120, 弯曲度: 1.4, 字重: 60 })
     const char = makeCharacter([shuzhe, zjp])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(1)
@@ -313,19 +313,19 @@ describe('fangYuanStrokePairMerge 八条规则', () => {
     const heng = strokeComp('横', 0, 0, { 水平延伸: 400 }) // 距离远，不相连
     const char = makeCharacter([na, heng])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     const comps = char.components.filter((c: any) => c.type === 'glyph')
     expect(comps.length).toBe(2)
   })
 
-  it('非方圆黑体风格组件不参与合并', () => {
+  it('非实验黑体风格组件不参与合并', () => {
     const na = strokeComp('直角捺', 100, 100, { 水平延伸: 300, 竖直延伸: 200, 弯曲度: 1.5 })
     ;(na.value as ICustomGlyph).style = '字玩标准黑体'
     const heng = strokeComp('横', 600, 200, { 水平延伸: 400 })
     const char = makeCharacter([na, heng])
 
-    mergeFangYuanStrokePairsInCharacter(char, nameToUuid)
+    mergeShiYanStrokePairsInCharacter(char, nameToUuid)
 
     expect(char.components.filter((c: any) => c.type === 'glyph').length).toBe(2)
   })

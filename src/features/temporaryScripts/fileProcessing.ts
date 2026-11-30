@@ -1,8 +1,8 @@
 import type { IComponent, ICustomGlyph, IGlyphComponent, IParameter } from '@/core/types'
 import { strokes } from '@/templates/private/v1/strokes'
 import {
-  applyFangYuanStyleRulesToParams,
-  buildFangYuanStrokeParameters,
+  applyShiYanStyleRulesToParams,
+  buildShiYanStrokeParameters,
   mergeCanonicalParamsIntoExisting,
 } from '@/templates/private/v1/strokeParamBuilder'
 import { ParameterType } from '@/core/types'
@@ -314,11 +314,11 @@ export function replaceCharacterComponentsGlyphScriptRefs_private_v1(
   }
 }
 
-// MARK: 临时代码 — 为"字玩方圆黑体"的"点"字形按 importTemplateTest 设定补全参数
+// MARK: 临时代码 — 为"字玩实验黑体"的"点"字形按 importTemplateTest 设定补全参数
 // 仅 dev 模式生效；后续需整段移除
 
 /**
- * 为 stroke_glyphs 中风格为"字玩方圆黑体"且名称为"点"的字形，按 importTemplateTest 的定义补全参数。
+ * 为 stroke_glyphs 中风格为"字玩实验黑体"且名称为"点"的字形，按 importTemplateTest 的定义补全参数。
  * - 仅添加缺失的参数，已有参数不覆盖（Number 类型保留现有值；Enum 类型合并缺失的 options）
  * - 最后对全部参数的 options 去重
  */
@@ -327,10 +327,10 @@ export function addDianGlyphParams_private_v1(strokeGlyphs: ICustomGlyph[] | und
   if (!strokeGlyphs?.length) return
 
   const dianGlyph = strokeGlyphs.find(
-    (g) => g.style === '字玩方圆黑体' && g.name?.trim() === '点',
+    (g) => g.style === '字玩实验黑体' && g.name?.trim() === '点',
   )
   if (!dianGlyph) {
-    if (import.meta.env.DEV) { console.log('[addDianGlyphParams_private/v1] 未找到风格为"字玩方圆黑体"的"点"字形，跳过') }
+    if (import.meta.env.DEV) { console.log('[addDianGlyphParams_private/v1] 未找到风格为"字玩实验黑体"的"点"字形，跳过') }
     return
   }
 
@@ -347,7 +347,7 @@ export function addDianGlyphParams_private_v1(strokeGlyphs: ICustomGlyph[] | und
   const params = dianGlyph.parameters as IParameter[]
 
   // 以共享规则构建 canonical 参数，再合并（只补不覆盖：Number 保留现有值，Enum 合并缺失 options）
-  const canonical = buildFangYuanStrokeParameters(dianStroke)
+  const canonical = buildShiYanStrokeParameters(dianStroke)
   mergeCanonicalParamsIntoExisting(params, canonical)
 
   // 全部参数 options 去重
@@ -364,7 +364,7 @@ export function addDianGlyphParams_private_v1(strokeGlyphs: ICustomGlyph[] | und
 }
 
 /**
- * 将 stroke_glyphs 中风格为"字玩方圆黑体"的"倒直角撇"字形的
+ * 将 stroke_glyphs 中风格为"字玩实验黑体"的"倒直角撇"字形的
  * 起笔风格 / 收笔风格中"尖头" option 的 value 改为 1。
  * 仅 dev 模式生效。
  */
@@ -375,11 +375,11 @@ export function fixDaoZhiJiaoPieJianTouOptionValue_private_v1(
   if (!strokeGlyphs?.length) return
 
   const glyph = strokeGlyphs.find(
-    (g) => g.style === '字玩方圆黑体' && g.name?.trim() === '倒直角撇',
+    (g) => g.style === '字玩实验黑体' && g.name?.trim() === '倒直角撇',
   )
   if (!glyph) {
     console.log(
-      '[fixDaoZhiJiaoPie_private/v1] 未找到风格为"字玩方圆黑体"的"倒直角撇"字形，跳过',
+      '[fixDaoZhiJiaoPie_private/v1] 未找到风格为"字玩实验黑体"的"倒直角撇"字形，跳过',
     )
     return
   }
@@ -474,7 +474,7 @@ export async function replaceGlyphScript_templates2(glyphs: ICustomGlyph[]): Pro
 
 // END 临时代码
 
-// --- 临时代码：字玩方圆黑体 — 加载后放宽字符内字形组件 Number 参数的 min/max（不修改 stroke_glyphs）---
+// --- 临时代码：字玩实验黑体 — 加载后放宽字符内字形组件 Number 参数的 min/max（不修改 stroke_glyphs）---
 
 /** 与 glyphParameterHydration 一致 */
 function parametersArrayFromGlyphValue(g: ICustomGlyph): IParameter[] | undefined {
@@ -533,29 +533,29 @@ function widenOnGlyphTree(components: Array<IComponent | IGlyphComponent> | unde
 /**
  * 在 hydrateGlyphComponentEnumOptionsFromLibrary 之后对字符 components 调用；就地修改，不写 stroke_glyphs。
  */
-// MARK: 临时代码 — 将"字玩方圆黑体"字形参数同步为最新笔画规则。
+// MARK: 临时代码 — 将"字玩实验黑体"字形参数同步为最新笔画规则。
 // 参考 templatesHandlers.importTemplateTest 的参数构建逻辑（基础参数 + 通用参数 + 风格规则），
 // 补全缺失参数（最新默认值/范围/选项）并合并最新 Enum options；已有参数值保持不变。
-// 字符组件侧必须在 widenFangYuanGlyphNumberParamBoundsInCharacterComponents 之前调用，
+// 字符组件侧必须在 widenShiYanGlyphNumberParamBoundsInCharacterComponents 之前调用，
 // 保证新增参数的 min/max 也会被正常放宽。仅 dev 模式生效；后续需整段移除。
 
 /** 将单个字形定义的参数同步为最新笔画规则 */
 function syncLatestForGlyphValue(g: ICustomGlyph): void {
   const style = String(g.style ?? '')
-  if (!style || !FANG_YUAN_STYLE_TAGS.has(style)) return
+  if (!style || !SHI_YAN_STYLE_TAGS.has(style)) return
   const name = String(g.name ?? '').trim()
   const stroke = strokes.find((s) => s.name === name)
   if (!stroke) return
   const params = parametersArrayFromGlyphValue(g)
   if (params) {
-    mergeCanonicalParamsIntoExisting(params, buildFangYuanStrokeParameters(stroke))
+    mergeCanonicalParamsIntoExisting(params, buildShiYanStrokeParameters(stroke))
   } else {
-    g.parameters = buildFangYuanStrokeParameters(stroke) as unknown as ICustomGlyph['parameters']
+    g.parameters = buildShiYanStrokeParameters(stroke) as unknown as ICustomGlyph['parameters']
   }
 }
 
 /** 对字形定义列表（如 stroke_glyphs）同步最新笔画规则 */
-export function syncFangYuanGlyphParamsToLatest_private_v1(
+export function syncShiYanGlyphParamsToLatest_private_v1(
   glyphs: ICustomGlyph[] | undefined,
 ): void {
   if (!glyphs?.length) return
@@ -566,7 +566,7 @@ export function syncFangYuanGlyphParamsToLatest_private_v1(
 }
 
 /** 对字符组件树同步最新笔画规则（递归处理嵌套字形） */
-export function syncFangYuanCharacterComponentParamsToLatest_private_v1(
+export function syncShiYanCharacterComponentParamsToLatest_private_v1(
   components: IComponent[] | undefined,
 ): void {
   syncLatestOnGlyphTree(components)
@@ -583,7 +583,7 @@ function syncLatestOnGlyphTree(components: Array<IComponent | IGlyphComponent> |
   }
 }
 
-export function widenFangYuanGlyphNumberParamBoundsInCharacterComponents(
+export function widenShiYanGlyphNumberParamBoundsInCharacterComponents(
   components: IComponent[] | undefined,
 ): void {
   widenOnGlyphTree(components)
@@ -669,78 +669,84 @@ export function widenAiTestNumberParamBoundsInGlyphDefinitions(
 
 // END 临时代码
 
-// MARK: 临时代码 — 字玩方圆黑体：扩展风格标签为"字玩方圆黑体"的字形组件 Enum 参数 options
+// MARK: 临时代码 — 字玩实验黑体：扩展风格标签为"字玩实验黑体"的字形组件 Enum 参数 options
 // 仅 dev 模式生效；后续需整段移除
 
-const FANG_YUAN_STYLE_TAGS = new Set(['字玩方圆黑体', '测试笔画模板'])
+const SHI_YAN_STYLE_TAGS = new Set(['字玩实验黑体', '测试笔画模板'])
 
 
-function expandEnumOptionsForFangYuanGlyph(glyph: ICustomGlyph): void {
+function expandEnumOptionsForShiYanGlyph(glyph: ICustomGlyph): void {
   if (!glyph.parameters || !Array.isArray(glyph.parameters)) return
   // 共享规则表合并：push 按 value 去重、单圆角部件重命名生效，不覆盖已存在的 replace 结果
-  applyFangYuanStyleRulesToParams(glyph.parameters as IParameter[], glyph.name, {
+  applyShiYanStyleRulesToParams(glyph.parameters as IParameter[], glyph.name, {
     dedupPush: true,
     skipPlainReplace: true,
   })
 }
 
-function expandFangYuanGlyphTree(components: IComponent[] | undefined): void {
+function expandShiYanGlyphTree(components: IComponent[] | undefined): void {
   if (!components?.length) return
   for (const comp of components) {
     if (!comp || comp.type !== 'glyph' || !comp.value) continue
     const g = comp.value as ICustomGlyph
-    if (g.style && FANG_YUAN_STYLE_TAGS.has(g.style)) {
-      expandEnumOptionsForFangYuanGlyph(g)
+    if (g.style && SHI_YAN_STYLE_TAGS.has(g.style)) {
+      expandEnumOptionsForShiYanGlyph(g)
     }
     const nested = g.components as IGlyphComponent[] | undefined
-    if (nested?.length) expandFangYuanGlyphTree(nested)
+    if (nested?.length) expandShiYanGlyphTree(nested)
   }
 }
 
-export function expandFangYuanGlyphEnumOptionsInCharacterComponents(
+export function expandShiYanGlyphEnumOptionsInCharacterComponents(
   components: IComponent[] | undefined,
 ): void {
-  expandFangYuanGlyphTree(components)
+  expandShiYanGlyphTree(components)
 }
 
-/** 直接对 ICustomGlyph 数组（如 stroke_glyphs）中风格为"字玩方圆黑体"的字形扩展 Enum options */
-export function expandFangYuanGlyphEnumOptionsForGlyphs(
+/** 直接对 ICustomGlyph 数组（如 stroke_glyphs）中风格为"字玩实验黑体"的字形扩展 Enum options */
+export function expandShiYanGlyphEnumOptionsForGlyphs(
   glyphs: ICustomGlyph[],
 ): void {
   for (const g of glyphs) {
-    if (g.style && FANG_YUAN_STYLE_TAGS.has(g.style)) {
-      expandEnumOptionsForFangYuanGlyph(g)
+    if (g.style && SHI_YAN_STYLE_TAGS.has(g.style)) {
+      expandEnumOptionsForShiYanGlyph(g)
     }
   }
 }
 
-/** 将字形列表中风格"测试笔画模板"重命名为"字玩方圆黑体" */
-export function renameTestStrokeTemplateToFangYuan(glyphs: ICustomGlyph[]): void {
+/**
+ * 将字形列表中的历史风格标签重命名为"字玩实验黑体"（旧工程兼容）：
+ * "测试笔画模板"（最早期的标签）与"字玩方圆黑体"（更名前的标签）统一改为新标签。
+ */
+export function renameTestStrokeTemplateToShiYan(glyphs: ICustomGlyph[] | undefined): void {
+  if (!glyphs?.length) return
   for (const g of glyphs) {
-    if (g.style === '测试笔画模板') {
-      g.style = '字玩方圆黑体'
+    if (g.style === '测试笔画模板' || g.style === '字玩方圆黑体') {
+      g.style = '字玩实验黑体'
     }
   }
 }
 
-/** 递归遍历字符组件树，将风格"测试笔画模板"重命名为"字玩方圆黑体" */
-function renameFangYuanStyleInTree(components: IComponent[] | undefined): void {
+/**
+ * 递归遍历字符组件树，将历史风格标签（测试笔画模板 / 字玩方圆黑体）重命名为"字玩实验黑体"（旧工程兼容）。
+ */
+function renameShiYanStyleInTree(components: IComponent[] | undefined): void {
   if (!components?.length) return
   for (const comp of components) {
     if (!comp || comp.type !== 'glyph' || !comp.value) continue
     const g = comp.value as ICustomGlyph
-    if (g.style === '测试笔画模板') {
-      g.style = '字玩方圆黑体'
+    if (g.style === '测试笔画模板' || g.style === '字玩方圆黑体') {
+      g.style = '字玩实验黑体'
     }
     const nested = g.components as IGlyphComponent[] | undefined
-    if (nested?.length) renameFangYuanStyleInTree(nested)
+    if (nested?.length) renameShiYanStyleInTree(nested)
   }
 }
 
-export function renameFangYuanStyleInCharacterComponents(
+export function renameShiYanStyleInCharacterComponents(
   components: IComponent[] | undefined,
 ): void {
-  renameFangYuanStyleInTree(components)
+  renameShiYanStyleInTree(components)
 }
 
 // ============ 参数 options 去重 ============
@@ -836,9 +842,9 @@ export function dedupAllParameterOptions(file: {
 
 // END 临时代码
 
-// MARK: 临时代码 — 方圆黑体"横折弯钩"：迁移为字玩标准黑体样式的新脚本参数设置
+// MARK: 临时代码 — 实验黑体"横折弯钩"：迁移为字玩标准黑体样式的新脚本参数设置
 // 新脚本（public/templates/private/v1/横折弯钩.js）采用字玩标准黑体几何，去掉了凸起起笔，
-// 起笔风格仅保留"无起笔样式"；字重按方圆黑体（v1）设置（字重 × 字重比率）。
+// 起笔风格仅保留"无起笔样式"；字重按实验黑体（v1）设置（字重 × 字重比率）。
 // 仅 dev 模式生效；后续需整段移除。
 
 const HENG_ZHE_WAN_GOU_STROKE_NAME = '横折弯钩'
@@ -882,7 +888,7 @@ const HENG_ZHE_WAN_GOU_RESET_PARAM_NAMES = new Set([
 function migrateHengZheWanGouParams(g: ICustomGlyph): boolean {
   if (!import.meta.env.DEV) return false
   const style = String(g.style ?? '')
-  if (!FANG_YUAN_STYLE_TAGS.has(style)) return false
+  if (!SHI_YAN_STYLE_TAGS.has(style)) return false
   const name = String(g.name ?? '').trim()
   if (name !== HENG_ZHE_WAN_GOU_STROKE_NAME) return false
 
@@ -893,7 +899,7 @@ function migrateHengZheWanGouParams(g: ICustomGlyph): boolean {
   }
 
   const existing = parametersArrayFromGlyphValue(g) ?? []
-  const canonical = buildFangYuanStrokeParameters(stroke)
+  const canonical = buildShiYanStrokeParameters(stroke)
   for (const p of canonical) {
     if (!HENG_ZHE_WAN_GOU_KEEP_VALUE_PARAM_NAMES.has(p.name)) continue
     const ep = existing.find((e) => e?.name === p.name)

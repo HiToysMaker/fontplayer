@@ -11,7 +11,7 @@ import GlobalParamsPanel from './GlobalParamsPanel.vue'
 import ConditionFilterPanel from './ConditionFilterPanel.vue'
 import ScriptsPanel from './ScriptsPanel.vue'
 import StrokeStyleReplacePanel from './StrokeStyleReplacePanel.vue'
-import FangYuanStylePanel from './FangYuanStylePanel.vue'
+import ShiYanStylePanel from './ShiYanStylePanel.vue'
 
 const advancedEdit = useAdvancedEditStore()
 const projectStore = useProjectStore()
@@ -20,9 +20,9 @@ const showScriptTab = computed(
   () => projectStore.selectedFile?.tag === DEFAULT_TEMPLATE_PROJECT_TAG || projectStore.selectedFile?.tag === AI_FEATURE_TEST_TAG,
 )
 
-const FANG_YUAN_TAG = '字玩方圆黑体'
-const showFangYuanTab = computed(
-  () => projectStore.selectedFile?.tag === FANG_YUAN_TAG,
+const SHI_YAN_TAG = '字玩实验黑体'
+const showShiYanTab = computed(
+  () => projectStore.selectedFile?.tag === SHI_YAN_TAG,
 )
 
 watch(
@@ -36,9 +36,9 @@ watch(
 )
 
 watch(
-  showFangYuanTab,
+  showShiYanTab,
   (show) => {
-    if (!show && advancedEdit.activePanel === PanelType.FangYuanStyleDesign) {
+    if (!show && advancedEdit.activePanel === PanelType.ShiYanStyleDesign) {
       advancedEdit.setActivePanel(PanelType.GlobalVariables)
     }
   },
@@ -91,15 +91,15 @@ onUnmounted(() => {
           条件筛选
         </n-button>
         <n-button
-          v-if="showFangYuanTab"
+          v-if="showShiYanTab"
           size="small"
-          :type="advancedEdit.activePanel === PanelType.FangYuanStyleDesign ? 'primary' : 'default'"
-          @pointerdown="() => advancedEdit.setActivePanel(PanelType.FangYuanStyleDesign)"
+          :type="advancedEdit.activePanel === PanelType.ShiYanStyleDesign ? 'primary' : 'default'"
+          @pointerdown="() => advancedEdit.setActivePanel(PanelType.ShiYanStyleDesign)"
         >
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          字玩方圆黑体专属设计通道
+          字玩实验黑体专属设计通道
         </n-button>
         <n-button
           v-if="showScriptTab"
@@ -121,7 +121,7 @@ onUnmounted(() => {
     <main class="advanced-edit-panel-main">
       <GlobalParamsPanel v-if="advancedEdit.activePanel === PanelType.GlobalVariables" />
       <ConditionFilterPanel v-else-if="false && advancedEdit.activePanel === PanelType.ConditionFilter" />
-      <FangYuanStylePanel v-else-if="showFangYuanTab && advancedEdit.activePanel === PanelType.FangYuanStyleDesign" />
+      <ShiYanStylePanel v-else-if="showShiYanTab && advancedEdit.activePanel === PanelType.ShiYanStyleDesign" />
       <ScriptsPanel v-else-if="showScriptTab && advancedEdit.activePanel === PanelType.Script" />
       <StrokeStyleReplacePanel v-else-if="advancedEdit.activePanel === PanelType.StrokeStyleReplace" />
     </main>

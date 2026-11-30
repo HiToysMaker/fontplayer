@@ -1,12 +1,12 @@
 /**
- * 临时代码验证：syncFangYuanCharacterComponentParamsToLatest_private_v1
+ * 临时代码验证：syncShiYanCharacterComponentParamsToLatest_private_v1
  * 将字符组件参数同步为最新笔画规则（补全缺失参数 + 合并 Enum options，保留原值）。
  */
 import { describe, it, expect } from 'vitest'
 import type { IComponent, ICustomGlyph } from '@/core/types'
 import {
-  syncFangYuanCharacterComponentParamsToLatest_private_v1,
-  syncFangYuanGlyphParamsToLatest_private_v1,
+  syncShiYanCharacterComponentParamsToLatest_private_v1,
+  syncShiYanGlyphParamsToLatest_private_v1,
 } from '@/features/temporaryScripts/fileProcessing'
 
 function glyphComp(
@@ -52,14 +52,14 @@ function paramsOf(comp: IComponent): Array<{ name: string; type: number; value: 
   return ((comp.value as ICustomGlyph).parameters as any[]) as any
 }
 
-describe('syncFangYuanCharacterComponentParamsToLatest_private_v1', () => {
+describe('syncShiYanCharacterComponentParamsToLatest_private_v1', () => {
   it('补全缺失参数并保留已有参数值（竖折折钩旧数据 → 最新规则）', () => {
-    const comp = glyphComp('竖折折钩', '字玩方圆黑体', [
+    const comp = glyphComp('竖折折钩', '字玩实验黑体', [
       { name: '竖-竖直延伸', type: 0, value: 300 },
       { name: '字重', type: 0, value: 60 },
     ])
 
-    syncFangYuanCharacterComponentParamsToLatest_private_v1([comp])
+    syncShiYanCharacterComponentParamsToLatest_private_v1([comp])
 
     const params = paramsOf(comp)
     const byName = new Map(params.map((p) => [p.name, p]))
@@ -82,7 +82,7 @@ describe('syncFangYuanCharacterComponentParamsToLatest_private_v1', () => {
   })
 
   it('Enum 参数合并最新 options（收笔风格补上弯笔收笔=6），保留原值', () => {
-    const comp = glyphComp('竖折折钩', '字玩方圆黑体', [
+    const comp = glyphComp('竖折折钩', '字玩实验黑体', [
       {
         name: '收笔风格',
         type: 1,
@@ -94,7 +94,7 @@ describe('syncFangYuanCharacterComponentParamsToLatest_private_v1', () => {
       },
     ])
 
-    syncFangYuanCharacterComponentParamsToLatest_private_v1([comp])
+    syncShiYanCharacterComponentParamsToLatest_private_v1([comp])
 
     const shoubi = paramsOf(comp).find((p) => p.name === '收笔风格')!
     expect(shoubi.value).toBe(4)
@@ -106,29 +106,29 @@ describe('syncFangYuanCharacterComponentParamsToLatest_private_v1', () => {
   })
 
   it('重复调用幂等：参数不重复添加', () => {
-    const comp = glyphComp('横折钩', '字玩方圆黑体', [])
+    const comp = glyphComp('横折钩', '字玩实验黑体', [])
 
-    syncFangYuanCharacterComponentParamsToLatest_private_v1([comp])
+    syncShiYanCharacterComponentParamsToLatest_private_v1([comp])
     const first = paramsOf(comp).length
-    syncFangYuanCharacterComponentParamsToLatest_private_v1([comp])
+    syncShiYanCharacterComponentParamsToLatest_private_v1([comp])
     const second = paramsOf(comp).length
 
     expect(first).toBeGreaterThan(0)
     expect(second).toBe(first)
   })
 
-  it('非方圆黑体风格的组件不处理', () => {
+  it('非实验黑体风格的组件不处理', () => {
     const comp = glyphComp('竖折折钩', '字玩标准黑体', [
       { name: '竖-竖直延伸', type: 0, value: 300 },
     ])
 
-    syncFangYuanCharacterComponentParamsToLatest_private_v1([comp])
+    syncShiYanCharacterComponentParamsToLatest_private_v1([comp])
 
     expect(paramsOf(comp).length).toBe(1)
   })
 
   it('stroke_glyphs 列表同步：补全缺失参数并保留原值', () => {
-    const comp = glyphComp('横折钩', '字玩方圆黑体', [
+    const comp = glyphComp('横折钩', '字玩实验黑体', [
       { name: '横-水平延伸', type: 0, value: 400 },
       {
         name: '收笔风格',
@@ -139,7 +139,7 @@ describe('syncFangYuanCharacterComponentParamsToLatest_private_v1', () => {
     ])
     const strokeGlyphs = [comp.value as ICustomGlyph]
 
-    syncFangYuanGlyphParamsToLatest_private_v1(strokeGlyphs)
+    syncShiYanGlyphParamsToLatest_private_v1(strokeGlyphs)
 
     const params = (strokeGlyphs[0].parameters as any[]) as any[]
     const byName = new Map(params.map((p) => [p.name, p]))

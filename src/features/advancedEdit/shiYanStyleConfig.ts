@@ -1,5 +1,5 @@
 /**
- * 字玩方圆黑体专属设计通道 — 风格样式配置
+ * 字玩实验黑体专属设计通道 — 风格样式配置
  *
  * 每个 StyleItem 定义：
  * - label: UI 中显示的名称
@@ -13,9 +13,9 @@
  */
 
 import {
-  FANG_YUAN_STYLE_RULES,
-  FANG_YUAN_COMMON_PARAM_DEFS,
-  FANG_YUAN_VALUE_PARAM_DEFAULTS as SHARED_VALUE_PARAM_DEFAULTS,
+  SHI_YAN_STYLE_RULES,
+  SHI_YAN_COMMON_PARAM_DEFS,
+  SHI_YAN_VALUE_PARAM_DEFAULTS as SHARED_VALUE_PARAM_DEFAULTS,
 } from '@/templates/private/v1/strokeParamBuilder'
 
 export interface StyleOption {
@@ -65,16 +65,16 @@ export interface StyleRuleContext {
 
 /**
  * 规则注册表
- * 规则通过 fangYuanRules.initFangYuanRules() 动态注册，避免循环依赖。
+ * 规则通过 shiYanRules.initShiYanRules() 动态注册，避免循环依赖。
  * applyStyleToGlyphParameter 会自动遍历此数组检查规则。
  */
-export const fangYuanStyleRules: StyleRule[] = []
+export const shiYanStyleRules: StyleRule[] = []
 
 // ===== 设计通道条目：从共享规则表（private/v1/strokeParamBuilder）派生 =====
 // 选项 0 的展示标签由设计通道自行定义（"默认风格"/"默认"），其余选项数据一律取自共享规则表。
 const ruleOf = (key: string) => {
-  const r = FANG_YUAN_STYLE_RULES.find((item) => item.key === key)
-  if (!r) throw new Error(`[fangYuanStyleConfig] 风格规则缺失: ${key}`)
+  const r = SHI_YAN_STYLE_RULES.find((item) => item.key === key)
+  if (!r) throw new Error(`[shiYanStyleConfig] 风格规则缺失: ${key}`)
   return r
 }
 
@@ -83,9 +83,9 @@ const DEFAULT_OPTION = { value: 0, label: '默认' }
 
 /** 通用参数定义的初始 options（如转角风格的 方角/圆角） */
 const commonParamOptions = (paramName: string) =>
-  FANG_YUAN_COMMON_PARAM_DEFS.find((d) => d.name === paramName)?.options ?? []
+  SHI_YAN_COMMON_PARAM_DEFS.find((d) => d.name === paramName)?.options ?? []
 
-export const FANG_YUAN_STYLE_ITEMS: StyleItem[] = [
+export const SHI_YAN_STYLE_ITEMS: StyleItem[] = [
   {
     label: '横起笔风格',
     paramName: ruleOf('横起笔').paramName,
@@ -232,7 +232,7 @@ export function applyStyleToGlyphParameter(
       newValue,
       extra,
     }
-    const blocked = fangYuanStyleRules.some(
+    const blocked = shiYanStyleRules.some(
       (rule) =>
         (rule.glyphNames.length === 0 || rule.glyphNames.includes(glyph.name)) &&
         rule.paramName === paramName &&
@@ -241,7 +241,7 @@ export function applyStyleToGlyphParameter(
     if (blocked) {
       if (import.meta.env.DEV) {
         console.log(
-          `[FangYuanStyle] BLOCKED glyph="${glyph.name}" param="${paramName}" ` +
+          `[ShiYanStyle] BLOCKED glyph="${glyph.name}" param="${paramName}" ` +
           `oldValue=${context.oldValue} → newValue=${newValue} (rule prevented modification)`,
         )
       }
@@ -251,7 +251,7 @@ export function applyStyleToGlyphParameter(
     param.value = newValue
 
     // 执行后置规则
-    for (const rule of fangYuanStyleRules) {
+    for (const rule of shiYanStyleRules) {
       if (
         (rule.glyphNames.length === 0 || rule.glyphNames.includes(glyph.name)) &&
         rule.paramName === paramName &&

@@ -23,7 +23,7 @@ import { capitalLetters } from '@/templates/capital_letters'
 import { digits } from '@/templates/digits'
 import { symbols_en, symbols_zh } from '@/templates/symbols'
 import { strokes } from '@/templates/private/v1/strokes'
-import { paramsFromStroke, buildFangYuanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
+import { paramsFromStroke, buildShiYanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
 import { ensureStrokeParamCompatibility } from '@/features/strokeStyleReplace'
 
 const TEMPLATES_BASE = ''
@@ -408,7 +408,7 @@ export async function importTemplate8(): Promise<void> {
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
 }
 
-function buildLetterOrDigitParams(
+export function buildLetterOrDigitParams(
   item: { params: Array<{ name: string; default?: number; value?: number; min?: number; max?: number; type?: number; options?: any }>; globalParams?: Array<{ name: string; default?: number; value?: number; min?: number; max?: number; type?: number; options?: any }> },
 ): IParameter[] {
   const parameters: IParameter[] = []
@@ -577,7 +577,7 @@ export async function importTemplateTest(): Promise<void> {
     const uuid = genUUID()
 
     // 基础参数 + 通用参数 + 按笔画类型规则（统一封装在 private/v1/strokeParamBuilder）
-    const parameters = buildFangYuanStrokeParameters(stroke)
+    const parameters = buildShiYanStrokeParameters(stroke)
 
     const res = await fetch(getScriptUrl(`/templates/private/v1/${name}.js`), { cache: "no-store" })
     const stroke_script = await res.text()
@@ -591,9 +591,9 @@ export async function importTemplateTest(): Promise<void> {
     file.stroke_glyphs!.push(glyph)
   }
   // ===== 识别 shapes 图片，生成"测试笔画模板1"字形骨架绑定 =====
-  const hasFangYuan = file.stroke_glyphs!.some((g: any) => g.style === '字玩方圆黑体')
-  const refStyleTag = hasFangYuan ? '字玩方圆黑体' : '测试笔画模板'
-  if (hasFangYuan) {
+  const hasShiYan = file.stroke_glyphs!.some((g: any) => g.style === '字玩实验黑体')
+  const refStyleTag = hasShiYan ? '字玩实验黑体' : '测试笔画模板'
+  if (hasShiYan) {
     file.stroke_glyphs = file.stroke_glyphs!.filter((g: any) => g.style !== '测试笔画模板')
   }
 

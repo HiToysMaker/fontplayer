@@ -1,15 +1,15 @@
 /**
- * 临时代码：打开 .fp 且 tag 为"字玩方圆黑体"的工程时，
+ * 临时代码：打开 .fp 且 tag 为"字玩实验黑体"的工程时，
  * 按规则将字符中相连的笔画对替换为组合笔画（直角捺+横→平捺 等 8 条规则）。
  * 仅 dev 模式生效；后续需整段移除。
  *
  * 使用方式（ProjectLoader.processCharactersFromFpz 内，替换脚本引用之后）：
- *   mergeFangYuanStrokePairsInCharacter(characterLite, strokeGlyphNameToUuid)
+ *   mergeShiYanStrokePairsInCharacter(characterLite, strokeGlyphNameToUuid)
  */
 import type { ICharacterFileLite, IComponent, ICustomGlyph, IGlyphComponent, IParameter } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { strokes } from '@/templates/private/v1/strokes'
-import { buildFangYuanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
+import { buildShiYanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
 import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
@@ -20,7 +20,7 @@ import { CustomGlyph } from '@/core/instance/CustomGlyph'
 const DELTA = 50
 
 /** 参与合并的笔画风格标签 */
-const STYLE_TAGS = new Set(['字玩方圆黑体', '测试笔画模板'])
+const STYLE_TAGS = new Set(['字玩实验黑体', '测试笔画模板'])
 
 /** 起笔风格：弯笔起笔（平捺脚本 start_style_type === 1） */
 const START_STYLE_WAN = 1
@@ -90,7 +90,7 @@ function absDiff(a: { x: number; y: number }, b: { x: number; y: number }): { dx
 
 /**
  * 执行字符中所有 glyph 组件的脚本，收集关节局部坐标。
- * 与 fangYuanRules.collectCharacterJointData 逻辑一致，但不打日志（加载时逐字符调用，避免刷屏）。
+ * 与 shiYanRules.collectCharacterJointData 逻辑一致，但不打日志（加载时逐字符调用，避免刷屏）。
  */
 function collectJoints(character: ICharacterFileLite): Map<string, Map<string, { x: number; y: number }>> {
   const result = new Map<string, Map<string, { x: number; y: number }>>()
@@ -103,7 +103,7 @@ function collectJoints(character: ICharacterFileLite): Map<string, Map<string, {
       executeGlyphScript(glyph, gc.uuid)
     } catch (e) {
       if (import.meta.env.DEV) {
-        console.warn(`[FangYuanStrokeMerge] 脚本执行失败 ${glyph.name}:`, e)
+        console.warn(`[ShiYanStrokeMerge] 脚本执行失败 ${glyph.name}:`, e)
       }
       continue
     }
@@ -378,7 +378,7 @@ function buildMergedComponent(
   const targetStroke = strokes.find(s => s.name === rule.targetName)
   if (!targetStroke) {
     if (import.meta.env.DEV) {
-      console.warn(`[FangYuanStrokeMerge] 笔画数据中缺少目标笔画: ${rule.targetName}`)
+      console.warn(`[ShiYanStrokeMerge] 笔画数据中缺少目标笔画: ${rule.targetName}`)
     }
     return null
   }
@@ -386,13 +386,13 @@ function buildMergedComponent(
   const scriptReference = strokeNameToUuid.get(rule.targetName)
   if (!scriptReference) {
     if (import.meta.env.DEV) {
-      console.warn(`[FangYuanStrokeMerge] stroke_glyphs 中缺少 ${rule.targetName} 的 uuid，跳过合并`)
+      console.warn(`[ShiYanStrokeMerge] stroke_glyphs 中缺少 ${rule.targetName} 的 uuid，跳过合并`)
     }
     return null
   }
 
   // canonical 参数 + 规则值映射
-  const params = buildFangYuanStrokeParameters(targetStroke)
+  const params = buildShiYanStrokeParameters(targetStroke)
   rule.applyParams(params, first, second)
 
   // 位置：让合并字形的骨架起点（x0/y0）对齐第一个笔画的起始关节（绝对坐标）
@@ -415,7 +415,7 @@ function buildMergedComponent(
     parameters: params,
     joints: [],
     script_reference: scriptReference,
-    style: '字玩方圆黑体',
+    style: '字玩实验黑体',
   }
 
   const mergedComp: IGlyphComponent = {
@@ -445,7 +445,7 @@ function buildMergedComponent(
  * 遍历字符中所有笔画组合（不要求按顺序相邻），按 8 条规则将相连的笔画对替换为组合笔画。
  * 每个笔画在本趟扫描中最多参与一次合并（合并产物不再参与本趟规则匹配）。
  */
-export function mergeFangYuanStrokePairsInCharacter(
+export function mergeShiYanStrokePairsInCharacter(
   character: ICharacterFileLite,
   strokeNameToUuid: Map<string, string>,
 ): void {
@@ -457,7 +457,7 @@ export function mergeFangYuanStrokePairsInCharacter(
   const jointsByUuid = collectJoints(character)
   if (jointsByUuid.size === 0) return
 
-  // 2. 候选列表（仅 glyph 组件，且风格为方圆黑体）
+  // 2. 候选列表（仅 glyph 组件，且风格为实验黑体）
   const candidates: StrokeCandidate[] = []
   components.forEach((comp, index) => {
     if (comp?.type !== 'glyph') return
@@ -504,7 +504,7 @@ export function mergeFangYuanStrokePairsInCharacter(
         second.consumed = true
         if (import.meta.env.DEV) {
           console.log(
-            `[FangYuanStrokeMerge] ${rule.id}: ` +
+            `[ShiYanStrokeMerge] ${rule.id}: ` +
             `${character.character?.text || character.uuid} 中 ${first.comp.uuid.slice(-8)} 与 ${second.comp.uuid.slice(-8)} 合并为 ${rule.targetName}`,
           )
         }

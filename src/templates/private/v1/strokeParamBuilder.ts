@@ -1,10 +1,10 @@
 /**
- * 字玩方圆黑体（private/v1）笔画参数规则 —— 唯一数据源。
+ * 字玩实验黑体（private/v1）笔画参数规则 —— 唯一数据源。
  *
- * 供以下入口复用（修改方圆黑体笔画参数规则时只改这里）：
+ * 供以下入口复用（修改实验黑体笔画参数规则时只改这里）：
  * - templatesHandlers.importTemplateTest（导入笔画时构建参数）
- * - temporaryScripts/addMissingFangYuanStrokes（dev 下补全缺失笔画）
- * - features/advancedEdit/fangYuanStyleConfig（专属设计通道 FANG_YUAN_STYLE_ITEMS 派生）
+ * - temporaryScripts/addMissingShiYanStrokes（dev 下补全缺失笔画）
+ * - features/advancedEdit/shiYanStyleConfig（专属设计通道 SHI_YAN_STYLE_ITEMS 派生）
  * - temporaryScripts/fileProcessing（旧工程迁移补丁的规则合并）
  */
 import type { IParameter } from '@/core/types'
@@ -12,13 +12,13 @@ import { ParameterType } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { strokes } from './strokes'
 
-export type FangYuanStroke = {
+export type ShiYanStroke = {
   name: string
   params: Array<{ name: string; default?: number; min?: number; max?: number }>
 }
 
 /** 基础参数：来自 strokes 数据定义 */
-export function paramsFromStroke(stroke: FangYuanStroke): IParameter[] {
+export function paramsFromStroke(stroke: ShiYanStroke): IParameter[] {
   const parameters: IParameter[] = []
   for (const param of stroke.params) {
     parameters.push({
@@ -34,7 +34,7 @@ export function paramsFromStroke(stroke: FangYuanStroke): IParameter[] {
 }
 
 // ===== 通用参数定义（参考位置 + 起笔/收笔/转角/运笔等） =====
-export interface FangYuanCommonParamDef {
+export interface ShiYanCommonParamDef {
   name: string
   type: ParameterType
   value: number
@@ -43,7 +43,7 @@ export interface FangYuanCommonParamDef {
   options?: Array<{ value: number; label: string }>
 }
 
-export const FANG_YUAN_COMMON_PARAM_DEFS: FangYuanCommonParamDef[] = [
+export const SHI_YAN_COMMON_PARAM_DEFS: ShiYanCommonParamDef[] = [
   {
     name: '参考位置',
     type: ParameterType.Enum,
@@ -94,7 +94,7 @@ export const FANG_YUAN_COMMON_PARAM_DEFS: FangYuanCommonParamDef[] = [
 ]
 
 /** 风格数值参数的默认值与范围（起笔数值/收笔数值/转角数值/方头数值/圆头数值） */
-export const FANG_YUAN_VALUE_PARAM_DEFAULTS: Record<string, { value: number; min: number; max: number }> = {
+export const SHI_YAN_VALUE_PARAM_DEFAULTS: Record<string, { value: number; min: number; max: number }> = {
   '起笔数值': { value: 1, min: 0, max: 2 },
   '收笔数值': { value: 2, min: 1, max: 3 },
   '转角数值': { value: 1.5, min: 1, max: 2 },
@@ -103,8 +103,8 @@ export const FANG_YUAN_VALUE_PARAM_DEFAULTS: Record<string, { value: number; min
 }
 
 // ===== 风格规则表 =====
-export interface FangYuanStyleRule {
-  /** 规则标识（fangYuanStyleConfig 按 key 派生设计通道条目） */
+export interface ShiYanStyleRule {
+  /** 规则标识（shiYanStyleConfig 按 key 派生设计通道条目） */
   key: string
   /** 设计通道分组名（仅设计通道展示的规则需要） */
   label?: string
@@ -130,7 +130,7 @@ const ALL_GOU_NAMES = strokes.filter(s => s.name.includes('钩')).map(s => s.nam
  * 规则表（按应用顺序排列；replace 规则先放通配，再放具体覆盖，
  * 与原 if/else-if 链的最终结果一致）。
  */
-export const FANG_YUAN_STYLE_RULES: FangYuanStyleRule[] = [
+export const SHI_YAN_STYLE_RULES: ShiYanStyleRule[] = [
   {
     key: '撇捺点起笔',
     paramName: '起笔风格',
@@ -480,7 +480,7 @@ function pushOptionsIfNew(
   }
 }
 
-export interface FangYuanStyleRuleApplyOptions {
+export interface ShiYanStyleRuleApplyOptions {
   /** push 模式按 value 去重（迁移合并已有参数时用） */
   dedupPush?: boolean
   /** 跳过无 renameTo 的 replace 规则（迁移合并已有参数时用，避免覆盖已存在选项） */
@@ -492,13 +492,13 @@ export interface FangYuanStyleRuleApplyOptions {
  * - 构建新参数：builder 模式（默认选项，push 直接追加、replace 全部生效）
  * - 合并已有参数：迁移模式（dedupPush + skipPlainReplace，只补不覆盖）
  */
-export function applyFangYuanStyleRulesToParams(
+export function applyShiYanStyleRulesToParams(
   parameters: IParameter[],
   strokeName: string,
-  options?: FangYuanStyleRuleApplyOptions,
+  options?: ShiYanStyleRuleApplyOptions,
 ): void {
   const { dedupPush = false, skipPlainReplace = false } = options || {}
-  for (const rule of FANG_YUAN_STYLE_RULES) {
+  for (const rule of SHI_YAN_STYLE_RULES) {
     if (!rule.glyphNames.includes(strokeName)) continue
 
     const param = parameters.find(p => p.name === rule.paramName)
@@ -560,15 +560,15 @@ export function mergeCanonicalParamsIntoExisting(
 }
 
 /**
- * 构建字玩方圆黑体笔画完整参数列表：
+ * 构建字玩实验黑体笔画完整参数列表：
  * 基础参数 + 通用参数 + 风格规则表 + 按笔画类型的附加数值参数 + 字重比率与字重调整。
  */
-export function buildFangYuanStrokeParameters(stroke: FangYuanStroke): IParameter[] {
+export function buildShiYanStrokeParameters(stroke: ShiYanStroke): IParameter[] {
   const { name } = stroke
   const parameters = paramsFromStroke(stroke)
 
   // 通用参数
-  for (const def of FANG_YUAN_COMMON_PARAM_DEFS) {
+  for (const def of SHI_YAN_COMMON_PARAM_DEFS) {
     parameters.push({
       uuid: genUUID(),
       name: def.name,
@@ -672,7 +672,7 @@ export function buildFangYuanStrokeParameters(stroke: FangYuanStroke): IParamete
   }
 
   // 风格规则表
-  applyFangYuanStyleRulesToParams(parameters, name)
+  applyShiYanStyleRulesToParams(parameters, name)
 
   // 字重比率
   parameters.push({

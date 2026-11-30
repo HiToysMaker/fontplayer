@@ -10,34 +10,34 @@ import {
   NSlider,
 } from 'naive-ui'
 import { useAdvancedEditStore } from '@/stores/advancedEdit'
-import { getValueParamName, VALUE_PARAM_DEFAULTS } from '@/features/advancedEdit/fangYuanStyleConfig'
+import { getValueParamName, VALUE_PARAM_DEFAULTS } from '@/features/advancedEdit/shiYanStyleConfig'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import CharacterZoomPreview from './CharacterZoomPreview.vue'
 
 const advancedEdit = useAdvancedEditStore()
-const { fangYuanStyleItems, fangYuanStyleSelections, fangYuanStyleNumericValues, sampleCharactersList,
+const { shiYanStyleItems, shiYanStyleSelections, shiYanStyleNumericValues, sampleCharactersList,
   strokeStyleTagSelected, strokeStyleTagOptions } =
   storeToRefs(advancedEdit)
 const zoomedIndex = ref<number | null>(null)
 
 /** Tauri webview 下 click 可能被 input blur 吃掉：click+pointerup 双层 + 防抖防止双重触发 */
-const handleApplyFangYuan = createDebouncedHandler(
+const handleApplyShiYan = createDebouncedHandler(
   () => {
-    void advancedEdit.applyFangYuanStylesToEntireProject()
+    void advancedEdit.applyShiYanStylesToEntireProject()
   },
-  'FangYuanStylePanel.applyFangYuanStylesToEntireProject',
+  'ShiYanStylePanel.applyShiYanStylesToEntireProject',
 )
 
 function fullRefresh() {
   nextTick(() => {
     requestAnimationFrame(() => {
-      advancedEdit.refreshFangYuanStylePreviews()
+      advancedEdit.refreshShiYanStylePreviews()
     })
   })
 }
 
 onMounted(() => {
-  advancedEdit.initFangYuanStyleSelections()
+  advancedEdit.initShiYanStyleSelections()
   if (sampleCharactersList.value.length === 0) {
     void advancedEdit.updatePreviewList().then(() => fullRefresh())
   } else {
@@ -46,7 +46,7 @@ onMounted(() => {
 })
 
 function handleStrokeStyleChange() {
-  if (import.meta.env.DEV) { console.log('[FangYuanStylePanel] handleStrokeStyleChange, tag:', strokeStyleTagSelected.value) }
+  if (import.meta.env.DEV) { console.log('[ShiYanStylePanel] handleStrokeStyleChange, tag:', strokeStyleTagSelected.value) }
   nextTick(() => {
     requestAnimationFrame(() => {
       advancedEdit.refreshStrokeStylePreviews()
@@ -70,12 +70,12 @@ function handleNumericValueChange() {
   if (numericRafId !== null) return
   numericRafId = requestAnimationFrame(() => {
     numericRafId = null
-    advancedEdit.quickRefreshFangYuanStylePreviews()
+    advancedEdit.quickRefreshShiYanStylePreviews()
   })
 }
 
 watch(
-  fangYuanStyleSelections,
+  shiYanStyleSelections,
   () => {
     fullRefresh()
   },
@@ -83,7 +83,7 @@ watch(
 )
 
 watch(
-  fangYuanStyleNumericValues,
+  shiYanStyleNumericValues,
   () => {
     handleNumericValueChange()
   },
@@ -91,7 +91,7 @@ watch(
 )
 
 function getSelectOptions(itemLabel: string) {
-  const item = fangYuanStyleItems.value.find((i) => i.label === itemLabel)
+  const item = shiYanStyleItems.value.find((i) => i.label === itemLabel)
   if (!item) return []
   return item.options.map((opt) => ({
     value: opt.value,
@@ -100,7 +100,7 @@ function getSelectOptions(itemLabel: string) {
 }
 
 function getNumericConfig(itemLabel: string) {
-  const item = fangYuanStyleItems.value.find((i) => i.label === itemLabel)
+  const item = shiYanStyleItems.value.find((i) => i.label === itemLabel)
   if (!item) return { min: 0, max: 2, step: 0.01 }
   const valueParamName = getValueParamName(item.paramName)
   const def = VALUE_PARAM_DEFAULTS[valueParamName]
@@ -114,7 +114,7 @@ function getNumericConfig(itemLabel: string) {
 
 <template>
   <div class="wrap">
-    <div class="fangyuan-style-panel">
+    <div class="shiyan-style-panel">
       <div class="left">
         <div class="sample-characters-section">
           <h3>样例字符</h3>
@@ -141,8 +141,8 @@ function getNumericConfig(itemLabel: string) {
             type="error"
             size="large"
             block
-            @click="handleApplyFangYuan"
-            @pointerup="handleApplyFangYuan"
+            @click="handleApplyShiYan"
+            @pointerup="handleApplyShiYan"
           >
             一键更新全部字库
           </n-button>
@@ -177,25 +177,25 @@ function getNumericConfig(itemLabel: string) {
             <div class="title">风格样式参数</div>
             <div class="style-list">
               <div
-                v-for="item in fangYuanStyleItems"
+                v-for="item in shiYanStyleItems"
                 :key="item.label"
                 class="style-item"
               >
                 <div class="style-item-label">{{ item.label }}</div>
                 <n-select
-                  :value="fangYuanStyleSelections[item.label] ?? 0"
+                  :value="shiYanStyleSelections[item.label] ?? 0"
                   :options="getSelectOptions(item.label)"
                   class="style-item-select"
                   @update:value="
                     (val: number) => {
-                      fangYuanStyleSelections[item.label] = val
+                      shiYanStyleSelections[item.label] = val
                       handleStyleSelectionChange()
                     }
                   "
                 />
                 <div class="numeric-row">
                   <n-input-number
-                    :value="fangYuanStyleNumericValues[item.label] ?? 1"
+                    :value="shiYanStyleNumericValues[item.label] ?? 1"
                     :min="getNumericConfig(item.label).min"
                     :max="getNumericConfig(item.label).max"
                     :step="getNumericConfig(item.label).step"
@@ -204,21 +204,21 @@ function getNumericConfig(itemLabel: string) {
                     @update:value="
                       (val: number | null) => {
                         if (val != null) {
-                          fangYuanStyleNumericValues[item.label] = val
+                          shiYanStyleNumericValues[item.label] = val
                           handleNumericValueChange()
                         }
                       }
                     "
                   />
                   <n-slider
-                    :value="fangYuanStyleNumericValues[item.label] ?? 1"
+                    :value="shiYanStyleNumericValues[item.label] ?? 1"
                     :min="getNumericConfig(item.label).min"
                     :max="getNumericConfig(item.label).max"
                     :step="getNumericConfig(item.label).step"
                     class="numeric-slider"
                     @update:value="
                       (val: number) => {
-                        fangYuanStyleNumericValues[item.label] = val
+                        shiYanStyleNumericValues[item.label] = val
                         handleNumericValueChange()
                       }
                     "
@@ -253,7 +253,7 @@ function getNumericConfig(itemLabel: string) {
   align-items: center;
   background-color: var(--dark-3);
 }
-.fangyuan-style-panel {
+.shiyan-style-panel {
   width: 100%;
   height: 100%;
   display: flex;
