@@ -62,6 +62,68 @@ function countSelfIntersections(points: Array<{ x: number; y: number }>): number
 }
 
 describe('竖折折钩 字重→100 均匀性', () => {
+  it.skipIf(!existsSync(FP_PATH))('锁定笔不随字重变化 (骨架写回跳过锁定组件)', async () => {
+    const g = await loadGlyph('竖折折钩', '手绘模板1')
+    const strokeFn = (strokeFnMap as any)[g.skeleton?.type || g.name]
+    if (!g.skeleton) {
+      g.skeleton = { type: g.name, ox: 0, oy: 0, dynamicWeight: true, onSkeletonBind: true }
+    }
+    if (!Array.isArray(g.parameters)) g.parameters = []
+    const { kai_strokes } = await import('@/templates/strokes_1')
+    const { genUUID } = await import('@/utils/uuid')
+    const { ParameterType } = await import('@/core/types')
+    const strokeDef = kai_strokes.find((x: any) => x.name === g.name)
+    if (strokeDef && !(g.parameters as any[]).some((x) => x?.name === '字重')) {
+      for (const param of strokeDef.params) {
+        ;(g.parameters as any[]).push({ uuid: genUUID(), name: param.name, type: ParameterType.Number, value: param.default, min: param.min || 0, max: param.max || 1000 })
+      }
+      ;(g.parameters as any[]).push({ uuid: genUUID(), name: '参考位置', type: ParameterType.Enum, value: 0, options: [{ value: 0, label: '默认' }, { value: 1, label: '右侧（上侧）' }, { value: 2, label: '左侧（下侧）' }] })
+      ;(g.parameters as any[]).push({ uuid: genUUID(), name: '弯曲程度', type: ParameterType.Number, value: 1, min: 0, max: 2 })
+    }
+    // 锁定第二支笔
+    const pen2 = (g.components || []).find((c: any) => c.type === 'pen' && c.layer === '图层_2')
+    if (pen2) pen2.lock = true
+    const before2 = pen2 ? JSON.stringify((pen2.value as any).points) : ''
+
+    const inst = instanceManager.acquireTemporaryInstance(g.uuid, () => new CustomGlyph(g), 'glyph') as any
+    try {
+      strokeFn.instanceBasicGlyph(g, inst)
+      const penComponents = (g.components || []).filter((c: any) => c.type === 'pen')
+      const measured = measurePenComponentsWeight(penComponents, skeletonToBones(inst.getSkeleton()))
+      const wParam = (g.parameters as any[]).find((p: any) => p?.name === '字重')
+      if (measured > 0) {
+        if (wParam) syncWeightParamToMeasured(wParam, measured)
+        g.skeleton.originWeight = measured
+        strokeFn.instanceBasicGlyph(g, inst)
+      }
+      strokeFn.bindSkeletonGlyph(g)
+      const postMeasured = measurePenComponentsWeight(penComponents, g.skeleton.skeletonBindData?.bones || [])
+      if (postMeasured > 0) {
+        g.skeleton.originWeight = postMeasured
+        const p = (g.parameters as any[]).find((x: any) => x?.name === '字重')
+        if (p) syncWeightParamToMeasured(p, postMeasured)
+      }
+      g.skeleton.onSkeletonBind = false
+      const wp = (g.parameters as any[]).find((x: any) => x?.name === '字重')
+      if (wp) wp.value = 100
+      strokeFn.instanceBasicGlyph(g, inst)
+      updateSkeletonTransformation(inst)
+    } finally {
+      instanceManager.releaseTemporaryInstance(g.uuid)
+    }
+
+    if (pen2) {
+      const after2 = JSON.stringify((pen2.value as any).points)
+      console.log('[w100] locked pen2 unchanged=', before2 === after2)
+      expect(after2).toBe(before2)
+    }
+    // 未锁定的笔应已变化 (字重写回)
+    const pen1 = (g.components || []).find((c: any) => c.type === 'pen' && c.layer === '图层_1')
+    const afterWeight = measurePenComponentsWeight([pen1], g.skeleton.skeletonBindData?.bones || [])
+    console.log('[w100] unlocked pen1 afterWeight=', afterWeight.toFixed(1))
+    expect(Math.abs(afterWeight - 100)).toBeLessThan(30)
+  }, 60000)
+
   it.skipIf(!existsSync(FP_PATH))('绑定后改字重 100: 字重均匀≈100 且无自交卷曲', async () => {
     const g = await loadGlyph('竖折折钩', '手绘模板1')
     const strokeFn = (strokeFnMap as any)[g.skeleton?.type || g.name]

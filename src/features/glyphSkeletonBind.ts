@@ -102,6 +102,8 @@ type SkeletonType = 'line' | 'curve' | 'heng' | 'shu' | 'pie' | 'na' |
  */
 function bakePenComponentTransformsIntoPoints(penComponents: IGlyphComponent[]): void {
   for (const comp of penComponents) {
+    // 锁定保护: 锁定的笔不做烘焙 (保持其点与盒原样)
+    if ((comp as any).lock) continue
     const penValue = comp.value as unknown as IPenComponent
     const baked = bakeComponentTransformIntoPoints(penValue.points as Array<{ x: number; y: number }>, {
       x: (comp as any).x,

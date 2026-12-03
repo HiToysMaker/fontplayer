@@ -189,6 +189,7 @@ const clearPenFillColor = () => handleChangeFillColor(null)
           <n-form-item :label="t('panels.paramsPanel.editMode.label')">
             <n-switch
               :value="(selectedComponent.value as IPenComponent)?.editMode"
+              :disabled="!!(selectedComponent as any)?.lock"
               @update:value="handleChangeEditMode"
             />
           </n-form-item>

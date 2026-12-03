@@ -251,6 +251,13 @@ const confirmLayerDialog = () => {
     return
   }
 
+  // 锁定保护: 锁定的组件不可变更图层
+  const layerTarget = editingGlyph.value.components?.find((c) => c.uuid === uuid)
+  if (layerTarget?.lock) {
+    layerDialogVisible.value = false
+    return
+  }
+
   // 新图层名称优先 (同时填写时以新名称为准, 创建/关联新图层)
   let layerName = layerDialogNewLayerName.value.trim()
   if (!layerName) {

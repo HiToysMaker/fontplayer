@@ -97,6 +97,7 @@ const panels = {
 				switchSelectionStay: '留在当前',
 			},
 				skeletonBinding: {
+				componentLocked: '该组件已锁定，无法编辑',
 					title: '骨架绑定',
 					freeEditOutline: '自由编辑轮廓',
 					editOutline: '编辑轮廓',
@@ -582,6 +583,7 @@ const panels = {
 				switchSelectionStay: 'Stay',
 			},
 				skeletonBinding: {
+				componentLocked: 'This component is locked and cannot be edited',
 					title: 'Skeleton Binding',
 					freeEditOutline: 'Free Edit Outline',
 					editOutline: 'Edit Contour',

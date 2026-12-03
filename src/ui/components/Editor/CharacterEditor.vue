@@ -731,18 +731,8 @@ const initTools = async () => {
   await gridOverlay.init()
   toolManager.registerTool('grid', gridOverlay)
   
-  // 默认激活选择工具
-  if (toolStore.tool === '' || toolStore.tool === 'select') {
-    if (import.meta.env.DEV) {
-      console.log('[CharacterEditor] initTools: toolStore.tool before switchTool:', toolStore.tool)
-    }
-    await toolManager.switchTool('select')
-    if (import.meta.env.DEV) {
-      console.log('[CharacterEditor] initTools: switched to select tool, toolStore.tool after switchTool:', toolStore.tool)
-    }
-  } else {
-    await toolManager.switchTool(toolStore.tool as ToolType)
-  }
+  // 每次进入编辑界面默认切换至选择工具 (不复用上一界面的工具, 如参数工具)
+  await toolManager.switchTool('select')
 }
 
 // 清理工具系统

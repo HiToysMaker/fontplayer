@@ -282,8 +282,8 @@
           </n-tooltip>
         </template>
 
-        <!-- 骨架提取按钮 - 仅在字符编辑模式显示 -->
-        <template v-if="editStatus === EditStatus.Edit">
+        <!-- 骨架提取按钮 - 仅在字符编辑模式且 DEV 环境显示 (生产环境隐藏) -->
+        <template v-if="editStatus === EditStatus.Edit && isDev">
           <div class="boolean-separator"></div>
           <n-tooltip trigger="hover" placement="bottom">
             <template #trigger>
@@ -332,6 +332,9 @@ import {
   openProgrammingWindow,
   setupProgrammingWindowBridge,
 } from '@/features/programming/programmingWindowBridge'
+
+// DEV 环境标志: 生产环境隐藏骨架提取按钮及其分隔线
+const isDev = import.meta.env.DEV
 
 const { t } = useI18n()
 const dialog = useDialog()

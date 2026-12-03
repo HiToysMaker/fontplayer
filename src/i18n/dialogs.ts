@@ -425,6 +425,7 @@ const dialogs = {
 			duplicateTitle: '提示',
 			duplicateBody: '导入字形时发现有与当前字形相同uuid的重复字形，自动忽略重复字形。',
 			duplicateConfirm: '确定',
+			exporting: '正在导出字形…',
 			exportSuccess: '导出字形成功',
 			importSuccess: '导入字形成功',
 			importInvalid: '无效的字形 JSON 文件',

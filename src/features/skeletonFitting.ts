@@ -1534,6 +1534,9 @@ export function applyFittedSamplesToComponents(
     const { comp, meta } = resolve(rangeIdx)
     if (!comp) continue
 
+    // 锁定保护: 锁定的笔不随骨架拖拽/参数变化写回 (轮廓保持锁定时的样子)
+    if ((comp as any).lock) continue
+
     if (!meta) {
       if (import.meta.env.DEV) {
         console.warn(LOG, 'meta missing for uuid=' + range.componentUUID +
@@ -1583,6 +1586,9 @@ export function applyPolylineSamplesToComponents(
     const range = componentSampleRanges[rangeIdx]
     const { comp, meta } = resolve(rangeIdx)
     if (!comp) continue
+
+    // 锁定保护: 锁定的笔不随骨架拖拽/参数变化写回 (轮廓保持锁定时的样子)
+    if ((comp as any).lock) continue
 
     if (!meta) {
       if (import.meta.env.DEV) {

@@ -13,6 +13,7 @@ import { orderedListWithItemsForGlyph } from '../utils/glyph'
 import { instanceManager } from '../instance/InstanceManager'
 import { executeGlyphScript } from '../script/ScriptExecutor'
 import { CustomGlyph } from '../instance/CustomGlyph'
+import { interpolateGlyphOutline, getPreviewDisplayUUIDs } from '@/features/variableInterpolation'
 
 /**
  * 可安全 console 的实例快照（避免整对象展开循环引用、也便于看 Pen 是否进 _components）
@@ -86,6 +87,12 @@ export function getContentVersion(glyph: ICustomGlyph): number {
   }
   if (glyph.components && Array.isArray(glyph.components)) {
     hash += glyph.components.length
+    // 可变参数当前值: 值变化 (插值目标轮廓变化) 必须使预览缓存失效
+    if (glyph.variables) {
+      for (const v of glyph.variables) {
+        hash += Math.round(Number(v.value) * 100)
+      }
+    }
     // 点指纹: 组件点数/位置变化 (如批量改字重写回) 必须使预览缓存失效。
     // 旧版本只含 uuid/名称/组件数, 跨工程同 uuid 同组件数会命中过期 IndexedDB 预览。
     for (const comp of glyph.components) {
@@ -258,6 +265,49 @@ export class GlyphRenderer {
         }
 
         logGlyphSel('afterScript', glyph, devSelLog, { componentsAfterScript: components.length })
+
+        // 可变参数字形: 预览显示当前所有参数值指向的最终插值轮廓 (仅显示图层),
+        // 字形编辑界面不受影响 (编辑画布走 CustomGlyph.render 的独立路径)。
+        if (glyph.variables && glyph.variables.length > 0) {
+          try {
+            const displayUUIDs = getPreviewDisplayUUIDs(glyph)
+            components = components.filter((c: any) => displayUUIDs.has(c.uuid))
+            const interp = interpolateGlyphOutline(glyph)
+            if (interp.success && interp.interpolatedComponents?.size) {
+              components = components.map((c: any) => {
+                const ip = interp.interpolatedComponents!.get(c.uuid)
+                if (!ip || c.type !== 'pen') return c
+                const rawPts = (c.value as any)?.points || []
+                return {
+                  ...c,
+                  x: ip.x,
+                  y: ip.y,
+                  w: ip.w,
+                  h: ip.h,
+                  rotation: ip.rotation,
+                  flipX: ip.flipX,
+                  flipY: ip.flipY,
+                  value: {
+                    ...(c.value as any),
+                    points: ip.points.map((pt: any, i: number) => ({
+                      ...(rawPts[i] || {}),
+                      x: pt.x,
+                      y: pt.y,
+                    })),
+                  },
+                }
+              })
+            }
+            logGlyphSel('afterVarInterp', glyph, devSelLog, {
+              displayComponents: components.length,
+              interpSuccess: interp.success,
+            })
+          } catch (e) {
+            if (import.meta.env.DEV) {
+              console.warn(`[GlyphRenderer] variable preview interpolation failed for ${glyph.name}:`, e)
+            }
+          }
+        }
 
         if (components.length === 0) {
           logGlyphSel('earlyReturn', glyph, devSelLog, { reason: 'components.length===0', action: 'clearCanvas' })

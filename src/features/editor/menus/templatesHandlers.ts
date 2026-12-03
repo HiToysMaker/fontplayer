@@ -13,7 +13,9 @@ import { PictureImportPipelineService } from '@/features/editor/services/Picture
 import { strokeFnMap } from '@/templates/strokeFnMap'
 import { ParameterType, EditStatus } from '@/core/types'
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
-import { glyphSkeletonBindFromRefGlyph } from '@/features/glyphSkeletonBind'
+import { glyphSkeletonBindFromRefGlyph, skeletonToBones } from '@/features/glyphSkeletonBind'
+import { measurePenComponentsWeight, syncWeightParamToMeasured } from '@/features/glyphWeight'
+import { bindSkeletonForVariables } from '@/features/skeletonVariableBind'
 import { executeGlyphScript, executeCharacterScript } from '@/core/script/ScriptExecutor'
 import { getBound } from '@/core/utils/math'
 import { genUUID } from '@/utils/uuid'
@@ -915,6 +917,99 @@ export async function importTemplateIcons(): Promise<void> {
   }
 }
 
+/**
+ * 模板包为瘦身剥离了骨架运行时绑定数据 (skeletonBindData); 导入后现场重建绑定,
+ * 否则 applySkeletonTransformation 无绑定数据直接跳过 → 改骨架参数轮廓不跟随。
+ */
+export function rebuildSkeletonBindForImportedGlyph(g: ICustomGlyph): void {
+  const strokeFn = (strokeFnMap as any)[g.name]
+  if (!strokeFn || !g.skeleton) return
+  const inst = instanceManager.acquireTemporaryInstance(
+    g.uuid,
+    () => new CustomGlyph(g),
+    'glyph',
+  ) as any
+  try {
+    strokeFn.instanceBasicGlyph(g, inst)
+    const penComponents = (g.components || []).filter((c: any) => c.type === 'pen')
+    const measured = measurePenComponentsWeight(penComponents, skeletonToBones(inst.getSkeleton()))
+    if (measured > 0) {
+      const wp = (g.parameters as any[] | undefined)?.find((x: any) => x?.name === '字重')
+      if (wp) syncWeightParamToMeasured(wp, measured)
+      g.skeleton.originWeight = measured
+      strokeFn.instanceBasicGlyph(g, inst)
+    }
+    strokeFn.bindSkeletonGlyph(g)
+    bindSkeletonForVariables(g)
+    const postMeasured = measurePenComponentsWeight(
+      penComponents,
+      g.skeleton.skeletonBindData?.bones || [],
+    )
+    if (postMeasured > 0) {
+      g.skeleton.originWeight = postMeasured
+      const wp = (g.parameters as any[] | undefined)?.find((x: any) => x?.name === '字重')
+      if (wp) syncWeightParamToMeasured(wp, postMeasured)
+    }
+    g.skeleton.onSkeletonBind = false
+  } finally {
+    instanceManager.releaseTemporaryInstance(g.uuid)
+  }
+}
+
+/**
+ * 字玩手绘模板（笔画）: 从 public/templates/hand_drawn_strokes.json 加载
+ * v7 打包的全部手绘笔画字形 (含样式变量/骨架绑定/字重100/字玩风格 tag)。
+ * 同名笔画先移除再写入 (幂等重导)。
+ */
+export async function importTemplateHandDrawn(): Promise<void> {
+  const projectStore = useProjectStore()
+  const editorStore = useEditorStore()
+  const file = projectStore.selectedFile
+  if (!file) return
+  ensureStrokeGlyphs(file)
+
+  projectStore.loading = true
+  projectStore.loadingMessage = '正在加载字玩手绘模板（笔画）…'
+  try {
+    const base = strokesPublicBaseUrl()
+    const res = await fetch(`${base}templates/hand_drawn_strokes.json`, { cache: 'no-store' })
+    if (!res.ok) {
+      throw new Error(`无法加载手绘模板数据: ${res.status}`)
+    }
+    const data = await res.json()
+    const glyphs: ICustomGlyph[] = Array.isArray(data?.stroke_glyphs) ? data.stroke_glyphs : []
+    if (glyphs.length === 0) {
+      throw new Error('手绘模板数据为空')
+    }
+    projectStore.loadingTotal = Math.max(1, glyphs.length)
+    let idx = 0
+    for (const g of glyphs) {
+      // 仅替换同名**同风格**的字形 (重复导入同一模板 = 刷新);
+      // 不同风格的同名笔画 (字玩标准黑体/手绘模板1/手绘模板2) 共存, 不得互相覆盖
+      const existingIdx = (file.stroke_glyphs as ICustomGlyph[]).findIndex(
+        (x) => x.name === g.name && (x.style ?? '') === (g.style ?? ''),
+      )
+      if (existingIdx !== -1) file.stroke_glyphs!.splice(existingIdx, 1)
+      file.stroke_glyphs!.push(g)
+
+      // 现场重建骨架绑定 (模板包已剥离运行时绑定数据)
+      rebuildSkeletonBindForImportedGlyph(g)
+      idx++
+      projectStore.loadingProgress = idx
+      if (idx % 8 === 7) {
+        await new Promise((r) => setTimeout(r, 0))
+      }
+    }
+    projectStore.markFileUnsaved(file.uuid)
+    editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+  } finally {
+    projectStore.loading = false
+    projectStore.loadingMessage = ''
+    projectStore.loadingTotal = 0
+    projectStore.loadingProgress = 0
+  }
+}
+
 export const templateHandlers: Record<string, () => Promise<void>> = {
   'template-2': importTemplate2,
   'template-3': importTemplate3,
@@ -922,6 +1017,7 @@ export const templateHandlers: Record<string, () => Promise<void>> = {
   'template-6': importTemplate6,
   'template-7': importTemplate7,
   'template-8': importTemplate8,
+  'template-hand-drawn': importTemplateHandDrawn,
   'template-digits': importTemplateDigits,
   'template-letters': importTemplateLetters,
   'template-symbols': importTemplateSymbols,

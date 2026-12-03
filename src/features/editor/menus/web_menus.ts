@@ -96,11 +96,15 @@ const getWebMenu = (): Array<IMenu> => {
 				{ label: tm('menus.templates.test6'), key: 'template-6', click: (handlers: IHandlerMap) => { handlers['template-6']() } },
 				{ label: tm('menus.templates.test7'), key: 'template-7', click: (handlers: IHandlerMap) => { handlers['template-7']() } },
 				{ label: tm('menus.templates.test8'), key: 'template-8', click: (handlers: IHandlerMap) => { handlers['template-8']() } },
+				{ label: tm('menus.templates.hand_drawn'), key: 'template-hand-drawn', click: (handlers: IHandlerMap) => { handlers['template-hand-drawn']() } },
 				{ label: tm('menus.templates.digits'), key: 'template-digits', click: (handlers: IHandlerMap) => { handlers['template-digits']() } },
 				{ label: tm('menus.templates.letters'), key: 'template-letters', click: (handlers: IHandlerMap) => { handlers['template-letters']() } },
 				{ label: tm('menus.templates.symbols'), key: 'template-symbols', click: (handlers: IHandlerMap) => { handlers['template-symbols']() } },
-				{ label: tm('menus.templates.test'), key: 'template-test', click: (handlers: IHandlerMap) => { handlers['template-test']() } },
-				{ label: tm('menus.templates.icons'), key: 'template-icons', click: (handlers: IHandlerMap) => { handlers['template-icons']() } },
+				// 测试模板 / 图标模板: 仅 DEV 显示
+				...((import.meta as any).env.DEV ? [
+					{ label: tm('menus.templates.test'), key: 'template-test', click: (handlers: IHandlerMap) => { handlers['template-test']() } },
+					{ label: tm('menus.templates.icons'), key: 'template-icons', click: (handlers: IHandlerMap) => { handlers['template-icons']() } },
+				] : []),
 			]
 		},
 		{

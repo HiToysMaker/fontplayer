@@ -117,11 +117,16 @@ export class SelectTool extends BaseTool {
     
     const selectedComponent = isGlyph ? (glyphStore as any).selectedComponent : (characterStore as any).selectedComponent
 
+    // 锁定组件: 停用 penSelectTool (锁定即使编辑模式开启也不可编辑)
+    if (selectedComponent?.lock && this.penSelectTool?.isToolActive()) {
+      this.penSelectTool.deactivate()
+    }
+
     // 检查是否是钢笔组件且处于编辑模式
     if (selectedComponent && selectedComponent.type === 'pen') {
       const penComponent = selectedComponent.value as unknown as IPenComponent
       // 确保 editMode 属性存在（可能因为 modifyComponent 更新时被保留）
-      if (penComponent && penComponent.editMode === true) {
+      if (penComponent && penComponent.editMode === true && !selectedComponent.lock) {
         // 激活 penSelectTool
         if (!this.penSelectTool.isToolActive()) {
           // 重置初始边界框，确保每次进入编辑模式时重新计算
@@ -466,8 +471,8 @@ export class SelectTool extends BaseTool {
     
     for (let i = orderedList.length - 1; i >= 0; i--) {
       const component = orderedList[i]
-      if (!component || !component.type || component.type === 'group' || !component.visible) continue
-      
+      if (!component || !component.type || component.type === 'group' || !component.visible || component.lock) continue
+
       // 先检查边界框
       let isInBounds = false
       if (component.type === 'glyph') {
@@ -515,6 +520,13 @@ export class SelectTool extends BaseTool {
         this.selectControl = 'null'
         return
       }
+    }
+
+    // 锁定保护: 已选中组件的移动/缩放/旋转手柄一律不启动
+    if (selectedComponent?.lock) {
+      this.mousedown = false
+      this.selectControl = 'null'
+      return
     }
     
     // 如果点击的是其他组件（不是当前选中的钢笔组件），正常处理选择切换
@@ -902,7 +914,7 @@ export class SelectTool extends BaseTool {
 
     for (let i = orderedList.length - 1; i >= 0; i--) {
       const component = orderedList[i]
-      if (!component || !component.type || component.type === 'group' || !component.visible) continue
+      if (!component || !component.type || component.type === 'group' || !component.visible || component.lock) continue
 
       let isInBounds = false
       if (component.type === 'glyph') {

@@ -498,12 +498,8 @@ const initTools = async () => {
   await rectangleTool.init()
   toolManager.registerTool('rectangle', rectangleTool)
   
-  // 默认激活选择工具
-  if (toolStore.tool === '' || toolStore.tool === 'select') {
-    await toolManager.switchTool('select')
-  } else {
-    await toolManager.switchTool(toolStore.tool as ToolType)
-  }
+  // 每次进入编辑界面默认切换至选择工具 (不复用上一界面的工具, 如参数工具)
+  await toolManager.switchTool('select')
 }
 
 // 清理工具系统

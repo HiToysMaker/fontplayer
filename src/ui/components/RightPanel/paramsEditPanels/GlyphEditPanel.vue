@@ -193,6 +193,11 @@ function findInnerPenComponents(glyphValue: ICustomGlyph): IGlyphComponent[] {
 async function handleEnterFreeEdit() {
   try {
     if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') return
+    // 锁定保护: 锁定的字形组件不可进入自由编辑
+    if ((selectedComponent.value as any)?.lock) {
+      message.warning(t('panels.paramsPanel.skeletonBinding.componentLocked'))
+      return
+    }
     const glyphValue = selectedComponent.value.value as ICustomGlyph
     const innerPens = findInnerPenComponents(glyphValue)
     if (innerPens.length === 0) {
@@ -316,6 +321,10 @@ async function handleEnterFreeEdit() {
 }
 
 async function handleRebind() {
+  if ((selectedComponent.value as any)?.lock) {
+    message.warning(t('panels.paramsPanel.skeletonBinding.componentLocked'))
+    return
+  }
   if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') return
   let glyphValue = selectedComponent.value.value as ICustomGlyph
   const innerPens = findInnerPenComponents(glyphValue)
@@ -1078,9 +1087,17 @@ const glyphVariables = computed(() => {
 function handleVariableChange(variable: { uuid: string; name: string; value: number }) {
   if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') return
 
+  // 锁定保护: 锁定的字形组件不可调整可变参数
+  if ((selectedComponent.value as any)?.lock) {
+    warnLockedThrottled()
+    return
+  }
+
   const glyphComponents = selectedComponents.value.filter(c => c.type === 'glyph')
 
   for (const comp of glyphComponents) {
+    // 锁定保护: 多选场景下跳过锁定组件
+    if ((comp as any)?.lock) continue
     const glyphValue = comp.value as ICustomGlyph
     if (!glyphValue?.variables) continue
 
@@ -1147,6 +1164,11 @@ function handleGlyphSkeletonComponentParamChange(
   parameter: IParameter,
   value: number | string,
 ): void {
+  // 锁定保护: 锁定的字形组件不可调整参考字形参数
+  if (comp?.lock) {
+    message.warning(t('panels.paramsPanel.skeletonBinding.componentLocked'))
+    return
+  }
   const glyphValue = comp.value as any
   const skeleton = glyphValue?.skeleton
   if (!skeleton?.referenceGlyphData) return
@@ -1221,8 +1243,25 @@ function applyOxOyToInstance(inst: any) {
 }
 
 // 处理参数值修改
+// 锁定提示节流: 滑杆拖动会连续触发多次 handler, 短时间窗口内只提示一次;
+// 窗口过期后 (如间隔几分钟) 再次尝试修改会重新提示。
+const LOCKED_WARN_THROTTLE_MS = 3000
+let lastLockedWarnAt = 0
+function warnLockedThrottled() {
+  const now = Date.now()
+  if (now - lastLockedWarnAt < LOCKED_WARN_THROTTLE_MS) return
+  lastLockedWarnAt = now
+  message.warning(t('panels.paramsPanel.skeletonBinding.componentLocked'))
+}
+
 const handleChangeParameter = async (parameter: IParameter, value: number | string) => {
   if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') {
+    return
+  }
+
+  // 锁定保护: 锁定的字形组件不可通过参数改变样式 (字符/字形编辑界面共用此面板)
+  if ((selectedComponent.value as any)?.lock) {
+    warnLockedThrottled()
     return
   }
 
@@ -1265,6 +1304,8 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
 
     // 重建每个选中 glyph 组件的 value（常量值由 constantsMap 在渲染时读取）
     for (const comp of glyphComponents) {
+      // 锁定保护: 多选场景下跳过锁定组件
+      if ((comp as any)?.lock) continue
       const gv = comp.value as ICustomGlyph
       if (!gv?.parameters) continue
       const updated = { ...gv, parameters: [...gv.parameters] }
@@ -1294,6 +1335,8 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
 
   // === Number / Enum 类型：按参数名称匹配，遍历所有选中 glyph 组件 ===
   for (const comp of glyphComponents) {
+    // 锁定保护: 多选场景下跳过锁定组件
+    if ((comp as any)?.lock) continue
     const glyphValue = comp.value as ICustomGlyph
     if (!glyphValue || !Array.isArray(glyphValue.parameters)) continue
 

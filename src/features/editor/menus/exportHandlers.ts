@@ -23,14 +23,40 @@ export function createExportHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
       return
     }
 
-    const payload = GlyphImportExportService.buildExportPayload(file, editorStore.editStatus)
-    if (!payload) {
+    const info = GlyphImportExportService.getGlyphExportInfo(file, editorStore.editStatus)
+    if (!info) {
       message.warning(t('dialogs.glyphImportExport.needProject'))
       return
     }
 
-    const info = GlyphImportExportService.getGlyphExportInfo(file, editorStore.editStatus)
     const defaultFileName = info?.defaultFileName ?? 'glyphs.json'
+
+    // 逐字形序列化 + 进度条 (骨架运行时绑定数据已剥离, 大量字形序列化仍需分批让出主线程)
+    const list = info.list ?? []
+    const glyphs: unknown[] = []
+    projectStore.loading = true
+    projectStore.loadingTotal = Math.max(1, list.length)
+    projectStore.loadingProgress = 0
+    projectStore.loadingMessage = t('dialogs.glyphImportExport.exporting')
+    try {
+      for (let i = 0; i < list.length; i++) {
+        glyphs.push(GlyphImportExportService.serializeGlyphForExport(list[i], { clearScript: false }))
+        projectStore.loadingProgress = i + 1
+        // 每字形让出主线程: 进度条可感知 (无论序列化多快)
+        await new Promise((r) => setTimeout(r, 0))
+      }
+    } finally {
+      projectStore.loading = false
+      projectStore.loadingProgress = 0
+      projectStore.loadingTotal = 0
+      projectStore.loadingMessage = ''
+    }
+
+    const payload = {
+      version: '2.0',
+      glyphs,
+      constants: file.constants ?? [],
+    }
     const json = JSON.stringify(payload, null, 2)
 
     try {

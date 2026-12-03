@@ -306,6 +306,10 @@ export const useGlyphStore = defineStore('glyph', () => {
 
     const component = findComponentInTree(editingGlyph.value.components, uuid)
     if (component) {
+      // 锁定保护: 仅允许 lock/visible 本身
+      if (component.lock && !Object.keys(updates).every((k) => k === 'lock' || k === 'visible')) {
+        return false
+      }
       Object.assign(component, updates)
       return true
     }
@@ -320,7 +324,14 @@ export const useGlyphStore = defineStore('glyph', () => {
     
     const component = findComponentInTree(editingGlyph.value.components, uuid)
     if (!component) return false
-    
+
+    // 锁定保护: 锁定的组件拒绝一切修改, 仅允许 lock/visible 本身 (解锁/显隐切换)
+    if (component.lock) {
+      const keys = Object.keys(options)
+      const onlyLockControls = keys.every((k) => k === 'lock' || k === 'visible')
+      if (!onlyLockControls) return false
+    }
+
     Object.keys(options).forEach((key: string) => {
       const optionValue = (options as any)[key]
       if (key === 'value' && typeof optionValue === 'object' && optionValue !== null) {
@@ -376,6 +387,9 @@ export const useGlyphStore = defineStore('glyph', () => {
     if (index === -1) return false
 
     const removed = glyph.components[index]
+
+    // 锁定保护: 锁定的组件不可删除 (仅允许解锁/显隐)
+    if (removed?.lock) return false
 
     // 从 orderedList 中删除
     removeOrderedItem(uuid)

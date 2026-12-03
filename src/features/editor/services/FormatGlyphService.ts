@@ -301,6 +301,13 @@ export const formatContainerGlyphComponents = (
       return
     }
     processed.add(component.uuid)
+    if (component.type === ComponentType.CustomGlyph && (component as any).lock) {
+      // 锁定保护: 锁定的脚本字形组件不展开, 原样保留
+      const clonedLocked = deepClone(component)
+      formattedComponents.push(clonedLocked as IComponent)
+      formattedOrder.push({ type: 'component', uuid: (clonedLocked as IComponent).uuid })
+      return
+    }
     if (component.type === ComponentType.CustomGlyph) {
       const { components, orderedItems } = expandGlyphComponent(
         component as IGlyphComponent,
@@ -323,6 +330,13 @@ export const formatContainerGlyphComponents = (
 
   container.components.forEach((component) => {
     if (processed.has(component.uuid)) {
+      return
+    }
+    if (component.type === ComponentType.CustomGlyph && (component as any).lock) {
+      // 锁定保护: 锁定的脚本字形组件不展开, 原样保留
+      const clonedLocked = deepClone(component)
+      formattedComponents.push(clonedLocked as IComponent)
+      formattedOrder.push({ type: 'component', uuid: (clonedLocked as IComponent).uuid })
       return
     }
     if (component.type === ComponentType.CustomGlyph) {

@@ -456,7 +456,7 @@ export class PenSelectTool extends BaseTool {
     const isGlyph = this.config.mode === 'glyph'
 
     const selectedComponent = isGlyph ? (glyphStore as any).selectedComponent : (characterStore as any).selectedComponent
-    if (!selectedComponent || !selectedComponent.visible || selectedComponent.type !== 'pen') {
+    if (!selectedComponent || !selectedComponent.visible || selectedComponent.lock || selectedComponent.type !== 'pen') {
       this.mousedown = false
       return
     }
@@ -564,7 +564,7 @@ export class PenSelectTool extends BaseTool {
     const isGlyph = this.config.mode === 'glyph'
 
     const selectedComponent = isGlyph ? (glyphStore as any).selectedComponent : (characterStore as any).selectedComponent
-    if (!selectedComponent || !selectedComponent.visible || selectedComponent.type !== 'pen') return
+    if (!selectedComponent || !selectedComponent.visible || selectedComponent.lock || selectedComponent.type !== 'pen') return
 
     const penComponent = selectedComponent.value as unknown as IPenComponent
     if (!penComponent.editMode) return
@@ -736,6 +736,15 @@ export class PenSelectTool extends BaseTool {
    * Delete/Backspace：删除选中锚点
    */
   onKeyDown(e: KeyboardEvent): void {
+    // 锁定组件: 忽略一切编辑相关按键 (Enter 清除选择不在此列, 走下方分支)
+    {
+      const characterStore = useCharacterStore()
+      const glyphStore = useGlyphStore()
+      const isGlyph = this.config.mode === 'glyph'
+      const selectedComponent = isGlyph ? (glyphStore as any).selectedComponent : (characterStore as any).selectedComponent
+      if (selectedComponent?.lock && e.code !== 'Enter' && e.code !== 'Escape') return
+    }
+
     // 骨架自由编辑模式：Enter 不做清除选择
     const isSkeleton = !!this.resolveSkeletonContext()
 

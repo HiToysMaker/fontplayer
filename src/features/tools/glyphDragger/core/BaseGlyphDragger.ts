@@ -586,7 +586,12 @@ export abstract class BaseGlyphDragger {
 
     // 切换到真正开始拖拽之前，先确保 context.component 是 store 的最新对象引用
     this.syncContextFromStore()
-    
+
+    // 锁定保护: 锁定的字形组件不可拖拽 (整体拖拽与关节/骨架拖拽一并拦截)
+    if ((this.context.component as any)?.lock) {
+      return
+    }
+
     this._cachedRect = this.canvas.getBoundingClientRect()
     const mouseX = this.getCoord(e.clientX - this._cachedRect.left)
     const mouseY = this.getCoord(e.clientY - this._cachedRect.top)

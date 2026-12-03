@@ -29,6 +29,7 @@ export function createTemplateMenuHandlers(ctx: MenuHandlerContext): MenuHandler
     'template-6': () => runTemplate('template-6'),
     'template-7': () => runTemplate('template-7'),
     'template-8': () => runTemplate('template-8'),
+    'template-hand-drawn': () => runTemplate('template-hand-drawn'),
     'template-digits': () => runTemplate('template-digits'),
     'template-letters': () => runTemplate('template-letters'),
     'template-symbols': () => runTemplate('template-symbols'),

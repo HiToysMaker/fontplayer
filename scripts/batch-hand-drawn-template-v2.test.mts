@@ -40,7 +40,7 @@ function decompressGlyphBundle(decoded: any): any | null {
 
 const DIR = '/Users/xuepei/Documents/data/字玩默认模板/工程数据'
 const INPUT = join(DIR, '字玩手绘笔画模板_v1.fp')
-const OUTPUT = join(DIR, '字玩手绘笔画模板_v7.fp')
+const OUTPUT = join(DIR, '字玩手绘笔画模板_v8.fp')
 
 const TEMPLATE_ORDER: Record<string, number> = { 字玩手绘模板1: 0, 字玩手绘模板2: 1 }
 const HEI_ORDER = new Map(hei_strokes.map((s: any, i: number) => [s.name, i]))
@@ -82,6 +82,20 @@ describe('批量加工手绘笔画模板 v1 → v2', () => {
     for (const g of strokes) {
       if (typeof g.style === 'string' && g.style && !g.style.startsWith('字玩')) {
         g.style = `字玩${g.style}`
+      }
+    }
+
+    // 组件规范化: 模板数据中不允许隐藏/锁定/编辑态的笔 (历史工程可能遗留
+    // visible:false 导致字符中导入后轮廓不渲染; editMode:true 携带编辑态语义)
+    for (const g of strokes) {
+      for (const c of g.components || []) {
+        if (c?.type === 'pen') {
+          c.visible = true
+          c.lock = false
+          if (c.value) {
+            c.value.editMode = false
+          }
+        }
       }
     }
 
@@ -224,6 +238,26 @@ describe('批量加工手绘笔画模板 v1 → v2', () => {
 
     console.log('\n排序后前 6:', withIdx.slice(0, 6).map((x) => `${x.g.style}/${x.g.name}`).join(' '))
     console.log('排序后 31-36:', withIdx.slice(31, 37).map((x) => `${x.g.style}/${x.g.name}`).join(' '))
+
+    // 5a) 模板打包: 将处理后的字形包写入 public/templates (供「字玩手绘模板（笔画）」菜单加载)。
+    // 剥离运行时绑定数据 (skeletonBindData/variableKeyframeBinds 等): 轮廓点已是字重100
+    // 烘焙态, 无绑定数据时重进变换为 no-op (零扭曲); 变量/图层/骨架类型/字重参数保留。
+    if (process.env.PACK_HAND_DRAWN) {
+      const packPath = join(process.cwd(), 'public/templates/hand_drawn_strokes.json')
+      const packBundle = JSON.parse(JSON.stringify(bundle))
+      for (const g of (packBundle as any).stroke_glyphs || []) {
+        if (g?.skeleton) {
+          delete g.skeleton.skeletonBindData
+          delete g.skeleton.glyphSkeletonBindData
+          delete g.skeleton.variableKeyframeBinds
+          delete g.skeleton.cachedRefLines
+          delete g.skeleton.cachedJoints
+        }
+      }
+      writeFileSync(packPath, JSON.stringify(packBundle))
+      console.log('已打包模板数据:', packPath, 'stroke_glyphs=', (packBundle as any).stroke_glyphs.length)
+      return
+    }
 
     // 5) 重编码: 原头部 + 原字符块 (本工程为空) + 新字形包 gzip → 加密 → 写入
     const glyphBundleJson = JSON.stringify(bundle)

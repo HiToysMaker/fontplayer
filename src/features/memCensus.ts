@@ -35,34 +35,26 @@ function countBindRetained(): { retained: number; total: number } {
   const file = ps.selectedFile as any
   let retained = 0
   let total = 0
-  const lists = [file?.characterList, file?.glyphs, file?.stroke_glyphs, file?.radical_glyphs, file?.comp_glyphs]
-  const walk = (obj: any) => {
-    if (!obj || typeof obj !== 'object') return
-    if (obj.skeleton?.skeletonBindData || obj.skeleton?.glyphSkeletonBindData) {
-      total++
-      const bd = obj.skeleton.skeletonBindData || obj.skeleton.glyphSkeletonBindData
-      if (bd?._sampleBindData?._pointsBonesMap || bd?._sampleBindData?.originalPoints) {
-        retained++
-      }
-    }
-    for (const list of lists) {
-      if (!list) continue
-      for (const item of list) walk(item)
+  // 扁平两级遍历 (原实现递归内重入全部列表, 共享引用时指数级递归 → 栈溢出)
+  const check = (g: any) => {
+    if (!g?.skeleton) return
+    const bd = g.skeleton.skeletonBindData || g.skeleton.glyphSkeletonBindData
+    if (!bd) return
+    total++
+    if (bd?._sampleBindData?._pointsBonesMap || bd?._sampleBindData?.originalPoints) {
+      retained++
     }
   }
-  // 只遍历四个字形列表(字符列表内的 glyph 组件 value 也计入)
-  for (const list of lists) {
+  const glyphLists = [file?.glyphs, file?.stroke_glyphs, file?.radical_glyphs, file?.comp_glyphs]
+  for (const list of glyphLists) {
     if (!list) continue
-    for (const item of list) {
-      if (item?.components) {
-        for (const c of item.components) {
-          if (c?.value?.components) {
-            for (const inner of c.value.components) walk(inner)
-          }
-          walk(c?.value)
-        }
-      }
-      walk(item)
+    for (const item of list) check(item)
+  }
+  // 字符列表: metadata 若携带 components 则检查其 glyph 组件 value
+  for (const meta of file?.characterList || []) {
+    if (!meta?.components) continue
+    for (const c of meta.components) {
+      if (c?.type === 'glyph') check(c.value)
     }
   }
   return { retained, total }

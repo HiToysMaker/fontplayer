@@ -87,6 +87,19 @@ export function serializeGlyphForExport(
     script: clearScript ? null : glyph.script,
     skeleton: glyph.skeleton ? R.clone(glyph.skeleton) : null,
     style: glyph.style,
+    layers: glyph.layers ? R.clone(glyph.layers) : undefined,
+    variables: glyph.variables?.length ? R.clone(glyph.variables) : undefined,
+  }
+
+  // 剥离骨架运行时绑定数据 (skeletonBindData 采样/带子数据可达数百 KB, 且可重建):
+  // 否则导出 JSON 巨大导致 stringify 卡顿; 轮廓点已是烘焙态, 导入后无绑定数据即无变换。
+  if (data.skeleton) {
+    const sk = data.skeleton as Record<string, unknown>
+    delete sk.skeletonBindData
+    delete sk.glyphSkeletonBindData
+    delete sk.variableKeyframeBinds
+    delete sk.cachedRefLines
+    delete sk.cachedJoints
   }
 
   if (clearScript) {

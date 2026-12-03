@@ -1,5 +1,5 @@
 <template>
-  <div class="glyph" :class="`glyph-${glyph.uuid}`">
+  <div class="glyph" :class="[`glyph-${glyph.uuid}`, { 'glyph--no-actions': showActions === false }]">
     <span class="preview">
       <div v-if="showEmptyLines" class="empty-line-1"></div>
       <div v-if="showEmptyLines" class="empty-line-2"></div>
@@ -10,6 +10,7 @@
         :height="canvasHeight"
         class="preview-canvas"
       />
+      <span v-if="styleTagLabel" class="style-tag">{{ styleTagLabel }}</span>
     </span>
     <span class="info">
       <span class="name">{{ glyph.name }}</span>
@@ -90,6 +91,13 @@ const projectStore = useProjectStore()
 const glyphStore = useGlyphStore()
 const dialog = useDialog()
 const message = useMessage()
+
+// 风格标签: 默认显示前 6 字, 超出省略
+const styleTagLabel = computed(() => {
+  const st = String(props.glyph.style ?? '').trim()
+  if (!st) return ''
+  return st.length > 6 ? `${st.slice(0, 6)}…` : st
+})
 
 // 检查是否应该显示空字形红线
 const showEmptyLines = computed(() => {
@@ -761,6 +769,33 @@ onUnmounted(() => {
 
 .glyph:hover .icon-group {
   display: flex;
+}
+
+/* 风格标签: 预览右上角小标, hover 时让位给三个操作按钮 (选择列表无按钮则常显) */
+.glyph .preview .style-tag {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  z-index: 5;
+  max-width: calc(100% - 10px);
+  padding: 1px 4px;
+  font-size: 10px;
+  line-height: 14px;
+  background-color: var(--primary-0);
+  color: var(--light-0);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.glyph:not(.glyph--no-actions):hover .style-tag {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .delete-icon,
