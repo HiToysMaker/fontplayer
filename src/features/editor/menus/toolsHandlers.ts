@@ -43,6 +43,16 @@ export function createToolsHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
       }
       const { path: unitedPath, pathsToRemove } = result
       const newComponents = pathToEditingPenComponents(unitedPath)
+      // 清除预置的编辑空间 contour/preview 缓存: 转换器发现缓存存在会直接复用,
+      // 而该缓存是编辑空间坐标 (未做字体坐标转换) → 列表预览渲染到错误位置 (看起来为空)
+      for (const c of newComponents) {
+        const v = (c as any).value
+        if (v) {
+          v.contour = undefined
+          v.preview = undefined
+          v.contour2 = undefined
+        }
+      }
       pathsToRemove.forEach((p) => p.remove())
       unitedPath.remove()
       if (!newComponents.length) {
