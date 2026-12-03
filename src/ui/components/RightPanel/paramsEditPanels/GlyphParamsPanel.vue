@@ -63,6 +63,7 @@ import { removeSkeletonFromGlyph } from '@/features/skeletonLifecycle'
 import { finalizePenEditModeForGlyph } from '@/features/tools/select/penLayoutSync'
 import { glyphSkeletonBindFromRefGlyph, glyphSkeletonRebind, skeletonToBones, measureGlyphSkeletonPenWeight, applyGlyphSkeletonTransformation } from '@/features/glyphSkeletonBind'
 import { GlyphSkeletonDragger } from '@/features/glyphSkeletonDragger'
+import { getRestrictRuleMinMax } from '@/templates/config/restrict'
 
 const { t } = useI18n()
 const glyphStore = useGlyphStore()
@@ -74,6 +75,20 @@ const dialogsStore = useDialogsStore()
 const skeletonDragger = new GlyphSkeletonDragger()
 
 const editGlyph = computed<any>(() => (glyphStore as any).editingGlyph)
+
+/**
+ * 默认模板工程中，笔画字形本身的延伸参数始终使用 restrict 规则 min/max；
+ * 其他工程（如模板菜单导入的模板笔画）返回 null，使用原始数据。
+ */
+function glyphRestrictMinMax(paramName: string): { min?: number; max?: number } | null {
+  const name = (editGlyph.value as any)?.name
+  if (!name) return null
+  return getRestrictRuleMinMax(projectStore.selectedFile?.tag, name, paramName)
+}
+
+function glyphRestrictEffectiveMax(param: IParameter): number {
+  return glyphRestrictMinMax(param.name)?.max ?? param.max ?? 1000
+}
 
 /**
  * 解析当前实例池中的编辑实例 —— 必须每次现取, 不能用 computed 缓存:
@@ -1183,17 +1198,17 @@ onUnmounted(() => {
             <div v-if="parameter.type === ParameterType.Number" style="width: 100%;">
               <n-input-number
                 :value="parameter.value as number"
-                :min="parameter.min ?? 0"
-                :max="parameter.max ?? 1000"
-                :step="(parameter.max ?? 1000) <= 10 ? 0.01 : 1"
-                :precision="(parameter.max ?? 1000) <= 10 ? 2 : 0"
+                :min="glyphRestrictMinMax(parameter.name)?.min ?? parameter.min ?? 0"
+                :max="glyphRestrictMinMax(parameter.name)?.max ?? parameter.max ?? 1000"
+                :step="glyphRestrictEffectiveMax(parameter) <= 10 ? 0.01 : 1"
+                :precision="glyphRestrictEffectiveMax(parameter) <= 10 ? 2 : 0"
                 @update:value="(v) => handleChangeParameter(parameter, v)"
               />
               <n-slider
                 style="margin-top: 8px;"
-                :min="parameter.min ?? 0"
-                :max="parameter.max ?? 1000"
-                :step="(parameter.max ?? 1000) <= 10 ? 0.01 : 1"
+                :min="glyphRestrictMinMax(parameter.name)?.min ?? parameter.min ?? 0"
+                :max="glyphRestrictMinMax(parameter.name)?.max ?? parameter.max ?? 1000"
+                :step="glyphRestrictEffectiveMax(parameter) <= 10 ? 0.01 : 1"
                 @update:value="(v) => handleChangeParameter(parameter, v)"
                 :value="parameter.value as number"
               />

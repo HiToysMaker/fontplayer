@@ -56,8 +56,10 @@ import { addMissingShiYanStrokes } from '@/features/temporaryScripts/addMissingS
 import { mergeShiYanStrokePairsInCharacter } from '@/features/temporaryScripts/shiYanStrokePairMerge'
 import { ensureAsciiGlyphsLoaded, introduceAsciiGlyphComponentForCharacter, type AsciiGlyphLookup } from '@/features/temporaryScripts/addAsciiGlyphs'
 
-/** 带此 tag 的工程在加载完成后会为字符列表补全部件分解数据（高级编辑「脚本」Tab 亦仅在此 tag 下显示） */
-export const DEFAULT_TEMPLATE_PROJECT_TAG = '字玩默认模板工程'
+/** 带此 tag 的工程在加载完成后会为字符列表补全部件分解数据（高级编辑「脚本」Tab 亦仅在此 tag 下显示）。
+ *  常量定义在 templates/config/restrict.ts（约束规则共享配置），此处仅转发保持既有导入路径。 */
+import { DEFAULT_TEMPLATE_PROJECT_TAG } from '@/templates/config/restrict'
+export { DEFAULT_TEMPLATE_PROJECT_TAG }
 
 /** 带此 tag 的工程加载完成后同样补全部件分解数据，用于 AI 功能测试场景 */
 export const AI_FEATURE_TEST_TAG = 'AI功能测试'

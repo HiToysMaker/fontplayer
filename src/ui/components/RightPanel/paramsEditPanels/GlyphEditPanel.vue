@@ -37,7 +37,7 @@ import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { glyphSkeletonBind, glyphSkeletonRebind } from '@/features/glyphSkeletonBind'
 import { releaseStoredBindRuntimeData } from '@/features/skeletonSampling'
-import { rule1 } from '@/templates/config/restrict'
+import { rule1, getRestrictRuleMinMax } from '@/templates/config/restrict'
 import { DEFAULT_TEMPLATE_PROJECT_TAG } from '@/features/editor/services/ProjectLoader'
 import { orderedListWithItemsForGlyph } from '@/core/utils/glyph'
 import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
@@ -78,15 +78,11 @@ function getGlyphNameForRestrict(): string {
 }
 
 function getRestrictedMinMax(paramName: string): { min?: number; max?: number } | null {
-  if (!isRestrictProject.value) return null
-  if (!paramRestrictEnabled.value) return null
   const glyphName = getGlyphNameForRestrict()
   if (!glyphName) return null
-  const rule = rule1.find((r: any) => r.name === glyphName)
-  if (!rule) return null
-  const p = rule.params.find((p: any) => p.name === paramName)
-  if (!p) return null
-  return { min: p.min, max: p.max }
+  // 默认模板工程的笔画延伸参数始终使用规则 min/max（与开关状态无关）；
+  // 开关只控制数值约束（应用/恢复 value），见 setParamRestrict。
+  return getRestrictRuleMinMax(projectStore.selectedFile?.tag, glyphName, paramName)
 }
 
 function applyRestrictToParameters() {
@@ -129,9 +125,9 @@ function restoreRestrictParameters() {
   restrictOriginalValues.clear()
 }
 
-function toggleParamRestrict() {
-  paramRestrictEnabled.value = !paramRestrictEnabled.value
-  if (paramRestrictEnabled.value) {
+function setParamRestrict(enabled: boolean) {
+  paramRestrictEnabled.value = enabled
+  if (enabled) {
     applyRestrictToParameters()
   } else {
     restoreRestrictParameters()
@@ -1172,7 +1168,10 @@ const getConstantValue = (param: IParameter): number | string => {
 
 /** n-input-number / n-slider 展示用：与 precision 规则一致，兼容旧工程里的浮点噪声 */
 function displayGlyphNumberParamValue(parameter: IParameter): number {
-  return roundToPrecision(Number(parameter.value), precisionFromParamMax(parameter.max))
+  return roundToPrecision(
+    Number(parameter.value),
+    precisionFromParamMax(getRestrictedMinMax(parameter.name)?.max ?? parameter.max),
+  )
 }
 
 function displayConstantNumberParamValue(parameter: IParameter): number {
@@ -1383,13 +1382,16 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
       if (!targetOpt) continue
     }
 
-    // 使用当前组件参数自身的 min/max 做裁剪
+    // 裁剪范围：默认模板工程使用 restrict 规则 min/max，其他工程使用参数自身 min/max
     let processedValue: number | string = value
     if (typeof value === 'number' && param.type === ParameterType.Number) {
       let clamped = value
-      if (param.min !== undefined && clamped < param.min) clamped = param.min
-      if (param.max !== undefined && clamped > param.max) clamped = param.max
-      processedValue = roundToPrecision(clamped, precisionFromParamMax(param.max))
+      const restrictMinMax = getRestrictedMinMax(param.name)
+      const effMin = restrictMinMax?.min ?? param.min
+      const effMax = restrictMinMax?.max ?? param.max
+      if (effMin !== undefined && clamped < effMin) clamped = effMin
+      if (effMax !== undefined && clamped > effMax) clamped = effMax
+      processedValue = roundToPrecision(clamped, precisionFromParamMax(effMax))
     }
 
     if (param.value === processedValue) continue
@@ -1766,7 +1768,7 @@ const handleFormatGlyphComponent = () => {
         <!-- 参数约束开关（字玩标准黑体） -->
         <n-form label-placement="left" label-width="80px">
           <n-form-item v-if="isRestrictProject" label="参数约束">
-            <n-switch :value="paramRestrictEnabled" @update:value="paramRestrictEnabled = $event; toggleParamRestrict()" />
+            <n-switch :value="paramRestrictEnabled" @update:value="setParamRestrict" />
           </n-form-item>
           <n-form-item
             v-for="parameter in glyphParameters"
@@ -1783,7 +1785,7 @@ const handleFormatGlyphComponent = () => {
                     :min="getRestrictedMinMax(parameter.name)?.min ?? parameter.min"
                     :max="getRestrictedMinMax(parameter.name)?.max ?? parameter.max"
                     :disabled="skeletonFreeEditMode"
-                    :precision="precisionFromParamMax(parameter.max)"
+                    :precision="precisionFromParamMax(getRestrictedMinMax(parameter.name)?.max ?? parameter.max)"
                     @update:value="(v) => handleChangeParameter(parameter, v ?? 0)"
                     @blur="() => handleChangeParameter(parameter, displayGlyphNumberParamValue(parameter))"
                     @keyup.enter="() => handleChangeParameter(parameter, displayGlyphNumberParamValue(parameter))"

@@ -4,8 +4,8 @@ const rule1 = [
     params: [
       {
         name: '竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -14,8 +14,8 @@ const rule1 = [
     params: [
       {
         name: '水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -25,8 +25,8 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -36,13 +36,13 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折2-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -53,8 +53,8 @@ const rule1 = [
       {
         name: '竖-水平延伸',
         default: 0,
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -64,13 +64,13 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -80,8 +80,8 @@ const rule1 = [
     params: [
       {
         name: '竖-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -91,8 +91,8 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -103,8 +103,8 @@ const rule1 = [
       {
         name: '竖-水平延伸',
         default: 0,
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -114,18 +114,18 @@ const rule1 = [
     params: [
       {
         name: '竖-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折1-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折2-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -135,13 +135,13 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -151,8 +151,8 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -162,8 +162,8 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -173,8 +173,8 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -184,23 +184,23 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折1-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折2-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '弯-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -210,13 +210,13 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -226,13 +226,13 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -242,23 +242,23 @@ const rule1 = [
     params: [
       {
         name: '横1-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折1-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '横2-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折2-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -268,13 +268,13 @@ const rule1 = [
     params: [
       {
         name: '竖-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -285,8 +285,8 @@ const rule1 = [
       {
         name: '竖-水平延伸',
         default: 0,
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   },
@@ -296,16 +296,37 @@ const rule1 = [
     params: [
       {
         name: '横-竖直延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
       {
         name: '折-水平延伸',
-        min: 0,
-        max: 0,
+        min: -150,
+        max: 150,
       },
     ]
   }
 ]
+
+/** 带此 tag 的工程（字玩默认模板）中，笔画延伸参数始终使用本规则 min/max；约束开关也仅在此 tag 下显示 */
+export const DEFAULT_TEMPLATE_PROJECT_TAG = '字玩默认模板工程'
+
+/**
+ * 返回字形参数应使用的约束 min/max。
+ * 仅默认模板工程 + 字形名/参数名命中规则时返回，其余情况返回 null（使用原始数据）。
+ */
+export function getRestrictRuleMinMax(
+  projectTag: string | undefined,
+  glyphName: string,
+  paramName: string,
+): { min?: number; max?: number } | null {
+  if (projectTag !== DEFAULT_TEMPLATE_PROJECT_TAG) return null
+  if (!glyphName || !paramName) return null
+  const rule = rule1.find((r: any) => r.name === glyphName)
+  if (!rule) return null
+  const p = rule.params.find((p: any) => p.name === paramName)
+  if (!p) return null
+  return { min: p.min, max: p.max }
+}
 
 export { rule1 }
