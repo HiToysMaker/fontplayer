@@ -701,6 +701,30 @@ export interface IFile {
    * 随工程保存/导出持久化；不保存工程则仅存在于内存与跨窗口快照中。
    */
   applications?: IFileApplications
+  /**
+   * 背景字面框配置（信息面板「背景网格」section）。
+   * 持久化到工程文件（保存 .fp 时写入 file.faceBox）。
+   */
+  faceBox?: IFaceBoxConfig
+}
+
+// ==================== 背景字面框 ====================
+
+/** 单个字符的背景字面框配置 */
+export interface IFaceBoxCharConfig {
+  enabled: boolean
+  /** 字面框外边距（em 单位，在墨迹包围盒外扩） */
+  margin: number
+}
+
+/** 背景字面框配置（挂在 file.faceBox，随工程文件持久化） */
+export interface IFaceBoxConfig {
+  /** 作用范围：true=全部字符（用全局 enabled/margin），false=当前字符（用 perChar） */
+  applyToAll: boolean
+  enabled: boolean
+  margin: number
+  /** 按字符 uuid 的每字符配置（仅 applyToAll=false 时使用） */
+  perChar?: Record<string, IFaceBoxCharConfig>
 }
 
 // ==================== 编辑器状态 ====================

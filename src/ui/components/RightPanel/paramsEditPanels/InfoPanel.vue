@@ -76,6 +76,38 @@
       <n-empty v-else :description="t('panels.infoPanel.preview.noCharacter')" />
     </div>
 
+    <!-- 背景网格 section（字面框，持久化到工程文件） -->
+    <div class="section">
+      <div class="section-title">{{ t('panels.infoPanel.faceBox.title') }}</div>
+      <template v-if="character">
+        <n-form label-placement="left" size="small" :label-width="bgLabelWidth">
+          <n-form-item :label="t('panels.infoPanel.faceBox.enable')">
+            <n-switch v-model:value="fbEnabled" />
+          </n-form-item>
+          <n-form-item :label="t('panels.infoPanel.faceBox.scope')">
+            <n-space align="center" :size="8">
+              <n-switch v-model:value="fbScopeAll" />
+              <span class="bg-scope-hint">
+                {{ fbScopeAll
+                  ? t('panels.infoPanel.faceBox.applyToAll')
+                  : t('panels.infoPanel.faceBox.applyToCurrent') }}
+              </span>
+            </n-space>
+          </n-form-item>
+          <n-form-item :label="t('panels.infoPanel.faceBox.margin')">
+            <n-input-number
+              v-model:value="fbMargin"
+              :min="0"
+              :max="500"
+              :step="10"
+              style="width: 100%"
+            />
+          </n-form-item>
+        </n-form>
+      </template>
+      <n-empty v-else :description="t('panels.infoPanel.preview.noCharacter')" />
+    </div>
+
     <!-- 背景字体 section（仅 Tauri 端支持，需枚举本地系统字体） -->
     <div v-if="showBackgroundFontSection" class="section">
       <div class="section-title">{{ t('panels.infoPanel.backgroundFont.title') }}</div>
@@ -141,6 +173,7 @@ import { copyTextToClipboard } from '@/features/dictionary/copyText'
 import { isTauri } from '@/utils/env'
 import { useBackgroundFontStore, DEFAULT_FONT_SIZE_RATIO } from '@/features/backgroundFont/backgroundFontStore'
 import { getSystemFonts } from '@/features/backgroundFont/systemFonts'
+import { useFaceBoxStore, DEFAULT_FACE_BOX_MARGIN } from '@/features/faceBox/faceBoxStore'
 import type { ICharacterFileMetadata } from '@/core/types'
 
 const { t, locale } = useI18n()
@@ -201,6 +234,21 @@ const bgFontFamily = computed({
 const bgFontSize = computed({
   get: () => backgroundFontStore.effective.fontSizeRatio,
   set: (v: number | null) => backgroundFontStore.setFontSizeRatio(v ?? DEFAULT_FONT_SIZE_RATIO),
+})
+
+// ---- 背景网格（字面框，持久化到工程文件 file.faceBox） ----
+const faceBoxStore = useFaceBoxStore()
+const fbEnabled = computed({
+  get: () => faceBoxStore.effective.enabled,
+  set: (v: boolean) => faceBoxStore.setEnabled(v),
+})
+const fbScopeAll = computed({
+  get: () => faceBoxStore.config.applyToAll,
+  set: (v: boolean) => faceBoxStore.setApplyToAll(v),
+})
+const fbMargin = computed({
+  get: () => faceBoxStore.effective.margin,
+  set: (v: number | null) => faceBoxStore.setMargin(v ?? DEFAULT_FACE_BOX_MARGIN),
 })
 const fontOptions = ref<Array<{ label: string; value: string }>>([])
 const fontLoading = ref(false)

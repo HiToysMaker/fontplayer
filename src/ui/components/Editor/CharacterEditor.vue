@@ -117,6 +117,7 @@ import { skeletonFreeEdit, exitSkeletonFreeEdit } from '@/stores/skeletonDragger
 import { renderContourEditOverlay, initContourEditOverlay, forceCleanupOverlay } from '@/features/tools/skeletonBind/contourEditOverlay'
 import { useEffectStore } from '@/features/effects/effectStore'
 import { useBackgroundFontStore } from '@/features/backgroundFont/backgroundFontStore'
+import { useFaceBoxStore } from '@/features/faceBox/faceBoxStore'
 import { getStrokeWidth } from '@/utils/canvas-utils'
 import { computeGlyphComponentBoundingBox } from '@/core/utils/glyphBounds'
 import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
@@ -163,6 +164,7 @@ const selectControl = ref<string>('null')
 // 效果滤镜 Store
 const effectStore = useEffectStore()
 const backgroundFontStore = useBackgroundFontStore()
+const faceBoxStore = useFaceBoxStore()
 
 // 防止 watch 回调重入：渲染路径中可能写入被监听数据（如 previewRef），导致循环更新
 const isRenderingFromWatch = ref(false)
@@ -1039,6 +1041,17 @@ watch([() => editorStore.checkJoints, () => editorStore.checkRefLines], async ()
 watch(() => backgroundFontStore.renderSignature, () => {
   renderCanvas()
 })
+
+// 监听背景字面框设置变化，重新渲染
+watch(
+  () => faceBoxStore.renderSignature,
+  (sig) => {
+    if (import.meta.env.DEV) {
+      console.log('[faceBox] renderSignature changed:', sig)
+    }
+    renderCanvas()
+  },
+)
 
 // 监听渲染样式变化，重新渲染
 watch(() => fontRenderStyle.value, async () => {

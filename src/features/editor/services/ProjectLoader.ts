@@ -289,6 +289,7 @@ export class ProjectLoader {
         constants: constants,
         variants: data.file.variants,
         applications: data.file.applications ?? { card: [], logo: [], avatar: [] },
+        faceBox: data.file.faceBox,
       }
 
       // 再次让出主线程，确保文件对象创建后UI能够更新
@@ -389,6 +390,7 @@ export class ProjectLoader {
         constants: constants,
         variants: data.file.variants,
         applications: data.file.applications ?? { card: [], logo: [], avatar: [] },
+        faceBox: data.file.faceBox,
       }
 
       await this.yieldToMainThread()
@@ -620,6 +622,7 @@ export class ProjectLoader {
         constants: constants,
         variants: data.file.variants,
         applications: data.file.applications ?? { card: [], logo: [], avatar: [] },
+        faceBox: data.file.faceBox,
       }
 
       await this.yieldToMainThread()

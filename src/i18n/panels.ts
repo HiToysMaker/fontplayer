@@ -439,6 +439,14 @@ const panels = {
 				selectPlaceholder: '请选择字体',
 				fontSize: '文字大小',
 			},
+			faceBox: {
+				title: '背景网格',
+				enable: '显示字面框',
+				scope: '作用范围',
+				applyToAll: '应用于全部字符',
+				applyToCurrent: '仅应用于当前字符',
+				margin: '字面框外边距',
+			},
 			preview: {
 				title: '预览',
 				fontSize: '字号',
@@ -924,6 +932,14 @@ const panels = {
 				font: 'Font',
 				selectPlaceholder: 'Select a font',
 				fontSize: 'Text Size',
+			},
+			faceBox: {
+				title: 'Background Grid',
+				enable: 'Show face box',
+				scope: 'Scope',
+				applyToAll: 'All characters',
+				applyToCurrent: 'Current character only',
+				margin: 'Face box outer margin',
 			},
 			preview: {
 				title: 'Preview',

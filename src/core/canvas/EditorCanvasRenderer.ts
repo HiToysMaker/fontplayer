@@ -21,6 +21,7 @@ import { editModeFixedBounds } from '@/features/tools/select/PenSelectTool'
 import type { ILayoutTransformGrid } from '../utils/grid'
 import { computeCoords } from '../utils/grid'
 import { useBackgroundFontStore } from '@/features/backgroundFont/backgroundFontStore'
+import { useFaceBoxStore } from '@/features/faceBox/faceBoxStore'
 
 function applyLayoutTransformToPoints(
   options: IRenderOptions,
@@ -131,6 +132,42 @@ function renderBackgroundFontHint(
         : size * 0.2
     ctx.textBaseline = 'alphabetic'
     ctx.fillText(text, canvas.width / 2, canvas.height / 2 + (ascent - descent) / 2)
+  } finally {
+    ctx.restore()
+  }
+}
+
+/** 背景字面框：距 canvas 外边缘 margin 像素处画正方形框（绘制在背景之上、字符轮廓之下） */
+function renderFaceBox(
+  canvas: HTMLCanvasElement,
+  character: ICharacterFileLite | undefined,
+): void {
+  if (!character) return
+
+  const faceBoxStore = useFaceBoxStore()
+  const config = faceBoxStore.effectiveConfigFor(character.uuid)
+  if (import.meta.env.DEV) {
+    console.log('[faceBox] renderFaceBox:', {
+      charUUID: character.uuid,
+      enabled: config.enabled,
+      margin: config.margin,
+    })
+  }
+  if (!config.enabled) return
+
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  // 字面框定义：距 canvas 外边缘 margin（canvas 物理像素）处画正方形框
+  const maxMargin = Math.min(canvas.width, canvas.height) / 2
+  const margin = Math.min(Math.max(config.margin, 0), maxMargin)
+  const size = Math.min(canvas.width, canvas.height) - margin * 2
+
+  ctx.save()
+  try {
+    ctx.strokeStyle = '#C0C0C0'
+    ctx.lineWidth = getStrokeWidth()
+    ctx.strokeRect(margin, margin, size, size)
   } finally {
     ctx.restore()
   }
@@ -799,6 +836,8 @@ export function render(
   // (拖拽期局部重绘的每帧 pass 不重画提示: 静态层 blit 已包含)
   if (options.mode === 'character' && !options.onlyComponentUUIDs) {
     renderBackgroundFontHint(canvas, options.character)
+    // 背景字面框：与提示同层
+    renderFaceBox(canvas, options.character)
   }
 
   if (options.mode === 'character') {

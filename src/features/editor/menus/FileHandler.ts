@@ -691,6 +691,8 @@ export class FileHandler {
         characterList: list,
         variants: file.variants,
         applications: file.applications,
+        // 背景字面框配置持久化（背景字体提示为纯内存，绝不写入工程文件）
+        faceBox: file.faceBox,
       },
       glyphs: file.glyphs,
       stroke_glyphs: file.stroke_glyphs,
