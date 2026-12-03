@@ -108,11 +108,29 @@ function renderBackgroundFontHint(
   try {
     // 字号按画布高度百分比（默认 85，基本占满画布）
     const ratio = config.fontSizeRatio > 0 ? config.fontSizeRatio : 85
-    ctx.font = `600 ${Math.round((canvas.height * ratio) / 100)}px "${config.fontFamily}", sans-serif`
+    // 注意：不指定 font-weight。选择器存的是具体字面名（如 PingFangSC-Semibold），
+    // 由字面自带字重渲染；若强制 600 而字面匹配不到，WKWebView 会合成粗体
+    // （同一字形偏移重绘一次），表现为双影。
+    const size = Math.round((canvas.height * ratio) / 100)
+    ctx.font = `${size}px "${config.fontFamily}", sans-serif`
     ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
     ctx.fillStyle = 'rgba(190, 190, 190, 0.55)'
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2)
+    // 垂直居中按「实际墨迹包围盒」计算：CJK 字体（如思源黑体）的行高度量在
+    // WKWebView 中与墨迹分布不一致，textBaseline='middle' 会把文字推向画布底部；
+    // 改用 alphabetic 基线 + measureText 实测 ink 边界修正，任意字体都能居中。
+    const metrics = ctx.measureText(text)
+    const boxAscent = metrics.actualBoundingBoxAscent
+    const boxDescent = metrics.actualBoundingBoxDescent
+    const ascent =
+      typeof boxAscent === 'number' && boxAscent > 0 && boxAscent < size * 1.5
+        ? boxAscent
+        : size * 0.8
+    const descent =
+      typeof boxDescent === 'number' && boxDescent > 0 && boxDescent < size * 1.5
+        ? boxDescent
+        : size * 0.2
+    ctx.textBaseline = 'alphabetic'
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + (ascent - descent) / 2)
   } finally {
     ctx.restore()
   }

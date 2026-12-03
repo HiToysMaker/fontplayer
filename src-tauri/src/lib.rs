@@ -1314,22 +1314,29 @@ fn open_devtools_cmd(window: tauri::WebviewWindow) {
 }
 // END-MARK-DEVTOOLS
 
-/// 系统字体条目：family 用于 canvas ctx.font 渲染，display 为本地化显示名（中文系统下为中文名）
+/// 系统字体条目（按「族内字面」粒度）：
+/// - family: 字体族名，用于 ctx.font 兜底
+/// - display: 族本地化显示名（中文系统下为中文名，如「苹方」）
+/// - face_name: 具体字面名（kCTFontNameAttribute，如 PingFangSC-Semibold），用于 canvas ctx.font 精确选择字面
+/// - style: 字面样式名（如 Regular/Bold）
 #[derive(serde::Serialize)]
 struct SystemFontInfo {
     family: String,
     display: String,
+    face_name: String,
+    style: String,
 }
 
-/// 枚举系统可用字体族名（macOS CoreText；非 macOS 平台返回空列表）
+/// 枚举系统可用字体（族 + 族内各字面；macOS CoreText，非 macOS 平台返回空列表）
 #[cfg(target_os = "macos")]
 #[tauri::command]
 fn list_system_fonts() -> Result<Vec<SystemFontInfo>, String> {
     use core::ptr::null_mut;
+    use std::collections::HashSet;
     use objc2_core_foundation::{CFArray, CFDictionary, CFRetained, CFString, CFType};
     use objc2_core_text::{
         CTFontDescriptor, CTFontManagerCopyAvailableFontFamilyNames, kCTFontDisplayNameAttribute,
-        kCTFontFamilyNameAttribute,
+        kCTFontFamilyNameAttribute, kCTFontNameAttribute, kCTFontStyleNameAttribute,
     };
 
     let families = unsafe { CTFontManagerCopyAvailableFontFamilyNames() };
@@ -1337,6 +1344,7 @@ fn list_system_fonts() -> Result<Vec<SystemFontInfo>, String> {
     // 先 cast_unchecked 转成 CFType 元素再逐个 downcast
     let families: CFRetained<CFArray<CFType>> = unsafe { CFRetained::cast_unchecked(families) };
     let mut out = Vec::new();
+    let mut seen = HashSet::new();
     for item in families.iter() {
         let Ok(family_cf) = item.downcast::<CFString>() else {
             continue;
@@ -1355,8 +1363,45 @@ fn list_system_fonts() -> Result<Vec<SystemFontInfo>, String> {
         .map(|s| s.to_string())
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| family.clone());
-        out.push(SystemFontInfo { family, display });
+
+        // 族内各字面（常规体/粗体等）：让用户能精确选择变体，
+        // 避免 canvas 只拿到族名时按固定字重匹配触发合成粗体（双影）
+        let Some(faces) = (unsafe { descriptor.matching_font_descriptors(None) }) else {
+            continue;
+        };
+        let faces: CFRetained<CFArray<CFType>> = unsafe { CFRetained::cast_unchecked(faces) };
+        for face in faces.iter() {
+            let Ok(face_desc) = face.downcast::<CTFontDescriptor>() else {
+                continue;
+            };
+            let face_name = unsafe { face_desc.attribute(kCTFontNameAttribute) }
+                .and_then(|v| v.downcast::<CFString>().ok())
+                .map(|s| s.to_string())
+                .unwrap_or_default();
+            let style = unsafe { face_desc.attribute(kCTFontStyleNameAttribute) }
+                .and_then(|v| v.downcast::<CFString>().ok())
+                .map(|s| s.to_string())
+                .unwrap_or_default();
+            // 无 mandatoryAttributes 时匹配可能跨族，防御性过滤非本族字面
+            let face_family = unsafe { face_desc.attribute(kCTFontFamilyNameAttribute) }
+                .and_then(|v| v.downcast::<CFString>().ok())
+                .map(|s| s.to_string())
+                .unwrap_or_default();
+            if face_name.is_empty()
+                || (!face_family.is_empty() && face_family != family)
+                || !seen.insert(face_name.clone())
+            {
+                continue;
+            }
+            out.push(SystemFontInfo {
+                family: family.clone(),
+                display: display.clone(),
+                face_name,
+                style,
+            });
+        }
     }
+    out.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.style.cmp(&b.style)));
     Ok(out)
 }
 

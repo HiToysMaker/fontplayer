@@ -8,10 +8,14 @@
 import { isTauri } from '@/utils/env'
 
 export interface SystemFontItem {
-  /** 用于 canvas ctx.font 的字体族名 */
+  /** 字体族名（ctx.font 兜底） */
   family: string
-  /** 本地化显示名（中文系统下为中文名，如「苹方」） */
+  /** 族本地化显示名（中文系统下为中文名，如「苹方」） */
   display: string
+  /** 具体字面名（如 PingFangSC-Semibold），用于 canvas ctx.font 精确选择变体 */
+  face_name: string
+  /** 字面样式名（如 Regular/Bold） */
+  style: string
 }
 
 let loadPromise: Promise<SystemFontItem[]> | null = null

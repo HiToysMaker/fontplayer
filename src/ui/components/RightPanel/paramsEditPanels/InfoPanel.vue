@@ -207,16 +207,61 @@ const fontLoading = ref(false)
 // label 等长对齐：中文 6 字宽约 88px，英文标签较长放宽
 const bgLabelWidth = computed(() => (locale.value.startsWith('zh') ? '88px' : '150px'))
 
+// 字面样式按字重排序（细 → 粗），保证族内顺序友好
+const STYLE_RANK: Array<[string, number]> = [
+  ['thin', 1],
+  ['ultralight', 2],
+  ['extralight', 2],
+  ['light', 3],
+  ['book', 4],
+  ['normal', 4],
+  ['regular', 4],
+  ['roman', 4],
+  ['medium', 5],
+  ['semibold', 6],
+  ['demibold', 6],
+  ['bold', 7],
+  ['heavy', 8],
+  ['extrabold', 8],
+  ['black', 9],
+]
+
+function styleRank(style: string): number {
+  const s = style.toLowerCase()
+  for (const [kw, rank] of STYLE_RANK) {
+    if (s.includes(kw)) return rank
+  }
+  return 4
+}
+
 onMounted(() => {
   if (!showBackgroundFontSection) return
   fontLoading.value = true
   void getSystemFonts()
     .then((fonts) => {
-      // 优先显示中文名，附带英文族名便于搜索
-      fontOptions.value = fonts.map((f) => ({
-        label: f.display && f.display !== f.family ? `${f.display}（${f.family}）` : f.family,
-        value: f.family,
-      }))
+      // 一层列表：label = family + 变体名（如「苹方 Regular」「苹方 Semibold」）；
+      // value 为具体字面名，canvas 按字面名精确渲染，避免合成粗体双影
+      const seen = new Set<string>()
+      const entries: Array<{ label: string; value: string; family: string; rank: number }> = []
+      for (const f of fonts) {
+        if (seen.has(f.face_name)) continue
+        seen.add(f.face_name)
+        const familyLabel = f.display && f.display !== f.family ? f.display : f.family
+        const style = f.style?.trim()
+        entries.push({
+          label: style ? `${familyLabel} ${style}` : familyLabel,
+          value: f.face_name,
+          family: f.family,
+          rank: styleRank(style),
+        })
+      }
+      entries.sort(
+        (a, b) =>
+          a.family.localeCompare(b.family) ||
+          a.rank - b.rank ||
+          a.label.localeCompare(b.label),
+      )
+      fontOptions.value = entries.map(({ label, value }) => ({ label, value }))
     })
     .finally(() => {
       fontLoading.value = false
