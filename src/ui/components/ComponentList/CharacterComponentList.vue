@@ -584,6 +584,8 @@ const _paste = (uuid: string) => {
   for (let i = components.length - 1; i >= 0; i--) {
     const component = R.clone(components[i])
     component.uuid = genUUID()
+    // 粘贴的新组件清除图层信息 (新 uuid 不继承原组件的图层归属)
+    delete (component as any).layer
     characterStore.insertComponent(component, { uuid, pos: 'next' })
     lastComponent = component
   }

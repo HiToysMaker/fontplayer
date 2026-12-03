@@ -80,6 +80,8 @@ export function doPaste(): void {
     for (let i = components.length - 1; i >= 0; i--) {
       const component = R.clone(components[i]) as typeof components[0]
       component.uuid = genUUID()
+      // 粘贴的新组件清除图层信息 (新 uuid 不继承原组件的图层归属)
+      delete (component as any).layer
       characterStore.insertComponent(component, { uuid: refUuid, pos: 'next' })
     }
     return
@@ -102,6 +104,8 @@ export function doPaste(): void {
     for (let i = components.length - 1; i >= 0; i--) {
       const component = R.clone(components[i]) as typeof components[0]
       component.uuid = genUUID()
+      // 粘贴的新组件清除图层信息 (新 uuid 不继承原组件的图层归属)
+      delete (component as any).layer
       glyphStore.insertComponent(component, { uuid: refUuid, pos: 'next' })
     }
     return
