@@ -27,6 +27,7 @@ import {
   smoothSamplePositions,
   transformSamplesWithBones,
 } from "./skeletonFitting";
+import { measurePenComponentsWeight } from "./glyphWeight";
 
 // ── 拖拽预览模式 ──
 // 拖拽过程中跳过曲线拟合, 用采样折线渲染阶段性效果; 松手后由 drag end 恢复拟合
@@ -1345,6 +1346,42 @@ function skeletonCoordChanged(a: number, b: number): boolean {
 }
 
 // 应用变形到组件
+/**
+ * 对变换后的采样点做法向偏移(动态字重)。
+ * weightD = (当前字重 - originWeight) / 2, 沿轮廓切线法向整体外扩/内缩。
+ * 笔画骨架 LBS 回退路径与字形骨架路径共用。
+ */
+function applyWeightNormalOffset(
+  bindData: SampledSkeletonBindData,
+  outBuffer: Float64Array,
+  weightD: number,
+): void {
+  if (weightD === 0) return
+  const { componentSegmentMeta } = bindData
+  let sampleIdx = 0
+  for (const meta of componentSegmentMeta) {
+    for (let seg = 0; seg < meta.samplesPerSegment.length; seg++) {
+      const segCount = meta.samplesPerSegment[seg]
+      // 对段内相邻采样点计算切线方向
+      for (let s = 0; s < segCount; s++) {
+        const idx = sampleIdx + s
+        const nextIdx = s < segCount - 1 ? idx + 1 : idx // 最后一个点用前一个点的方向
+        const prevIdx = s > 0 ? idx - 1 : idx
+
+        const dx = outBuffer[nextIdx * 2] - outBuffer[prevIdx * 2]
+        const dy = outBuffer[nextIdx * 2 + 1] - outBuffer[prevIdx * 2 + 1]
+        const len = Math.sqrt(dx * dx + dy * dy) || 1
+        const nx = -dy / len
+        const ny = dx / len
+
+        outBuffer[idx * 2] += nx * weightD
+        outBuffer[idx * 2 + 1] += ny * weightD
+      }
+      sampleIdx += segCount
+    }
+  }
+}
+
 export function applySkeletonTransformation(glyph: CustomGlyph, newSkeleton: any) {
   const penComponents = glyph.components.filter(comp => comp.type === 'pen') as IGlyphComponent[];
   if (penComponents.length === 0) {
@@ -1388,10 +1425,36 @@ export function applySkeletonTransformation(glyph: CustomGlyph, newSkeleton: any
   // 拖拽时沿用绑定时刻的弧线方向符号 (防止角部凸凹翻转时弧线翻面);
   // 凹角构造模式与绑定时刻一致: 旧工程数据无 cornerMode → 'round' (几何一致, 否则旧 u/v 错位断裂)
   const ribbon = outlineOffsetData
-    ? buildRibbonOutline(dragReflines, dragJoints, dragWeight, outlineOffsetData.arcSigns, outlineOffsetData.cornerMode ?? 'round')
-    : { segments: [] as any[], arcSigns: [] }
+    ? buildRibbonOutline(dragReflines, dragJoints, dragWeight, outlineOffsetData.arcSigns, outlineOffsetData.cornerMode ?? 'round', outlineOffsetData.curveSamples ?? 48)
+    : { segments: [] as any[], arcSigns: [], half: 0, curveSamples: 48 }
   if (outlineOffsetData && ribbon.segments.length > 0) {
-    applyOutlineOffsetDeformation(outlineOffsetData, ribbon.segments, outBuffer)
+    // 动态字重: 法向位移按带子半宽比例缩放。绑定带子半宽 = 绑定字重的一半;
+    // 改字重后 v 若按绝对距离落点, 粗细不均处 (bend 等) 会字重偏大/偏小扭曲。
+    const bindHalf = outlineOffsetData.bindHalf
+    const weightRatio = bindHalf && bindHalf > 0
+      ? Math.min(Math.max(dragWeight / (bindHalf * 2), 0.2), 5)
+      : 1
+    // 拖拽压缩比 (切向位移缩放): 用骨骼总长比。骨骼只随拖拽变化, 改字重时恒为 1 —
+    // 带子段弦长比在改字重时会被凹角斜接截断扰动, 大 u 被缩放 → 轮廓卷曲。
+    let uScale = 1
+    {
+      let bindTotal = 0
+      for (const b of bones) {
+        const bl = typeof b.bindLength === 'number' && b.bindLength > 0.001 ? b.bindLength : b.length
+        bindTotal += Math.max(bl, 0.5)
+      }
+      const dragBones = reflinesToBones(
+        (dragReflines || []).filter((r: any) => r.type !== 'ref'),
+        dragJoints,
+        DEFAULT_BONE_SEGMENTS,
+      )
+      let dragTotal = 0
+      for (const b of dragBones) dragTotal += Math.max(b.length, 0.5)
+      if (bindTotal > 0 && dragTotal > 0) {
+        uScale = Math.min(Math.max(dragTotal / bindTotal, 0.2), 5)
+      }
+    }
+    applyOutlineOffsetDeformation(outlineOffsetData, ribbon.segments, outBuffer, weightRatio, uScale, ribbon.half)
   } else {
     // 更新骨骼当前矩阵 (返回 true = 骨骼集已重建, 权重映射需重算)
     const rebound = updateBoneMatrices(bones, newSkeleton)
@@ -1436,32 +1499,7 @@ export function applySkeletonTransformation(glyph: CustomGlyph, newSkeleton: any
   }
 
   // 应用字重偏移（对变换后的采样点进行法向偏移）
-  if (weightD !== 0) {
-    const { samplePoints: origSamples, componentSegmentMeta } = bindData
-    let sampleIdx = 0
-    for (const meta of componentSegmentMeta) {
-      const totalInComp = meta.samplesPerSegment.reduce((a: number, b: number) => a + b, 0)
-      for (let seg = 0; seg < meta.samplesPerSegment.length; seg++) {
-        const segCount = meta.samplesPerSegment[seg]
-        // 对段内相邻采样点计算切线方向
-        for (let s = 0; s < segCount; s++) {
-          const idx = sampleIdx + s
-          const nextIdx = s < segCount - 1 ? idx + 1 : idx // 最后一个点用前一个点的方向
-          const prevIdx = s > 0 ? idx - 1 : idx
-
-          const dx = outBuffer[nextIdx * 2] - outBuffer[prevIdx * 2]
-          const dy = outBuffer[nextIdx * 2 + 1] - outBuffer[prevIdx * 2 + 1]
-          const len = Math.sqrt(dx * dx + dy * dy) || 1
-          const nx = -dy / len
-          const ny = dx / len
-
-          outBuffer[idx * 2] += nx * weightD
-          outBuffer[idx * 2 + 1] += ny * weightD
-        }
-        sampleIdx += segCount
-      }
-    }
-  }
+  applyWeightNormalOffset(bindData, outBuffer, weightD)
 
   // 位置平滑: 消除压缩段角部折叠 (预览折线与最终拟合共用同一结果, 松手无跳变)
   smoothSamplePositions(bindData, outBuffer)
@@ -1605,7 +1643,7 @@ function refLineToBones(
  * 将所有参考线转换为扁平的 Bone 数组
  * 参考线通过 name 引用关节，需要从 joints 中解析坐标
  */
-function reflinesToBones(
+export function reflinesToBones(
   reflines: IRefLine[],
   joints: IJoint[],
   segmentsPerRefLine: number = DEFAULT_BONE_SEGMENTS,
@@ -1636,6 +1674,28 @@ function reflinesToBones(
     allBones.push(...bones)
   }
   return allBones
+}
+
+/**
+ * 测量 glyphSkeleton 字形当前钢笔轮廓的实际笔画宽度(字重):
+ * 从实例当前辅助线/关节生成骨骼, 沿骨骼法线求与轮廓交点加权平均。
+ * 与笔画骨架路径的 measurePenComponentsWeight 同一套测量语义,
+ * 供绑定时回写 originWeight 与字重参数, 实现默认字重自适配。
+ */
+export function measureGlyphSkeletonPenWeight(glyphInstance: CustomGlyph): number {
+  const rawGlyph = glyphInstance._glyph as any
+  const reflines = glyphInstance.getRefLines?.()
+  const joints = glyphInstance.getJoints?.()
+  if (!reflines?.length) return 0
+
+  const segments = rawGlyph?.skeleton?.boneSegmentsPerRefLine || DEFAULT_BONE_SEGMENTS
+  const bones = reflinesToBones(reflines, joints, segments)
+  if (bones.length === 0) return 0
+
+  const penComponents = (rawGlyph?.components || []).filter((c: any) => c.type === 'pen')
+  if (penComponents.length === 0) return 0
+
+  return measurePenComponentsWeight(penComponents as Array<{ value: unknown }>, bones)
 }
 
 /**
@@ -1766,6 +1826,19 @@ export function applyGlyphSkeletonTransformation(glyphInstance: CustomGlyph): vo
   const outBuffer = getTransformBuffer(bindData)
   transformSamplesWithBones(bindData, outBuffer, (bd) => ensurePointsBonesMap(bd, calculatePointBones))
 
+  // 字重动态偏移 (与笔画骨架 LBS 回退路径一致): 勾选"动态调整字重"后,
+  // 按 (当前字重 - originWeight) / 2 对变换后采样点做法向偏移。
+  // 绑定时实测回写 originWeight, 默认态 weight == originWeight → 偏移为 0 (恒等)。
+  let weightD = 0
+  if (!!skeleton.dynamicWeight) {
+    const weight = (glyphInstance as any).getParam?.('字重') as number | undefined
+    const originWeight = skeleton.originWeight as number | undefined
+    if (typeof weight === 'number' && weight > 0 && typeof originWeight === 'number' && weight !== originWeight) {
+      weightD = (weight - originWeight) / 2
+    }
+  }
+  applyWeightNormalOffset(bindData, outBuffer, weightD)
+
   // 恒等变换时跳过拟合写回（拟合有损，会覆盖当前轮廓）
   let maxDiff = 0
   for (let i = 0; i < Math.min(bindData.samplePoints.length / 2, outBuffer.length / 2); i++) {
@@ -1774,7 +1847,7 @@ export function applyGlyphSkeletonTransformation(glyphInstance: CustomGlyph): vo
     const d = Math.sqrt(dx * dx + dy * dy)
     if (d > maxDiff) maxDiff = d
   }
-  if (maxDiff < 0.01) {
+  if (weightD === 0 && maxDiff < 0.01) {
     // 恒等变换：释放刚构建的运行时缓存，避免内存滞留
     releaseStoredBindRuntimeData(storedBindData)
     return

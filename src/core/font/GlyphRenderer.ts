@@ -79,13 +79,24 @@ const RENDERER_VERSION = 2
 /**
  * 计算字形内容的版本号（用于判断是否需要重新渲染）
  */
-function getContentVersion(glyph: ICustomGlyph): number {
+export function getContentVersion(glyph: ICustomGlyph): number {
   let hash = RENDERER_VERSION + glyph.uuid.charCodeAt(0)
   if (glyph.name) {
     hash += glyph.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   }
   if (glyph.components && Array.isArray(glyph.components)) {
     hash += glyph.components.length
+    // 点指纹: 组件点数/位置变化 (如批量改字重写回) 必须使预览缓存失效。
+    // 旧版本只含 uuid/名称/组件数, 跨工程同 uuid 同组件数会命中过期 IndexedDB 预览。
+    for (const comp of glyph.components) {
+      const pts = (comp.value as any)?.points
+      if (!Array.isArray(pts)) continue
+      let acc = 0
+      for (const p of pts) {
+        acc += Math.round(Number(p?.x) || 0) + Math.round((Number(p?.y) || 0) * 3)
+      }
+      hash += (acc % 1000000) + pts.length
+    }
   }
   return hash
 }

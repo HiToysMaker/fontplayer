@@ -12,32 +12,61 @@ const getGlyphParamValue = (glyph: ICustomGlyph, name: string): number | undefin
 }
 
 /**
- * 测量普通钢笔组件的实际笔画宽度(字重): 对每支钢笔沿每根骨骼做垂线求与轮廓的交点,
- * 距离加权平均。所有钢笔组件共享骨骼, 逐笔计算后按骨长加权汇总 ——
- * 注意不能把多支钢笔的离散点拼成一条曲线(会产生跨笔伪线段, 交点计算错误)。
+ * 测量普通钢笔组件的实际笔画宽度(字重)。
+ *
+ * 方法: 把每支钢笔的贝塞尔轮廓离散成密集折线, 每个采样点求到最近骨骼段的距离,
+ * 全部采样点的距离均值 × 2 = 笔画宽度。采样密度 ∝ 弧长, 即长度加权平均宽度。
+ *
+ * 不依赖任何"垂线求交": 折叠笔画 (横折折弯钩等) 的骨骼垂线会穿过多个壁,
+ * 求交法返回的角点不可靠 (面积法因此系统性低估 ~2-3 倍); 距离法无歧义。
+ * 直线段与曲线段几何都精确, 弯部不再虚高 (旧割线法≈弧长) 也不再虚低。
  * 纯函数: 不依赖 skeletonBindData, 绑定前即可用于对齐字重参数。
  */
 export const measurePenComponentsWeight = (
   penComponents: Array<{ value: unknown }>,
   bones: Array<any>,
 ): number => {
-  const weights: Array<{ avgWeight: number; boneLength: number }> = []
+  if (!bones || bones.length === 0) return 0
+
+  let sum = 0
+  let count = 0
   for (const pen of penComponents) {
     const points = (pen.value as unknown as IPenComponent).points
-    const discrete_points = getDiscretePoints(points)
-    for (let i = 0; i < bones.length; i++) {
-      const { avgWeight, boneLength } = calculateWeightAtBone(discrete_points, bones[i])
-      weights.push({ avgWeight, boneLength })
+    const discrete = getDiscretePoints(points)
+    for (const p of discrete) {
+      let best = Infinity
+      for (const b of bones) {
+        // 点到线段距离
+        const abx = b.end.x - b.start.x
+        const aby = b.end.y - b.start.y
+        const len2 = abx * abx + aby * aby || 1
+        let t = ((p.x - b.start.x) * abx + (p.y - b.start.y) * aby) / len2
+        t = Math.max(0, Math.min(1, t))
+        const qx = b.start.x + abx * t
+        const qy = b.start.y + aby * t
+        const d = Math.hypot(p.x - qx, p.y - qy)
+        if (d < best) best = d
+      }
+      if (best < Infinity) {
+        sum += best
+        count++
+      }
     }
   }
-  const totalLength = weights.reduce((acc, curr) => acc + curr.boneLength, 0)
-  if (!totalLength) return 0 // 守卫：旧代码此处会得到 NaN
-  let weight = 0
-  for (let i = 0; i < weights.length; i++) {
-    const { avgWeight, boneLength } = weights[i]
-    weight += avgWeight * boneLength / totalLength
-  }
-  return weight
+  if (count === 0) return 0
+  return (sum / count) * 2
+}
+
+/**
+ * 将实测轮廓宽度写入字重参数, 并同步放宽参数范围 (自适配):
+ * 模板默认 min:10/max:100, 超宽/超细轮廓的实测值会越界 ——
+ * 若不放宽, 滑杆一动就钳回旧边界导致轮廓骤变。
+ */
+export const syncWeightParamToMeasured = (p: any, measured: number): void => {
+  if (!p || typeof measured !== 'number' || !isFinite(measured) || measured <= 0) return
+  p.value = measured
+  if (typeof p.min === 'number' && measured < p.min) p.min = Math.floor(measured * 0.8)
+  if (typeof p.max === 'number' && measured > p.max) p.max = Math.ceil(measured * 1.2)
 }
 
 const calculateGlyphWeight = (glyph: ICustomGlyph) => {
@@ -91,38 +120,6 @@ const getDiscretePoints = (points) => {
     }
   }
   return discrete_points
-}
-
-const calculateWeightAtBone = (discrete_points, bone) => {
-  // 计算骨骼法向量
-  const angle = Math.atan2(bone.end.y - bone.start.y, bone.end.x - bone.start.x)
-  const d = 100
-  const p1 = { x: bone.start.x + Math.sin(angle) * d, y: bone.start.y - Math.cos(angle) * d }
-  const p2 = { x: bone.end.x + Math.sin(angle) * d, y: bone.end.y - Math.cos(angle) * d }
-  const p3 = { x: bone.start.x - Math.sin(angle) * d, y: bone.end.y + Math.cos(angle) * d }
-  const p4 = { x: bone.end.x - Math.sin(angle) * d, y: bone.end.y + Math.cos(angle) * d }
-
-  const { corner: up_point_start, corner_index: up_point_start_index } = FP.getIntersection(
-    { type: 'line', start: bone.start, end: p1 },
-    { type: 'curve', points: discrete_points }
-  )
-  const { corner: up_point_end, corner_index: up_point_end_index } = FP.getIntersection(
-    { type: 'line', start: bone.end, end: p3 },
-    { type: 'curve', points: discrete_points }
-  )
-  const { corner: down_point_start, corner_index: down_point_start_index } = FP.getIntersection(
-    { type: 'line', start: bone.start, end: p2 },
-    { type: 'curve', points: discrete_points }
-  )
-  const { corner: down_point_end, corner_index: down_point_start_end } = FP.getIntersection(
-    { type: 'line', start: bone.end, end: p4 },
-    { type: 'curve', points: discrete_points }
-  )
-
-  return {
-    avgWeight: (distance(up_point_start, up_point_end) + distance(down_point_start, down_point_end)) / 2,
-    boneLength: distance(bone.start, bone.end),
-  }
 }
 
 const distance = (p1, p2) => {

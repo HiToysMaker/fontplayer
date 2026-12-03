@@ -34,7 +34,7 @@ import { genUUID } from '@/utils/uuid'
 import AddVariableDialog from '@/ui/dialogs/AddVariableDialog.vue'
 import { kai_strokes as strokes } from '@/templates/strokes_1'
 import { strokeFnMap } from '@/templates/strokeFnMap'
-import { calculateGlyphWeight, measurePenComponentsWeight } from '@/features/glyphWeight'
+import { calculateGlyphWeight, measurePenComponentsWeight, syncWeightParamToMeasured } from '@/features/glyphWeight'
 import { bindSkeletonForVariables } from '@/features/skeletonVariableBind'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
@@ -56,8 +56,12 @@ import { initWeightSelector, renderBoneAndWeight, initZoneBrushSelector, renderZ
 import { buildRibbonOutline } from '@/features/skeletonFitting'
 import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { adaptiveStep, adaptivePrecision } from '@/utils/number'
 import { isDefaultScriptTemplate } from '@/features/programming/glyphProgrammingUtils'
-import { glyphSkeletonBindFromRefGlyph, glyphSkeletonRebind, skeletonToBones } from '@/features/glyphSkeletonBind'
+import { DEFAULT_LAYER_SENTINEL } from '@/features/layerUtils'
+import { removeSkeletonFromGlyph } from '@/features/skeletonLifecycle'
+import { finalizePenEditModeForGlyph } from '@/features/tools/select/penLayoutSync'
+import { glyphSkeletonBindFromRefGlyph, glyphSkeletonRebind, skeletonToBones, measureGlyphSkeletonPenWeight, applyGlyphSkeletonTransformation } from '@/features/glyphSkeletonBind'
 import { GlyphSkeletonDragger } from '@/features/glyphSkeletonDragger'
 
 const { t } = useI18n()
@@ -420,6 +424,11 @@ const bindSkeleton = () => {
     return
   }
 
+  // 绑定前收尾编辑模式: 钢笔若仍处于编辑模式, 其 x/y/w/h 是编辑期固定参考框,
+  // 烘焙组件变换时会把固定框误当变换重映射进 points → 轮廓被拉宽变形。
+  // 先按关闭编辑模式的同款逻辑归一化包围盒并退出编辑模式 (视觉不变)。
+  finalizePenEditModeForGlyph(g)
+
   // glyphSkeleton：执行多组件绑定
   if (g.skeleton?.type === 'glyphSkeleton') {
     const inst = getEditGlyphInstance() as any
@@ -436,21 +445,27 @@ const bindSkeleton = () => {
 
     onSkeletonDragging.value = false
     g.skeleton.onSkeletonBind = false
-    // glyphSkeleton 使用 glyphSkeletonBindData，calculateGlyphWeight 依赖 skeletonBindData，跳过
-    // g.skeleton.originWeight 留空，glyphSkeleton 暂不支持动态字重
+    // 自适配: 实测轮廓宽度回写 originWeight 与字重参数 (与笔画骨架路径一致)。
+    // 默认态 字重 == originWeight → 动态字重偏移为 0, 轮廓恒等精确还原。
+    const measured = measureGlyphSkeletonPenWeight(inst)
+    if (measured > 0) {
+      g.skeleton.originWeight = measured
+    }
 
     if (!Array.isArray(g.parameters)) g.parameters = []
-    // 确保字重参数存在（即使不计算 originWeight）
+    // 确保字重参数存在 (值为实测宽度, 测量失败时兜底 40); 实测值越界时同步放宽参数范围
     const weightParam = (g.parameters as Array<any>).find((x: any) => x?.name === '字重')
     if (!weightParam) {
       (g.parameters as Array<any>).push({
         uuid: genUUID(),
         name: '字重',
         type: ParameterType.Number,
-        value: 40,
+        value: measured > 0 ? measured : 40,
         min: 0,
-        max: 200,
+        max: measured > 0 ? Math.max(200, Math.ceil(measured * 1.2)) : 200,
       })
+    } else if (measured > 0) {
+      syncWeightParamToMeasured(weightParam, measured)
     }
 
     const ctx = getEditCanvasContext()
@@ -472,7 +487,8 @@ const bindSkeleton = () => {
       if (measured > 0) {
         if (!Array.isArray(g.parameters)) g.parameters = []
         const p = (g.parameters as Array<any>).find((x: any) => x?.name === '字重')
-        if (p) p.value = measured
+        // 写入实测值并同步放宽参数范围 (模板默认 max=100, 超宽轮廓回写后滑杆会越界)
+        if (p) syncWeightParamToMeasured(p, measured)
         g.skeleton.originWeight = measured
         // 以最终字重重建实例骨架与辅助线(字重参与参考位置偏移)
         strokeFn.instanceBasicGlyph(g)
@@ -491,7 +507,7 @@ const bindSkeleton = () => {
   // ensure there is a 字重 param to store value (refactor uses array)
   if (!Array.isArray(g.parameters)) g.parameters = []
   const p = (g.parameters as Array<any>).find((x) => x?.name === '字重')
-  if (p) p.value = g.skeleton.originWeight
+  if (p) syncWeightParamToMeasured(p, g.skeleton.originWeight)
 
   g.skeleton.onSkeletonBind = false
 
@@ -504,60 +520,9 @@ const removeSkeleton = () => {
   const g = editGlyph.value
   if (!g?.skeleton) return
 
-  const { type } = g.skeleton
-
-  if (type === 'glyphSkeleton') {
-    // glyphSkeleton 专用清理
-    const inst = getEditGlyphInstance() as any
-    if (inst) {
-      inst.getSkeleton = null
-      inst.onSkeletonDragStart = null
-      inst.onSkeletonDrag = null
-      inst.onSkeletonDragEnd = null
-      inst._joints = []
-      inst._reflines = []
-    }
-    // 清理字重参数
-    if (Array.isArray(g.parameters)) {
-      const idx = (g.parameters as Array<any>).findIndex((p: any) => p?.name === '字重')
-      if (idx !== -1) (g.parameters as Array<any>).splice(idx, 1)
-    }
-    g.skeleton = null
-    skeletonDragger.clearContext()
-
-    const ctx = getEditCanvasContext()
-    ctx?.onRender()
-    return
-  }
-
-  g.skeleton = null
-
-  const stroke = strokes.find((s: any) => s.name === type)
-  if (stroke) {
-    const inst = getEditGlyphInstance() as any
-    if (inst) {
-      inst.getSkeleton = null
-      inst.onSkeletonDragStart = null
-      inst.onSkeletonDrag = null
-      inst.onSkeletonDragEnd = null
-      inst._joints = []
-      inst._reflines = []
-    }
-
-    if (Array.isArray(g.parameters)) {
-      const parameters = g.parameters as Array<any>
-      for (let j = 0; j < stroke.params.length; j++) {
-        const param = stroke.params[j]
-        const idx = parameters.findIndex((p) => p?.name === param.name)
-        if (idx !== -1) parameters.splice(idx, 1)
-      }
-      const otherParams = ['参考位置', '弯曲程度']
-      for (let j = 0; j < otherParams.length; j++) {
-        const idx = parameters.findIndex((p) => p?.name === otherParams[j])
-        if (idx !== -1) parameters.splice(idx, 1)
-      }
-    }
-  }
+  // 共享清理逻辑 (与删除钢笔组件时的自动骨架删除一致)
+  removeSkeletonFromGlyph(g, getEditGlyphInstance() as any)
+  skeletonDragger.clearContext()
 
   const ctx = getEditCanvasContext()
   ctx?.onRender()
@@ -838,6 +803,25 @@ const handleChangeParameter = (parameter: IParameter, value: number | string | n
   const g = editGlyph.value
   if (!g || value === null) return
 
+  // glyphSkeleton: 当前字形自身的"字重"参数(非参考字形参数) → 动态字重法向偏移,
+  // 不重跑参考脚本 (参考字形参数走下方 handleChangeGlyphSkeletonRefParam)
+  if (g.skeleton?.type === 'glyphSkeleton' && parameter.name === '字重') {
+    const refParams = (g.skeleton.referenceGlyphData?.parameters as IParameter[]) || []
+    const isRefParam = refParams.some((rp) => rp.uuid === parameter.uuid)
+    if (!isRefParam) {
+      const p = (g.parameters as IParameter[]).find((x) => x.uuid === parameter.uuid)
+      if (p) {
+        p.value = value as any
+        if (!g.skeleton.onSkeletonBind && (g.skeleton as any).glyphSkeletonBindData) {
+          applyGlyphSkeletonTransformation(getEditGlyphInstance() as any)
+        }
+        const ctx = getEditCanvasContext()
+        ctx?.onRender()
+      }
+      return
+    }
+  }
+
   // glyphSkeleton：路由到专用处理函数（需要重新执行脚本 + rebind）
   if (g.skeleton?.type === 'glyphSkeleton') {
     handleChangeGlyphSkeletonRefParam(parameter, value)
@@ -880,6 +864,12 @@ const glyphVariables = computed<IVariable[]>(() => {
   if (!g || !Array.isArray(g.variables)) return []
   return g.variables as IVariable[]
 })
+
+// 关键帧图层显示名: 默认图层哨兵 → i18n "无图层（默认）"
+function kfLayerLabel(layer: string | undefined): string {
+  if (layer === DEFAULT_LAYER_SENTINEL) return t('panels.paramsPanel.layerPicker.noLayer')
+  return layer ?? ''
+}
 
 const glyphLayerNames = computed<string[]>(() => {
   const g = editGlyph.value
@@ -1289,7 +1279,7 @@ onUnmounted(() => {
                 :value="variable.value"
                 :min="variable.min"
                 :max="variable.max"
-                :precision="1"
+                :precision="adaptivePrecision(variable.min, variable.max)"
                 :disabled="!editorStore.variablePreviewEnabled"
                 @update:value="(v) => handleVariableValueChange(variable, v)"
               />
@@ -1299,7 +1289,7 @@ onUnmounted(() => {
             :value="variable.value"
             :min="variable.min"
             :max="variable.max"
-            :step="1"
+            :step="adaptiveStep(variable.min, variable.max)"
             :disabled="!editorStore.variablePreviewEnabled"
             @update:value="(v) => handleVariableValueChange(variable, v)"
           />
@@ -1307,7 +1297,7 @@ onUnmounted(() => {
             <span style="font-size: 11px; color: var(--light-0);">{{ t('panels.paramsPanel.variablesPanel.keyframes') }}:</span>
             <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px;">
               <n-tag v-for="kf in variable.keyframes" :key="kf.uuid" size="small" type="info">
-                {{ kf.value }} → {{ kf.layer }}
+                {{ kf.value }} → {{ kfLayerLabel(kf.layer) }}
               </n-tag>
             </div>
           </div>

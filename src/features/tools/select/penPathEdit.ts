@@ -408,7 +408,10 @@ export function movePointSynced(
 /**
  * 获取锚点的左控制点（前接）与右控制点（后继）索引，不存在则为 -1。
  * 闭合路径特殊情形（与 PenSelectTool 既有语义一致）：
- * - 首锚点的左控制点：显式收尾贝塞尔结构中的 cIn0（数组末尾倒数第二项）
+ * - 首锚点的左控制点（三种尾部布局）：
+ *   布局3（insertClosingLineSplit 显式收尾）: [..., cIn0, a0dup] → len-2
+ *   布局1（PenTool 鼠标闭合）:              [..., cInN, aN(==a0), cOutN] → cInN = len-3
+ *   布局2（PenTool Enter 闭合）:            [..., cInN, aN, cOutN, cInDup, aDup(==a0), cOutDup] → cInDup = len-3
  * - 末尾重合锚点的右控制点：与首锚点共享的 points[1]
  */
 export function anchorControlIndices(points: IPoint[], anchorIdx: number, closePath: boolean): { left: number; right: number } {
@@ -421,17 +424,23 @@ export function anchorControlIndices(points: IPoint[], anchorIdx: number, closeP
 
   if (closePath) {
     const first = points[0]
-    // 首锚点：收尾显式贝塞尔（…, cOutN, cIn0, a0dup）中 a0 的左控制点
-    if (anchorIdx === 0 && left === -1 && len >= 2 && points[len - 1]?.type === 'anchor' && points[len - 2]?.type === 'control') {
-      const last = points[len - 1]
-      if (Math.abs(last.x - first.x) < 0.001 && Math.abs(last.y - first.y) < 0.001) {
+    const coincidesWithFirst = (p: IPoint | undefined) =>
+      !!p && Math.abs(p.x - first.x) < 0.001 && Math.abs(p.y - first.y) < 0.001
+    if (anchorIdx === 0 && left === -1) {
+      // 布局3: 显式收尾贝塞尔 [..., cIn0, a0dup] 中 a0 的左控制点
+      if (len >= 2 && points[len - 1]?.type === 'anchor' && points[len - 2]?.type === 'control' && coincidesWithFirst(points[len - 1])) {
         left = len - 2
+      }
+      // 布局1/2: 尾部锚点与首锚点重合, 其入控制点位于 len-3
+      // (布局1 cOutN / 布局2 cOutDup 为悬空控制点, 不参与渲染, 不作为入控制点)
+      else if (len >= 3 && points[len - 1]?.type === 'control' && points[len - 2]?.type === 'anchor' && coincidesWithFirst(points[len - 2]) && points[len - 3]?.type === 'control') {
+        left = len - 3
       }
     }
     // 末尾重合锚点：与首锚点共享右控制点
     if (anchorIdx === len - 1 && right === -1 && len >= 2 && points[1]?.type === 'control') {
       const cur = points[len - 1]
-      if (cur.type === 'anchor' && Math.abs(cur.x - first.x) < 0.001 && Math.abs(cur.y - first.y) < 0.001) {
+      if (cur.type === 'anchor' && coincidesWithFirst(cur)) {
         right = 1
       }
     }

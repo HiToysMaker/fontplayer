@@ -71,7 +71,7 @@
                       v-else
                     />
                   </n-icon>
-                  <n-icon class="tool-icon layer-icon" @click.stop="(e: MouseEvent) => openLayerDialog(component.uuid)" @pointerup.stop="(e: MouseEvent) => openLayerDialog(component.uuid)">
+                  <n-icon class="tool-icon layer-icon" :title="componentLayerLabel(component)" @click.stop="(e: MouseEvent) => openLayerDialog(component.uuid)" @pointerup.stop="(e: MouseEvent) => openLayerDialog(component.uuid)">
                     <font-awesome-icon
                       :icon="['fas', 'layer-group']"
                     />
@@ -115,6 +115,7 @@
           :placeholder="t('panels.paramsPanel.layerPicker.selectLayer')"
           clearable
           style="margin-bottom: 16px;"
+          @update:value="(v: string | null) => { if (v) layerDialogNewLayerName = '' }"
         />
         <p style="margin-bottom: 8px; font-size: 13px; color: var(--n-text-color-2);">
           {{ t('dialogs.layerPickerDialog.orCreateNew') }}
@@ -122,7 +123,7 @@
         <n-input
           v-model:value="layerDialogNewLayerName"
           :placeholder="t('dialogs.layerPickerDialog.newLayerPlaceholder')"
-          :disabled="!!layerDialogSelectedLayer"
+          @update:value="(v: string) => { if (v.trim()) layerDialogSelectedLayer = '' }"
         />
       </div>
       <template #footer>
@@ -147,6 +148,7 @@ import { selectedItemByUUID } from '@/core/utils/component'
 import { genUUID } from '@/utils/uuid'
 import * as R from 'ramda'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { DEFAULT_LAYER_SENTINEL, getLayerUUIDs } from '@/features/layerUtils'
 
 const { t } = useI18n()
 const glyphStore = useGlyphStore()
@@ -177,6 +179,10 @@ const filterOptions = computed(() => {
     { label: t('panels.filter.all') || '全部', value: 'all' },
     { label: t('panels.filter.font') || '字体', value: 'font' }
   ]
+  options.push({
+    label: t('panels.paramsPanel.layerPicker.noLayer'),
+    value: `layer:${DEFAULT_LAYER_SENTINEL}`
+  })
   for (const layerName of layerNames.value) {
     options.push({
       label: t('panels.filter.layer', { name: layerName }),
@@ -208,11 +214,11 @@ const filteredComponents = computed(() => {
   if (glyphPanelCompFilter.value === 'font') {
     return usedComponents.value
   }
-  // layer filter
+  // layer filter (哨兵值代表默认图层: 不属于任何具名图层的组件)
   const layerName = currentLayerFilter.value
   if (layerName) {
-    const layerUUIDs = editingGlyph.value?.layers?.[layerName] || []
-    return orderedListWithItemsForCurrentGlyph.value.filter(c => layerUUIDs.includes(c.uuid))
+    const layerUUIDs = editingGlyph.value ? getLayerUUIDs(editingGlyph.value, layerName) : new Set<string>()
+    return orderedListWithItemsForCurrentGlyph.value.filter(c => layerUUIDs.has(c.uuid))
   }
   return orderedListWithItemsForCurrentGlyph.value
 })
@@ -225,9 +231,17 @@ const layerDialogNewLayerName = ref('')
 
 const openLayerDialog = (uuid: string) => {
   layerDialogComponentUUID.value = uuid
-  layerDialogSelectedLayer.value = ''
+  // 显示组件当前所属图层: 默认图层(未关联任何具名图层)用哨兵值表示
+  const comp = editingGlyph.value?.components?.find(c => c.uuid === uuid)
+  layerDialogSelectedLayer.value = comp?.layer ?? DEFAULT_LAYER_SENTINEL
   layerDialogNewLayerName.value = ''
   layerDialogVisible.value = true
+}
+
+// 组件当前所属图层显示名 (图层按钮 hover 提示)
+function componentLayerLabel(comp: IGlyphComponent): string {
+  if (!comp.layer) return t('panels.paramsPanel.layerPicker.noLayer')
+  return comp.layer
 }
 
 const confirmLayerDialog = () => {
@@ -237,13 +251,14 @@ const confirmLayerDialog = () => {
     return
   }
 
-  let layerName = layerDialogSelectedLayer.value
+  // 新图层名称优先 (同时填写时以新名称为准, 创建/关联新图层)
+  let layerName = layerDialogNewLayerName.value.trim()
   if (!layerName) {
-    layerName = layerDialogNewLayerName.value.trim()
+    layerName = layerDialogSelectedLayer.value
   }
 
-  if (!layerName) {
-    // 移除 layer 关联
+  if (!layerName || layerName === DEFAULT_LAYER_SENTINEL) {
+    // 无图层(默认): 移除 layer 关联 (哨兵选项与清空下拉等价)
     glyphStore.modifyComponent(uuid, { layer: undefined } as any)
     // 从 layers 中移除
     if (editingGlyph.value.layers) {
@@ -288,9 +303,12 @@ const confirmLayerDialog = () => {
   layerDialogVisible.value = false
 }
 
-// Layer select options for dialog
+// Layer select options for dialog (前置"无图层（默认）"选项, 哨兵值代表默认图层)
 const layerSelectOptions = computed(() => {
-  return layerNames.value.map(name => ({ label: name, value: name }))
+  return [
+    { label: t('panels.paramsPanel.layerPicker.noLayer'), value: DEFAULT_LAYER_SENTINEL },
+    ...layerNames.value.map(name => ({ label: name, value: name }))
+  ]
 })
 
 // 右键菜单可见性映射

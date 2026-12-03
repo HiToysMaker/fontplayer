@@ -9,6 +9,7 @@ import type { ICharacterFileLite, IComponent, IGridItem } from '@/core/types'
 import { useProjectStore } from './project'
 import { useEditorStore } from './editor'
 import { instanceManager } from '@/core/instance/InstanceManager'
+import { editModeFixedBounds } from '@/features/tools/select/PenSelectTool'
 import { Character } from '@/core/instance/Character'
 import { executeCharacterScript } from '@/core/script/ScriptExecutor'
 import { selectedItemByUUID } from '@/core/utils/component'
@@ -595,16 +596,25 @@ export const useCharacterStore = defineStore('character', () => {
    */
   function removeComponent(uuid: string) {
     if (!editingCharacter.value) return false
-    
+
     const characterFile = editingCharacter.value
     const index = characterFile.components.findIndex(comp => comp.uuid === uuid)
     if (index === -1) return false
-    
+
+    const removed = characterFile.components[index]
+
     // 从 orderedList 中删除
     removeOrderedItem(uuid)
-    
+
     // 从 components 中删除
     characterFile.components.splice(index, 1)
+
+    // 释放 glyph 类型组件的临时实例, 避免孤儿实例池堆积 (对齐 Character.clearComponents 的做法)
+    if (removed?.type === 'glyph') {
+      instanceManager.releaseTemporaryInstance(uuid)
+    }
+    // 清理钢笔编辑的固定边界框缓存, 避免已删除组件残留 (PenEditPanel 只在退出编辑模式时清理)
+    editModeFixedBounds.delete(uuid)
     
     // 清除选择
     if (selectedComponentUUID.value === uuid) {

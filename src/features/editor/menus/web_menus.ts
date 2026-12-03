@@ -151,6 +151,7 @@ const getWebMenu = (): Array<IMenu> => {
 				{ label: '根据骨架生成字符列表', key: 'test-import-from-skeleton', click: (handlers: IHandlerMap) => { handlers['test-import-from-skeleton']() } },
 				{ label: tm('menus.test.print_character_info'), key: 'test-print-character-info', click: (handlers: IHandlerMap) => { handlers['test-print-character-info']() } },
 				{ label: '导出图标数据集', key: 'test-export-icon-dataset', click: (handlers: IHandlerMap) => { handlers['test-export-icon-dataset']() } },
+				{ label: tm('menus.test.generate_hand_drawn_template'), key: 'test-generate-hand-drawn-template', click: (handlers: IHandlerMap) => { handlers['test-generate-hand-drawn-template']() } },
 			]
 		}] : []),
 	]

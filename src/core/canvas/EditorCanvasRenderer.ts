@@ -1111,6 +1111,10 @@ export function render(
         options.glyph,
         () => new CustomGlyph(options.glyph!)
       ) as CustomGlyph
+      // 字形编辑路径在组件列表为空时走此回退分支: 实例 _glyph 是上次脚本执行时的旧快照,
+      // 直接渲染会把已删除组件画回画布(图片识别钢笔删除后轮廓残留)。
+      // 渲染前同步为当前字形数据, 保证画布与 store 一致。
+      glyphInstance._glyph = options.glyph
       if (import.meta.env.DEV) {
         console.log('[EditorCanvasRenderer] Glyph instance before renderGlyph:', {
           instanceKey: options.glyph.uuid,

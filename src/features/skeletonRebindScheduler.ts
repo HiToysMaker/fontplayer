@@ -14,7 +14,8 @@ import { useGlyphStore } from '@/stores/glyph'
 import { onSkeletonBind } from '@/stores/skeletonDragger'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
-import { glyphSkeletonBind, glyphSkeletonBindFromRefGlyph } from '@/features/glyphSkeletonBind'
+import { glyphSkeletonBind, glyphSkeletonBindFromRefGlyph, measureGlyphSkeletonPenWeight } from '@/features/glyphSkeletonBind'
+import { calculateGlyphWeight, syncWeightParamToMeasured } from '@/features/glyphWeight'
 import { getEditCanvasContext } from '@/features/editor/editCanvas'
 import { strokeFnMap } from '@/templates/strokeFnMap'
 
@@ -71,6 +72,21 @@ async function performRebind(): Promise<void> {
       }
       glyphSkeletonBind(inst)
     }
+
+    // 自适配: 重绑后重新测量轮廓实际宽度, 同步 originWeight 与字重参数。
+    // 否则轮廓编辑(变粗/变细)后动态字重基准陈旧, 滑杆偏移会错位。
+    let measured = 0
+    if (g.skeleton.glyphSkeletonBindData) {
+      measured = measureGlyphSkeletonPenWeight(inst)
+    } else if (g.skeleton.skeletonBindData) {
+      measured = calculateGlyphWeight(g)
+    }
+    if (measured > 0) {
+      g.skeleton.originWeight = measured
+      const p = (g.parameters as Array<any> | undefined)?.find((x: any) => x?.name === '字重')
+      // 写入实测值并同步放宽参数范围 (实测越界时滑杆不会钳回旧边界)
+      if (p) syncWeightParamToMeasured(p, measured)
+    }
   } catch (err) {
     if (import.meta.env.DEV) {
       console.warn('[skeletonRebind] rebind failed:', err)
@@ -95,6 +111,20 @@ export function requestSkeletonRebindForEditingGlyph(): void {
     timer = null
     void performRebind()
   }, DEBOUNCE_MS)
+}
+
+/** 立即重绑(不防抖): 删除钢笔组件等一次性操作使用, 剔除已删除组件后立刻重采样 */
+export function requestSkeletonRebindImmediately(): void {
+  const glyphStore = useGlyphStore()
+  const g = glyphStore.editingGlyph
+  if (!g || !hasBindData(g.skeleton)) return
+
+  pendingGlyphUUID = g.uuid
+  if (timer !== null) {
+    clearTimeout(timer)
+    timer = null
+  }
+  void performRebind()
 }
 
 /** 取消挂起的重绑(退出编辑/测试清理用) */

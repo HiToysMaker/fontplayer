@@ -7,33 +7,20 @@
 import type { ICustomGlyph, IGlyphComponent, IPenComponent } from '@/core/types'
 import { glyphSkeletonBind as _glyphSkeletonBind, calculatePointBones } from './glyphSkeletonBind'
 import type { CustomGlyph } from '@/core/instance/CustomGlyph'
+import { getLayerUUIDs } from './layerUtils'
 
 /**
  * 从ICustomGlyph的指定图层提取钢笔组件锚点
+ * (默认图层 = 不属于任何具名图层的组件, 由 getLayerUUIDs 统一解析)
  */
 export function getPenPointsFromLayer(
   glyph: ICustomGlyph,
   layerName: string | undefined,
 ): Array<{ x: number; y: number }> {
-  const layers = glyph.layers || {}
-  const orderedList = glyph.orderedList || []
-
-  // 获取该图层的组件 UUID
-  let layerUUIDs: Set<string>
-  if (layerName === undefined) {
-    const allLayerUUIDs = new Set<string>()
-    for (const uuids of Object.values(layers)) {
-      for (const uuid of uuids) allLayerUUIDs.add(uuid)
-    }
-    layerUUIDs = new Set(
-      glyph.components.filter(c => !allLayerUUIDs.has(c.uuid)).map(c => c.uuid),
-    )
-  } else {
-    layerUUIDs = new Set(layers[layerName] || [])
-  }
+  const layerUUIDs = getLayerUUIDs(glyph, layerName)
 
   const allPoints: Array<{ x: number; y: number }> = []
-  for (const item of orderedList) {
+  for (const item of glyph.orderedList || []) {
     if (item.type === 'component' && layerUUIDs.has(item.uuid)) {
       const comp = glyph.components.find(c => c.uuid === item.uuid)
       if (comp && comp.type === 'pen') {
@@ -230,24 +217,10 @@ function getPenComponentsInLayerForGlyph(
   glyph: ICustomGlyph,
   layerName: string | undefined,
 ): IGlyphComponent[] {
-  const layers = glyph.layers || {}
-  const orderedList = glyph.orderedList || []
-
-  let layerUUIDs: Set<string>
-  if (layerName === undefined) {
-    const allLayerUUIDs = new Set<string>()
-    for (const uuids of Object.values(layers)) {
-      for (const uuid of uuids) allLayerUUIDs.add(uuid)
-    }
-    layerUUIDs = new Set(
-      glyph.components.filter(c => !allLayerUUIDs.has(c.uuid)).map(c => c.uuid),
-    )
-  } else {
-    layerUUIDs = new Set(layers[layerName] || [])
-  }
+  const layerUUIDs = getLayerUUIDs(glyph, layerName)
 
   const result: IGlyphComponent[] = []
-  for (const item of orderedList) {
+  for (const item of glyph.orderedList || []) {
     if (item.type === 'component' && layerUUIDs.has(item.uuid)) {
       const comp = glyph.components.find(c => c.uuid === item.uuid)
       if (comp && comp.type === 'pen') {

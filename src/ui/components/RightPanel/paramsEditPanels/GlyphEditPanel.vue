@@ -46,7 +46,7 @@ import { toolManager } from '@/features/tools/base/ToolManager'
 import { useToolStore } from '@/stores/tool'
 import { getEditCanvasContext } from '@/features/editor/editCanvas'
 import { expandGlyphComponent } from '@/features/editor/services/FormatGlyphService'
-import { precisionFromParamMax, roundToPrecision } from '@/utils/number'
+import { precisionFromParamMax, roundToPrecision, adaptiveStep, adaptivePrecision } from '@/utils/number'
 import { genUUID } from '@/utils/uuid'
 import { bakeComponentTransformIntoPoints } from '@/core/utils/math'
 import {
@@ -1641,14 +1641,14 @@ const handleFormatGlyphComponent = () => {
                 :value="variable.value"
                 :min="variable.min"
                 :max="variable.max"
-                :precision="1"
+                :precision="adaptivePrecision(variable.min, variable.max)"
                 @update:value="(v: number | null) => v !== null && handleVariableChange({ uuid: variable.uuid, name: variable.name, value: v })"
               />
               <n-slider
                 :value="variable.value"
                 :min="variable.min"
                 :max="variable.max"
-                :step="1"
+                :step="adaptiveStep(variable.min, variable.max)"
                 @update:value="(v: number) => handleVariableChange({ uuid: variable.uuid, name: variable.name, value: v })"
                 style="width: 100%; margin-top: 8px;"
               />

@@ -15,6 +15,8 @@ import { useI18n } from 'vue-i18n'
 import { genUUID } from '@/utils/uuid'
 import type { IVariable, IKeyframe } from '@/core/types'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { DEFAULT_LAYER_SENTINEL } from '@/features/layerUtils'
+import { adaptivePrecision } from '@/utils/number'
 
 const { t } = useI18n()
 const message = useMessage()
@@ -36,7 +38,11 @@ const defaultValue = ref(50)
 const keyframes = ref<Array<{ uuid: string; value: number; layer: string }>>([])
 
 const layerOptions = computed(() => {
-  return props.layerNames.map(n => ({ label: n, value: n }))
+  // 前置"无图层（默认）"选项: 关键帧可以指向默认图层 (不属于任何具名图层的组件)
+  return [
+    { label: t('panels.paramsPanel.layerPicker.noLayer'), value: DEFAULT_LAYER_SENTINEL },
+    ...props.layerNames.map(n => ({ label: n, value: n }))
+  ]
 })
 
 function addKeyframe() {
@@ -143,7 +149,7 @@ function resetForm() {
         <n-input-number v-model:value="max" :precision="1" />
       </n-form-item>
       <n-form-item :label="t('dialogs.addVariableDialog.default')">
-        <n-input-number v-model:value="defaultValue" :precision="1" />
+        <n-input-number v-model:value="defaultValue" :precision="adaptivePrecision(min, max)" />
       </n-form-item>
     </n-form>
 
@@ -157,7 +163,7 @@ function resetForm() {
       >
         <n-form label-placement="top" label-width="80">
           <n-form-item :label="t('dialogs.addVariableDialog.keyframeValue')">
-            <n-input-number v-model:value="kf.value" :precision="1" style="width: 100%;" />
+            <n-input-number v-model:value="kf.value" :precision="adaptivePrecision(min, max)" style="width: 100%;" />
           </n-form-item>
           <n-form-item :label="t('dialogs.addVariableDialog.keyframeLayer')">
             <n-select

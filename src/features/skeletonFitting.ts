@@ -313,9 +313,22 @@ export interface OutlineOffsetEntry {
    * 手动指派时记录目标, 供色带着色/悬停查看正确显示; 清除时删除恢复自动)。
    */
   forcedRefLineIdx?: number
+  /**
+   * 绑定时刻的分解帧 (切向单位向量)。内角圆角采样点锚到退化弧 (斜接点) 时,
+   * 退化弧自身无方向, 用原侧段的帧分解 u/v 并存储于此; 变形时目标段退化则
+   * 用该帧重建, 保证内角随斜接点刚性平移 (圆角形状保留), 且重进恒等精确。
+   */
+  tx?: number
+  ty?: number
 }
 
 export interface OutlineOffsetBindData {
+  /** 绑定时刻带子半宽 (字重一半): 动态字重按比例缩放法向位移 v */
+  bindHalf?: number
+  /** 绑定时刻曲线段采样数: 变形时按同值重建带子, 保证段索引一致 (跨版本兼容) */
+  curveSamples?: number
+  /** 绑定时刻段内子分划数 (u 量化分辨率): 变形时按同值解析 s */
+  subdiv?: number
   entries: OutlineOffsetEntry[]
   /** 每个角部/端点弧线的绑定时刻方向符号 (+1 短弧逆时针 / -1 反射弧): 拖拽时沿用, 防止角凸凹翻转时弧线翻面 */
   arcSigns: number[]
@@ -395,6 +408,10 @@ export interface RibbonOutline {
   segments: FlatSegment[]
   /** 弧线方向符号列表 (与构建顺序一致) */
   arcSigns: number[]
+  /** 带子半宽 (构建时字重的一半), 供动态字重按比例缩放法向位移 */
+  half: number
+  /** 曲线段采样数 (折线近似曲线的密度); 绑定存储后, 变形按同值重建保证段索引一致 */
+  curveSamples: number
 }
 
 /** 曲线带子采样点数 (二次贝塞尔细分) */
@@ -418,8 +435,9 @@ function buildCurvedRibbon(
   end: { x: number; y: number },
   half: number,
   arcSigns?: number[],
+  samples: number = 80,
 ): RibbonOutline {
-  const n = CURVE_SAMPLES
+  const n = samples
   const curve: Array<{ x: number; y: number }> = []
   for (let i = 0; i <= n; i++) curve.push(quadraticPoint(start, bend, end, i / n))
 
@@ -483,7 +501,7 @@ function buildCurvedRibbon(
     }
     segments.push({ compIdx: 0, segIdx: i, kind: 'side', pts: sampled, normals: normalsSeg, refLineIdx: 0 })
   }
-  return { segments, arcSigns: usedSigns }
+  return { segments, arcSigns: usedSigns, half, curveSamples: samples }
 }
 
 /**
@@ -497,13 +515,14 @@ export function buildRibbonOutline(
   weight: number,
   arcSigns?: number[],
   cornerMode: 'miter' | 'round' = 'miter',
+  curveSamples: number = 48,
 ): RibbonOutline {
   const jointMap = new Map<string, { x: number; y: number }>()
   for (const j of joints) {
     jointMap.set(j.name, { x: typeof j.x === 'function' ? (j.x as any)() : j.x, y: typeof j.y === 'function' ? (j.y as any)() : j.y })
   }
   const main = reflines.filter((r) => r.type !== 'ref')
-  if (main.length === 0) return { segments: [], arcSigns: [] }
+  if (main.length === 0) return { segments: [], arcSigns: [], half: 0, curveSamples }
 
   // 中心线点链
   const chain: Array<{ x: number; y: number }> = []
@@ -514,7 +533,7 @@ export function buildRibbonOutline(
     const e = jointMap.get(main[i].end)
     if (e) chain.push(e)
   }
-  if (chain.length < 2) return { segments: [], arcSigns: [] }
+  if (chain.length < 2) return { segments: [], arcSigns: [], half: 0, curveSamples }
   // 去重连续重复点
   const deduped = [chain[0]]
   for (let i = 1; i < chain.length; i++) {
@@ -522,32 +541,49 @@ export function buildRibbonOutline(
     const last = deduped[deduped.length - 1]
     if (Math.hypot(p.x - last.x, p.y - last.y) > 0.01) deduped.push(p)
   }
-  if (deduped.length < 2) return { segments: [], arcSigns: [] }
+  if (deduped.length < 2) return { segments: [], arcSigns: [], half: 0, curveSamples }
 
   const half = Math.max(weight / 2, 1)
 
   // 曲线型笔画 (中心链 start→bend→end): 用二次贝塞尔采样替代折线拐角 —
   // 撇/捺等弯曲笔画在 bend 处的折线尖角会造成对应关系交错, 平滑曲线无此问题
   if (deduped.length === 3 && jointMap.has('bend')) {
-    return buildCurvedRibbon(deduped[0], jointMap.get('bend')!, deduped[2], half, arcSigns)
+    return buildCurvedRibbon(deduped[0], jointMap.get('bend')!, deduped[2], half, arcSigns, curveSamples)
   }
 
   // 构建中心线采样链: 每段参考线 — 有段级 bend 关节的用二次贝塞尔采样 (曲线段),
   // 否则直线。曲线段的手绘细节随曲线平滑展开, 无折线尖角交错。
   const centerline: Array<{ x: number; y: number }> = []
-  const curveSegSamples = 20
+  const curveSegSamples = curveSamples
   for (let i = 0; i < main.length; i++) {
     const segStart = jointMap.get(main[i].start)
     const segEnd = jointMap.get(main[i].end)
     if (!segStart || !segEnd) continue
-    // 段名前缀 (如 'pie_start' → 'pie') 匹配段级 bend 关节
+    // 段名前缀 (如 'wan_start' → 'wan') 匹配段级 bend 关节
     const segName = main[i].start.replace(/_start$|_end$/, '')
     const bend = jointMap.get(`${segName}_bend`) ?? jointMap.get('bend')
+    // 曲线合并: 连续两条 refline 共享 bend 关节 (start→bend, bend→end) 时,
+    // 合并为一条完整二次贝塞尔 (start, bend, end) 采样。
+    // 若分别采样: 第一段以 bend 为端点控制点, 曲线在 bend 处导数为零 (停下),
+    // 第二段从 bend 重新出发 → 组合中心线在 bend 处是尖点, 弯中段出现折角。
+    let curveEnd = segEnd
+    if (bend && i + 1 < main.length) {
+      const nextStart = jointMap.get(main[i + 1].start)
+      const nextEnd = jointMap.get(main[i + 1].end)
+      if (
+        nextStart && nextEnd &&
+        Math.hypot(nextStart.x - segEnd.x, nextStart.y - segEnd.y) < 0.01 &&
+        Math.hypot(segEnd.x - bend.x, segEnd.y - bend.y) < 0.01
+      ) {
+        curveEnd = nextEnd
+        i++ // 跳过下一段 (已合并进整段曲线)
+      }
+    }
     if (i === 0) centerline.push(segStart)
     if (bend) {
       // 曲线段: 二次贝塞尔采样 (跳过首点避免重复)
       for (let k = 1; k <= curveSegSamples; k++) {
-        centerline.push(quadraticPoint(segStart, bend, segEnd, k / curveSegSamples))
+        centerline.push(quadraticPoint(segStart, bend, curveEnd, k / curveSegSamples))
       }
     } else {
       centerline.push(segEnd)
@@ -758,7 +794,7 @@ export function buildRibbonOutline(
       ...(arcAdj ? { arcAdjRefLines: arcAdj } : {}),
     })
   }
-  return { segments, arcSigns: usedSigns }
+  return { segments, arcSigns: usedSigns, half, curveSamples }
 }
 
 /**
@@ -769,7 +805,12 @@ export function buildOutlineOffsetBindData(
   ribbon: RibbonOutline,
 ): OutlineOffsetBindData {
   const count = samplePoints.length / 2
-  // 第一步: 最近点匹配 (段, s)
+  // 第一步: 最近点匹配 (段, s)。
+  // 注意: miter 凹角斜接点的退化弧 (所有点重合) **必须**参与匹配 —— 内角圆角的
+  // 采样点锚到斜接点上, u/v 相对斜接点存储, 字重/拖拽变化时整体随斜接点平移,
+  // 圆角形状保留。若跳过退化段, 内角采样点锚到相邻边段端点, 斜接点移动时
+  // 沿切线收敛成一簇 → 折角。重进时的退化段帧稳定问题由 applyOutlineOffsetDeformation
+  // 的 bindRibbon 帧回退解决。
   const matches: Array<{ compIdx: number; bezierIdx: number; s: number }> = new Array(count)
   for (let i = 0; i < count; i++) {
     const px = samplePoints[i * 2]
@@ -819,6 +860,26 @@ export function buildOutlineOffsetBindData(
   }
 
   // 第三步: 位移分解
+  // 退化弧 (凹角斜接点) 预查: 段数组里相邻的弧段且弦长 < DEGENERATE_CHORD_EPS
+  const DEGENERATE_CHORD_EPS = 0.5
+  const chordOf = (sgm: FlatSegment) =>
+    Math.hypot(
+      sgm.pts[sgm.pts.length - 1].x - sgm.pts[0].x,
+      sgm.pts[sgm.pts.length - 1].y - sgm.pts[0].y,
+    )
+  const degenerateArcNeighbor: Array<number | null> = new Array(ribbon.segments.length).fill(null)
+  for (let k = 0; k < ribbon.segments.length; k++) {
+    const sgm = ribbon.segments[k]
+    if (sgm.kind !== 'side') continue
+    for (const nb of [k - 1, k + 1]) {
+      const arc = ribbon.segments[(nb + ribbon.segments.length) % ribbon.segments.length]
+      if (arc && arc.kind === 'arc' && chordOf(arc) < DEGENERATE_CHORD_EPS) {
+        degenerateArcNeighbor[k] = (nb + ribbon.segments.length) % ribbon.segments.length
+        break
+      }
+    }
+  }
+
   const entries: OutlineOffsetEntry[] = new Array(count)
   for (let i = 0; i < count; i++) {
     const m = matches[i]
@@ -832,7 +893,7 @@ export function buildOutlineOffsetBindData(
       continue
     }
     const s = Math.min(m.s, OUTLINE_SUBDIV)
-    const q = sgm.pts[s]
+    let q = sgm.pts[s]
     const px = samplePoints[i * 2]
     const py = samplePoints[i * 2 + 1]
     const prev = sgm.pts[Math.max(0, s - 1)]
@@ -844,21 +905,47 @@ export function buildOutlineOffsetBindData(
     ty /= tl
     const nx = -ty
     const ny = tx
-    const ddx = px - q.x
-    const ddy = py - q.y
+    let ddx = px - q.x
+    let ddy = py - q.y
     const segLen = Math.hypot(
       sgm.pts[sgm.pts.length - 1].x - sgm.pts[0].x,
       sgm.pts[sgm.pts.length - 1].y - sgm.pts[0].y,
     )
+
+    let bezierIdx = m.bezierIdx
+    let si = m.s
+    let bindSegLen = Math.max(segLen, 0.5)
+    let storedTx: number | undefined
+    let storedTy: number | undefined
+
+    // 内角圆角锚定: 采样点投影越过侧段末端 (u > 0.7×弦长) 且该段邻接凹角退化弧
+    // → 改锚到退化弧 (斜接点), 用侧段帧分解 u/v 并存储帧。
+    // 字重/拖拽变化时内角整体随斜接点刚性平移 (圆角形状保留, 不会沿切线收敛成折角)。
+    const uAlong = ddx * tx + ddy * ty
+    const vAlong = ddx * nx + ddy * ny
+    const arcIdx = degenerateArcNeighbor[m.bezierIdx]
+    if (sgm.kind === 'side' && arcIdx !== null && uAlong > 0.7 * segLen) {
+      const arc = ribbon.segments[arcIdx]
+      bezierIdx = arc.segIdx
+      si = Math.min(3, OUTLINE_SUBDIV)
+      q = arc.pts[si]
+      ddx = px - q.x
+      ddy = py - q.y
+      bindSegLen = Math.max(chordOf(arc), 0.5)
+      storedTx = tx
+      storedTy = ty
+    }
+
     entries[i] = {
       compIdx: m.compIdx,
-      bezierIdx: m.bezierIdx,
-      s: m.s,
+      bezierIdx,
+      s: si,
       u: ddx * tx + ddy * ty,
       v: ddx * nx + ddy * ny,
-      bindSegLen: Math.max(segLen, 0.5),
+      bindSegLen,
       px,
       py,
+      ...(storedTx !== undefined && storedTy !== undefined ? { tx: storedTx, ty: storedTy } : {}),
     }
   }
 
@@ -869,6 +956,9 @@ export function buildOutlineOffsetBindData(
     entries,
     arcSigns: ribbon.arcSigns,
     cornerMode: 'miter',
+    bindHalf: ribbon.half,
+    curveSamples: ribbon.curveSamples,
+    subdiv: OUTLINE_SUBDIV,
     bindRibbon: ribbon.segments.map((s) => ({
       compIdx: s.compIdx,
       segIdx: s.segIdx,
@@ -907,42 +997,16 @@ export function applyOutlineOffsetDeformation(
   bindData: OutlineOffsetBindData,
   ribbon: FlatSegment[],
   outBuffer: Float64Array,
+  weightRatio: number = 1,
+  uScale: number = 1,
+  ribbonHalf: number = 0,
 ): boolean {
   if (ribbon.length === 0) return false
   const count = bindData.entries.length
 
-  // 段级缩放比: 拖拽段长/绑定段长
-  const segBindLen = new Float64Array(ribbon.length)
-  for (const e of bindData.entries) {
-    if (e.compIdx < 0) continue
-    if (!segBindLen[e.bezierIdx] && e.bindSegLen > 0) segBindLen[e.bezierIdx] = e.bindSegLen
-  }
-  const segRatios = ribbon.map((sgm, si) => {
-    const dragSegLen = Math.max(
-      Math.hypot(
-        sgm.pts[sgm.pts.length - 1].x - sgm.pts[0].x,
-        sgm.pts[sgm.pts.length - 1].y - sgm.pts[0].y,
-      ),
-      0.5,
-    )
-    const bindLen = segBindLen[si] || dragSegLen
-    return Math.min(Math.max(dragSegLen / Math.max(bindLen, 0.5), 0.05), 20)
-  })
-
-  // 逐采样点取所在段的缩放比, 沿轮廓平滑 (2 次)
-  const ratios = new Float64Array(count)
-  for (let i = 0; i < count; i++) {
-    const e = bindData.entries[i]
-    ratios[i] = e.compIdx < 0 ? 1 : (segRatios[e.bezierIdx] ?? 1)
-  }
-  for (let pass = 0; pass < 2; pass++) {
-    const src = Float64Array.from(ratios)
-    for (let i = 0; i < count; i++) {
-      const prev = i > 0 ? i - 1 : count - 1
-      const next = i < count - 1 ? i + 1 : 0
-      ratios[i] = 0.5 * src[i] + 0.25 * src[prev] + 0.25 * src[next]
-    }
-  }
+  // 缩放比统一用骨骼长度比 (uScale, 由调用方按拖拽姿态计算; 改字重时恒为 1)。
+  // 旧实现按带子段弦长比: 改字重时凹角斜接截断使段弦长变化, 比值偏离 1,
+  // 大切向位移 u 与法向高频细节被缩放 → 轮廓卷曲/局部塌陷。
 
   const entries = bindData.entries
   // 新格式绑定 (条目带 px/py) → 先按现有公式落点, 再对总变形量 D = p' - p 沿轮廓平滑。
@@ -967,23 +1031,66 @@ export function applyOutlineOffsetDeformation(
     if (!sgm) continue
     const s = Math.min(e.s, OUTLINE_SUBDIV)
     const q = sgm.pts[s]
-    // 段切向 (相邻采样点方向)
-    const prev = sgm.pts[Math.max(0, s - 1)]
-    const next = sgm.pts[Math.min(sgm.pts.length - 1, s + 1)]
-    let tx = next.x - prev.x
-    let ty = next.y - prev.y
-    const tl = Math.hypot(tx, ty) || 1
-    tx /= tl
-    ty /= tl
+    // 段切向 (相邻采样点方向)。退化段 (miter 凹角斜接点的退化弧, 所有点重合) 的
+    // 切向由微小浮点差异决定, 绑定与重进两次构建的方向不同, 大切向位移 u 被放大
+    // 成巨大误差 (旧数据兼容: 回退到绑定时刻存储的 bindRibbon 同下标段帧)。
+    let prev = sgm.pts[Math.max(0, s - 1)]
+    let next = sgm.pts[Math.min(sgm.pts.length - 1, s + 1)]
+    const freshChord = Math.hypot(
+      sgm.pts[sgm.pts.length - 1].x - sgm.pts[0].x,
+      sgm.pts[sgm.pts.length - 1].y - sgm.pts[0].y,
+    )
+    let tx: number
+    let ty: number
+    if (freshChord < 0.5) {
+      // 退化段: 优先用绑定存储的分解帧 (新数据, 内角圆角锚定到斜接点),
+      // 否则回退到 bindRibbon 同下标段的帧 (旧数据); 避免浮点噪声翻转切线方向。
+      if (typeof e.tx === 'number' && typeof e.ty === 'number') {
+        tx = e.tx
+        ty = e.ty
+      } else {
+        const bs = bindData.bindRibbon?.[e.bezierIdx]
+        if (bs?.pts && bs.pts.length === sgm.pts.length) {
+          prev = bs.pts[Math.max(0, s - 1)]
+          next = bs.pts[Math.min(bs.pts.length - 1, s + 1)]
+        }
+        tx = next.x - prev.x
+        ty = next.y - prev.y
+        const bl = Math.hypot(tx, ty) || 1
+        tx /= bl
+        ty /= bl
+      }
+    } else {
+      tx = next.x - prev.x
+      ty = next.y - prev.y
+      const tl = Math.hypot(tx, ty) || 1
+      tx /= tl
+      ty /= tl
+    }
     const nx = -ty
     const ny = tx
-    // 切向位移随缩放比缩放; 法向位移按频率拆分: 低频(宽度)不缩放, 高频(凸起/凹口)随缩放。
+    // 切向位移随拖拽压缩比 (骨骼长度比) 缩放 — 纹理跟随笔画压缩/拉伸。
+    // 不能用带子段弦长比: 改字重时凹角斜接截断使段弦长变化, 大 u 被缩放成卷曲。
+    // 法向位移按频率拆分: 低频(宽度)不随拖拽缩放, 高频(凸起/凹口)随缩放。
     // 旧格式迁移条目无 bindSegLen (-1) / vSmooth → 不缩放
-    const ut = e.u * (e.bindSegLen && e.bindSegLen > 0 ? ratios[i] : 1)
+    const ut = e.u * (e.bindSegLen && e.bindSegLen > 0 ? uScale : 1)
     let ve = e.v
     if (e.vSmooth !== undefined) {
-      const detailScale = Math.min(Math.max(ratios[i], 0.2), 1.2)
+      const detailScale = Math.min(Math.max(uScale, 0.2), 1.2)
       ve = e.vSmooth + (e.v - e.vSmooth) * detailScale
+      // 动态字重: 法向位移按带子宽度比例缩放 (低频宽度分量 + 高频细节都等比缩放),
+      // 否则改字重后 v 仍按绝对距离落点 → bend 等粗细不均处字重偏大/偏小扭曲。
+      // 旧格式条目 (无 vSmooth) 保持原行为。
+      ve *= weightRatio
+      // 防穿越钳制 (仅字重变化时): 缩放后内壁不得越过中心线 (凹角内壁过中心线后
+      // 扇形法向聚焦成簇 → 折角)。恒等 (weightRatio=1) 与纯拖拽时绝不钳制,
+      // 保证重进恒等精确还原。
+      if (weightRatio !== 1) {
+        const halfNow = (ribbonHalf ?? 0)
+        if (halfNow > 0 && ve < -halfNow * 0.85) {
+          ve = -halfNow * 0.85
+        }
+      }
     }
     const rx = q.x + tx * ut + nx * ve
     const ry = q.y + ty * ut + ny * ve

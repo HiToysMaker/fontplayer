@@ -7,6 +7,37 @@ import { exportIconDataset } from '@/features/editor/services/ExportIconDatasetS
 import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
+import { PictureImportPipelineService } from '@/features/editor/services/PictureImportPipelineService'
+import { createBaseGlyph, appendPenComponentsToGlyph } from '@/features/editor/menus/templatesHandlers'
+import { EditStatus } from '@/core/types'
+
+/** 通过 object URL 加载图片 */
+function loadImageFromObjectUrl(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error(`图片加载失败: ${url}`))
+    img.src = url
+  })
+}
+
+/**
+ * 解析「笔画名_模板名_序号.ext」文件名 (纯函数, 供单测)。
+ * 序号必须是整数; 模板名允许包含下划线 (取首段为笔画名、末段为序号、中间合并为模板名)。
+ */
+export function parseHandDrawnTemplateFileName(
+  fileName: string,
+): { strokeName: string; templateName: string; seq: number } | null {
+  const base = fileName.replace(/\.[^.]+$/, '')
+  const parts = base.split('_')
+  if (parts.length < 3) return null
+  const seq = Number(parts[parts.length - 1])
+  if (!Number.isInteger(seq)) return null
+  const strokeName = parts[0]
+  const templateName = parts.slice(1, -1).join('_')
+  if (!strokeName || !templateName) return null
+  return { strokeName, templateName, seq }
+}
 
 /**
  * 深拷贝并清理一个对象中的运行时缓存字段
@@ -143,7 +174,7 @@ function plainCharacterWithContours(character: any): any {
 }
 
 export function createTestHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
-  const { message, t, projectStore, characterStore } = ctx
+  const { message, t, projectStore, characterStore, editorStore, glyphStore } = ctx
 
   const handleExportDevJson = async () => {
     const file = projectStore.selectedFile
@@ -558,6 +589,222 @@ export function createTestHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
     if (import.meta.env.DEV) { console.log(character) }
   }
 
+  /**
+   * 生成手绘笔画模板 (仅 DEV):
+   * 1. 选择本地文件夹 (Tauri dialog; 纯浏览器 dev 回退 webkitdirectory input)
+   * 2. 按「笔画名_模板名_序号」解析图片文件名
+   * 3. 每个 (笔画名, 模板名) 生成一个笔画字形: name=笔画名, style=模板名
+   * 4. 每个序号创建图层「图层_序号」, 该序号的识别组件放入对应图层
+   * 5. 识别参数统一: 平滑 8 (maxError), 过滤 4 (dropThreshold)
+   */
+  const handleGenerateHandDrawnTemplate = async () => {
+    const file = projectStore.selectedFile
+    if (!file) {
+      message.error(t('menus.test.genHandDrawnNoFile'))
+      return
+    }
+
+    const IMG_EXTS = new Set(['png', 'jpg', 'jpeg', 'bmp', 'webp'])
+    const picked: Array<{ name: string; url: string }> = []
+
+    // Tauri: 系统文件夹选择 + fs 读取目录内图片
+    const tauriPick = async (): Promise<'ok' | 'cancelled' | 'unavailable'> => {
+      try {
+        const { open } = await import('@tauri-apps/plugin-dialog')
+        const folder = await open({ directory: true, title: t('menus.test.genHandDrawnFolderTitle') })
+        if (!folder || typeof folder !== 'string') return 'cancelled'
+        const { readDir, readFile } = await import('@tauri-apps/plugin-fs')
+        const { join } = await import('@tauri-apps/api/path')
+        const entries = await readDir(folder)
+        for (const entry of entries) {
+          if (!entry.isFile || !entry.name) continue
+          const ext = entry.name.split('.').pop()?.toLowerCase() || ''
+          if (!IMG_EXTS.has(ext)) continue
+          const data = await readFile(await join(folder, entry.name))
+          const blob = new Blob([data as BlobPart])
+          picked.push({ name: entry.name, url: URL.createObjectURL(blob) })
+        }
+        return 'ok'
+      } catch (e) {
+        // 非 Tauri 环境 (纯浏览器 dev)
+        if (import.meta.env.DEV) {
+          console.log('[testHandlers] tauri dialog unavailable, fallback to web directory input', e)
+        }
+        return 'unavailable'
+      }
+    }
+
+    const tauriResult = await tauriPick()
+    if (tauriResult === 'cancelled') return
+
+    if (tauriResult === 'unavailable') {
+      // Web 回退: webkitdirectory 目录选择。
+      // 只等 change/cancel 事件: Chrome 选完文件夹还会弹「允许上传」信任对话框,
+      // 用户在对话框上停留多久都可能, 任何基于 focus/超时的判定都会把有效选择误判为取消。
+      // 30s 安全计时仅作挂起保护 (旧浏览器取消时可能两个事件都不派发)。
+      const files = await new Promise<File[]>((resolve) => {
+        const input = document.createElement('input')
+        input.type = 'file'
+        input.setAttribute('webkitdirectory', '')
+        input.style.display = 'none'
+        document.body.appendChild(input)
+        let settled = false
+        let safetyTimer: number | null = null
+        const cleanup = () => {
+          input.removeEventListener('cancel', onCancel)
+          document.body.removeChild(input)
+        }
+        const finish = (list: File[]) => {
+          if (settled) return
+          settled = true
+          if (safetyTimer !== null) window.clearTimeout(safetyTimer)
+          cleanup()
+          resolve(list)
+        }
+        // 现代浏览器: 取消文件/信任对话框派发 cancel 事件
+        const onCancel = () => finish([])
+        input.addEventListener('change', () => finish(Array.from(input.files || [])))
+        input.addEventListener('cancel', onCancel)
+        safetyTimer = window.setTimeout(() => finish([]), 30000)
+        input.click()
+      })
+      if (import.meta.env.DEV) {
+        console.log('[testHandlers] web directory pick result:', files.length, 'files')
+      }
+      if (files.length === 0) return
+      for (const f of files) {
+        const name = f.webkitRelativePath.split('/').pop() || f.name
+        const ext = name.split('.').pop()?.toLowerCase() || ''
+        if (!IMG_EXTS.has(ext)) continue
+        picked.push({ name, url: URL.createObjectURL(f) })
+      }
+    }
+
+    if (picked.length === 0) {
+      message.error(t('menus.test.genHandDrawnNoImages'))
+      return
+    }
+
+    // 新建字形先暂存, 全部构建完成、loading 关闭后再统一写入 stroke_glyphs。
+    // 列表渲染管线 (VirtualGlyphList 的 visibleItems watch 与 scheduleRender) 在
+    // projectStore.loading=true 期间会跳过渲染; 若加载期间推入半成品字形,
+    // 已挂载的列表项永远等不到重渲染 → 空预览红叉。
+    const newGlyphs: any[] = []
+    const mergedGlyphUUIDs: string[] = []
+    let generationSucceeded = false
+
+    try {
+      // 解析「笔画名_模板名_序号.ext」并按 (笔画名, 模板名) 分组
+      let invalidCount = 0
+      const groups = new Map<string, {
+        strokeName: string
+        templateName: string
+        items: Array<{ seq: number; url: string }>
+      }>()
+      for (const f of picked) {
+        const parsedName = parseHandDrawnTemplateFileName(f.name)
+        if (!parsedName) {
+          invalidCount++
+          continue
+        }
+        const { strokeName, templateName, seq } = parsedName
+        const key = `${strokeName}\u0000${templateName}`
+        let group = groups.get(key)
+        if (!group) {
+          group = { strokeName, templateName, items: [] }
+          groups.set(key, group)
+        }
+        group.items.push({ seq, url: f.url })
+      }
+
+      if (groups.size === 0) {
+        message.error(t('menus.test.genHandDrawnNoImages'))
+        return
+      }
+
+      if (!file.stroke_glyphs) file.stroke_glyphs = []
+
+      const total = groups.size
+      projectStore.loading = true
+      projectStore.loadingTotal = Math.max(1, total)
+      projectStore.loadingProgress = 0
+      projectStore.loadingMessage = t('menus.test.genHandDrawnLoading')
+
+      let done = 0
+      for (const group of groups.values()) {
+        // 同名 + 同 style 的字形已存在 → 合并图层; 否则新建笔画字形
+        let glyph = (file.stroke_glyphs as any[]).find(
+          (g: any) => g.name === group.strokeName && g.style === group.templateName,
+        )
+        if (!glyph) {
+          glyph = createBaseGlyph(group.strokeName, group.templateName, '', [])
+          newGlyphs.push(glyph)
+        } else {
+          mergedGlyphUUIDs.push(glyph.uuid)
+        }
+        if (!glyph.layers) glyph.layers = {}
+
+        const seqs = [...new Set(group.items.map((i) => i.seq))].sort((a, b) => a - b)
+        for (const seq of seqs) {
+          const layerName = `图层_${seq}`
+          if (!glyph.layers[layerName]) glyph.layers[layerName] = []
+          for (const item of group.items.filter((i) => i.seq === seq)) {
+            const img = await loadImageFromObjectUrl(item.url)
+            // 识别图片轮廓并路径拟合: 平滑 8 (maxError), 过滤 4 (dropThreshold)
+            const components = PictureImportPipelineService.traceHandDrawnImageToPenComponents(img, {
+              maxError: 8,
+              dropThreshold: 4,
+            })
+            for (const c of components) {
+              ;(c as any).layer = layerName
+              appendPenComponentsToGlyph(glyph, [c])
+              if (!glyph.layers[layerName].includes(c.uuid)) {
+                glyph.layers[layerName].push(c.uuid)
+              }
+            }
+            // 让 loading UI 有机会绘制
+            await new Promise((r) => setTimeout(r, 0))
+          }
+        }
+        done++
+        projectStore.loadingProgress = done
+      }
+
+      projectStore.markFileUnsaved(file.uuid)
+
+      const summary = invalidCount > 0
+        ? `${t('menus.test.genHandDrawnSuccess')}（${t('menus.test.genHandDrawnInvalidName')} ×${invalidCount}）`
+        : t('menus.test.genHandDrawnSuccess')
+      generationSucceeded = true
+      message.success(summary)
+    } catch (e) {
+      if (import.meta.env.DEV) {
+        console.error('[testHandlers] generate hand-drawn template failed:', e)
+      }
+      message.error((e as Error).message || t('menus.test.genHandDrawnFailed'))
+    } finally {
+      projectStore.loading = false
+      projectStore.loadingProgress = 0
+      projectStore.loadingTotal = 0
+      projectStore.loadingMessage = ''
+      for (const f of picked) URL.revokeObjectURL(f.url)
+    }
+
+    // 收尾: loading 关闭之后再写入列表并切 tab。
+    // 此时列表渲染管线的 loading 门控已放开, 新字形随推入正常触发渲染;
+    // 合并过的已有字形用 glyphListVersion 强制刷新预览。
+    if (generationSucceeded) {
+      for (const g of newGlyphs) {
+        ;(file.stroke_glyphs as any[]).push(g)
+      }
+      for (const uuid of mergedGlyphUUIDs) {
+        glyphStore.lastUpdatedGlyphUUID = uuid
+        glyphStore.glyphListVersion++
+      }
+      editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+    }
+  }
+
   return {
     'test-export-json': handleExportDevJson,
     'test-export-skeleton-params': handleExportSkeletonParams,
@@ -567,5 +814,6 @@ export function createTestHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
     'test-export-icon-dataset': async () => {
       await exportIconDataset((msg) => ctx.message.info(msg))
     },
+    'test-generate-hand-drawn-template': handleGenerateHandDrawnTemplate,
   }
 }

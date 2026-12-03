@@ -79,6 +79,7 @@ import EditFilesBar from '@/ui/components/FilesBar/EditFilesBar.vue'
 import type { ICustomGlyph } from '@/core/types'
 import { render } from '@/core/canvas/EditorCanvasRenderer'
 import { interpolateGlyphOutline, getPreviewDisplayUUIDs } from '@/features/variableInterpolation'
+import { getLayerUUIDs } from '@/features/layerUtils'
 import { mapCanvasWidth, mapCanvasHeight, mapCanvasX, mapCanvasY } from '@/utils/canvas'
 import { getStrokeWidth } from '@/utils/canvas-utils'
 import type { IBackground, IGrid } from '@/core/canvas/types'
@@ -101,6 +102,8 @@ import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
 import type { ToolType } from '@/features/tools'
 import { rebuildGlyphListPreviewAfterExitEdit } from '@/features/editor/listPreview/rebuildListPreviewAfterEditorExit'
 import { discardGlobalConstantsDraftOnLeave } from '@/stores/editorConstantsSession'
+import { useMessage } from 'naive-ui'
+import i18n from '@/i18n'
 
 const glyphStore = useGlyphStore()
 const projectStore = useProjectStore()
@@ -109,9 +112,12 @@ const editorPreference = useEditorPreferenceStore()
 const bottomBarToolStore = useBottomBarToolStore()
 const toolStore = useToolStore()
 const dialogsStore = useDialogsStore()
+const message = useMessage()
 const canvasRef = ref<HTMLCanvasElement>()
 let dragger: BaseGlyphDragger | null = null
 let selectControlCheckInterval: number | null = null
+// 可变参数插值失败提示去重: 同一错误只提示一次, 修复后出现新错误再提示
+let lastInterpErrorShown = ''
 
 const selectedComponent = computed(() => (glyphStore as any).selectedComponent)
 const editingGlyph = computed(() => (glyphStore as any).editingGlyph)
@@ -167,15 +173,12 @@ function runRenderCanvasSync() {
 
   let components = (glyphStore as any).orderedListWithItemsForCurrentGlyph
 
-  // 图层过滤器：仅渲染当前选中图层的组件
+  // 图层过滤器：仅渲染当前选中图层的组件 (哨兵值代表默认图层: 不属于任何具名图层的组件)
   const filter = editorStore.glyphPanelCompFilter
   if (filter && filter.startsWith('layer:')) {
     const layerName = filter.substring(6)
-    const layerUUIDs = editingGlyph.value?.layers?.[layerName]
-    if (layerUUIDs) {
-      const uuidSet = new Set(layerUUIDs)
-      components = components.filter((c: any) => uuidSet.has(c.uuid))
-    }
+    const uuidSet = editingGlyph.value ? getLayerUUIDs(editingGlyph.value, layerName) : new Set<string>()
+    components = components.filter((c: any) => uuidSet.has(c.uuid))
   }
 
   // 可变参数预览模式：仅渲染差值后的目标图层组件（关键帧图层间插值）
@@ -188,6 +191,11 @@ function runRenderCanvasSync() {
 
     // 应用差值 —— 深克隆组件后修改锚点+变换，避免触发响应式 watcher 死循环
     const result = interpolateGlyphOutline(glyph)
+    if (!result.success && result.error && result.error !== lastInterpErrorShown) {
+      // 插值失败可见化: 同一错误只提示一次 (修复后出现新错误会再提示)
+      lastInterpErrorShown = result.error
+      message.warning(`${i18n.global.t('panels.paramsPanel.variablesPanel.interpFailed')}: ${result.error}`)
+    }
     if (result.success && result.interpolatedComponents && result.interpolatedComponents.size > 0) {
       components = components.map((c: any) => {
         const interp = result.interpolatedComponents!.get(c.uuid)

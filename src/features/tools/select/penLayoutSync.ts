@@ -1,6 +1,7 @@
 import type { IComponent } from '@/core/types'
 import { getBound } from '@/core/utils/math'
 import { roundToPrecision } from '@/utils/number'
+import { editModeFixedBounds } from './PenSelectTool'
 
 /**
  * 与 plan 前 PenEditPanel 关闭「编辑模式」时相同的 x,y,w,h 计算。
@@ -39,5 +40,40 @@ export function computePenLayoutUpdatesFromFixedBounds(
     y: roundToPrecision(y + ((ny - oy) * h) / oh + dy),
     w: roundToPrecision((nw * w) / ow),
     h: roundToPrecision((nh * h) / oh),
+  }
+}
+
+/**
+ * 收尾一支钢笔的编辑模式 (与 PenEditPanel 关闭编辑模式的逻辑一致):
+ * 按固定参考框归一化 x/y/w/h, 清除固定框缓存, 关闭 editMode。
+ *
+ * 用于绑定骨架等会"烘焙组件变换"的流程前调用 —— 若钢笔仍处于编辑模式,
+ * 其 x/y/w/h 是编辑期的固定参考框而非真实组件盒, 烘焙会把固定框误当
+ * 组件变换重映射进 points → 轮廓被拉宽/变形 (绑定前编辑过钢笔则触发)。
+ */
+export function finalizePenEditMode(comp: any): boolean {
+  const penValue = comp?.value as any
+  if (!penValue?.editMode) return false
+  const uuid = comp.uuid
+  const fixedBounds = editModeFixedBounds.get(uuid)
+  if (fixedBounds && Array.isArray(penValue.points) && penValue.points.length > 0) {
+    const layout = computePenLayoutUpdatesFromFixedBounds(comp as IComponent, fixedBounds, penValue.points)
+    if (layout) {
+      comp.x = layout.x
+      comp.y = layout.y
+      comp.w = layout.w
+      comp.h = layout.h
+    }
+  }
+  editModeFixedBounds.delete(uuid)
+  penValue.editMode = false
+  return true
+}
+
+/** 收尾字形中所有处于编辑模式的钢笔组件 */
+export function finalizePenEditModeForGlyph(g: any): void {
+  if (!g?.components) return
+  for (const c of g.components) {
+    if (c?.type === 'pen') finalizePenEditMode(c)
   }
 }

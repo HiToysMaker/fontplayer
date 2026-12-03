@@ -13,6 +13,9 @@ import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { selectedItemByUUID } from '@/core/utils/component'
 import { genUUID } from '@/utils/uuid'
 import { requestSkeletonRebindForEditingGlyph } from '@/features/skeletonRebindScheduler'
+import { editModeFixedBounds } from '@/features/tools/select/PenSelectTool'
+import { DEFAULT_LAYER_SENTINEL } from '@/features/layerUtils'
+import { onPenComponentRemoved } from '@/features/skeletonLifecycle'
 import * as R from 'ramda'
 
 export const useGlyphStore = defineStore('glyph', () => {
@@ -367,16 +370,30 @@ export const useGlyphStore = defineStore('glyph', () => {
    */
   function removeComponent(uuid: string) {
     if (!editingGlyph.value) return false
-    
+
     const glyph = editingGlyph.value
     const index = glyph.components.findIndex(comp => comp.uuid === uuid)
     if (index === -1) return false
-    
+
+    const removed = glyph.components[index]
+
     // 从 orderedList 中删除
     removeOrderedItem(uuid)
-    
+
     // 从 components 中删除
     glyph.components.splice(index, 1)
+
+    // 释放 glyph 类型组件的临时实例, 避免孤儿实例池堆积 (对齐 Character.clearComponents 的做法)
+    if (removed?.type === 'glyph') {
+      instanceManager.releaseTemporaryInstance(uuid)
+    }
+    // 清理钢笔编辑的固定边界框缓存, 避免已删除组件残留 (PenEditPanel 只在退出编辑模式时清理)
+    editModeFixedBounds.delete(uuid)
+
+    // 骨架联动: 删除钢笔组件后, 无剩余钢笔则连骨架一并删除, 否则立即重绑剔除已删组件
+    if (removed?.type === 'pen' && glyph.skeleton) {
+      onPenComponentRemoved(glyph)
+    }
     
     // 清除选择
     if (selectedComponentUUID.value === uuid) {
@@ -539,8 +556,9 @@ export const useGlyphStore = defineStore('glyph', () => {
     const glyph = editingGlyph.value
 
     // 检查当前 filter 是否为 layer，若是则自动关联
+    // (默认图层哨兵不自动关联: 默认图层组件本来就没有 layer 归属)
     const currentFilter = editorStore.glyphPanelCompFilter
-    if (currentFilter && currentFilter.startsWith('layer:')) {
+    if (currentFilter && currentFilter.startsWith('layer:') && currentFilter.substring(6) !== DEFAULT_LAYER_SENTINEL) {
       const layerName = currentFilter.substring(6)
       component.layer = layerName
       if (!glyph.layers) {

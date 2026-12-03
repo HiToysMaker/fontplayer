@@ -41,6 +41,28 @@ import { setPenPathEditingActive } from '../penEditStatus'
 export const editModeFixedBounds: Map<string, { x: number; y: number; w: number; h: number }> = new Map()
 
 /**
+ * 选中锚点时允许命中/渲染的控制点索引集合：
+ * 原有 ±4 索引窗口内的控制点 + anchorControlIndices 的环绕结果。
+ * 环绕结果覆盖闭合路径首锚点的入控制点（位于数组尾部, 窗口算术无法到达）——
+ * 修复"选中第一个锚点无法编辑前控制点"的 bug。
+ */
+function getAllowedControlIndices(
+  points: IPoint[],
+  anchorIdx: number,
+  closePath: boolean,
+): Set<number> {
+  const allowed = new Set<number>()
+  if (anchorIdx < 0) return allowed
+  for (let i = Math.max(0, anchorIdx - 4); i <= Math.min(points.length - 1, anchorIdx + 4); i++) {
+    if (points[i]?.type === 'control') allowed.add(i)
+  }
+  const { left, right } = anchorControlIndices(points, anchorIdx, closePath)
+  if (left >= 0 && left < points.length) allowed.add(left)
+  if (right >= 0 && right < points.length) allowed.add(right)
+  return allowed
+}
+
+/**
  * 钢笔编辑工具单例
  */
 export class PenSelectTool extends BaseTool {
@@ -377,7 +399,8 @@ export class PenSelectTool extends BaseTool {
               return -1
             })()
             const { left, right } = anchorControlIndices(rawPoints, _index, rawClosePath)
-            if (i <= _index + 4 && i >= _index - 4) {
+            const allowed = getAllowedControlIndices(rawPoints, _index, rawClosePath)
+            if (allowed.has(i)) {
               this.selectPenPoint = point.uuid
               this.controlFlag = i === left ? 'left' : i === right ? 'right' : 'none'
               this.lastX = localX
@@ -486,7 +509,8 @@ export class PenSelectTool extends BaseTool {
             return -1
           })()
           const { left, right } = anchorControlIndices(rawPoints, _index, rawClosePath)
-          if (i <= _index + 4 && i >= _index - 4) {
+          const allowed = getAllowedControlIndices(rawPoints, _index, rawClosePath)
+          if (allowed.has(i)) {
             this.selectPenPoint = point.uuid
             this.controlFlag = i === left ? 'left' : i === right ? 'right' : 'none'
             this.lastX = _x
@@ -652,8 +676,8 @@ export class PenSelectTool extends BaseTool {
         if (distance(_x, _y, point.x, point.y) <= d) {
           const originalPoint = points.find(p => p.uuid === point.uuid)
           if (originalPoint) {
-            if (originalPoint.type === 'control' && i === points.length - 1 && points.length >= 2 && originalPoint.x === points[1].x && originalPoint.y === points[1].y) {
-              // 如果未闭合路径，且最后一个控制点和第一个控制点重合，跳过
+            if (!closePath && originalPoint.type === 'control' && i === points.length - 1 && points.length >= 2 && originalPoint.x === points[1].x && originalPoint.y === points[1].y) {
+              // 未闭合路径且最后一个控制点和第一个控制点重合时跳过 (闭合路径的悬空收尾控制点不在此跳过, 与注释语义对齐)
               continue
             } else {
               this.hoverPenPoint = originalPoint.uuid
@@ -1332,7 +1356,8 @@ export class PenSelectTool extends BaseTool {
           if (distance(mx, my, p.x, p.y) <= d) {
             const originalPoint = entryRaw.find((op: IPoint) => op.uuid === p.uuid)
             if (originalPoint) {
-              if (originalPoint.type === 'control' && i === entryRaw.length - 1 && entryRaw.length >= 2 && originalPoint.x === entryRaw[1].x && originalPoint.y === entryRaw[1].y) {
+              const entryClosePath = !!(entry.penComponent as any).closePath
+              if (!entryClosePath && originalPoint.type === 'control' && i === entryRaw.length - 1 && entryRaw.length >= 2 && originalPoint.x === entryRaw[1].x && originalPoint.y === entryRaw[1].y) {
                 continue
               }
               this.hoverPenPoint = originalPoint.uuid
@@ -1459,14 +1484,17 @@ export class PenSelectTool extends BaseTool {
         }
       }
     } else {
-      for (let i = 0; i < _points.length - 1; i++) {
+      const rawPoints = penComponent.points || []
+      const rawClosePath = !!(penComponent as any).closePath
+      const allowed = getAllowedControlIndices(rawPoints, index, rawClosePath)
+      for (let i = 0; i < _points.length; i++) {
         if (_points[i].type === 'anchor') {
           ctx.beginPath()
           ctx.ellipse(_points[i].x, _points[i].y, d, d, 0, 0, 2 * Math.PI)
           ctx.stroke()
           ctx.closePath()
         }
-        if (_points[i].type === 'control' && i >= index - 4 && i <= index + 4) {
+        if (_points[i].type === 'control' && allowed.has(i)) {
           const originUUID = _points[i].origin as string
           const originAnchor: IPoint = _map[originUUID]
           if (originAnchor) {
@@ -1496,6 +1524,11 @@ export class PenSelectTool extends BaseTool {
     // 悬停高亮：hoverPenPoint 可能落在任意一支钢笔上
     const hoverFullCtx = PenSelectTool.skeletonFreeEditContext
     const hoverPens = hoverFullCtx ? hoverFullCtx.pens : [{ penComponent: penComponent, penUUID }]
+    const hoverAllowed = getAllowedControlIndices(
+      penComponent.points || [],
+      index,
+      !!(penComponent as any).closePath,
+    )
     for (const entry of hoverPens) {
       if (!this.hoverPenPoint) break
       const entryPoints = this.transformPenPointsForContext(
@@ -1511,7 +1544,7 @@ export class PenSelectTool extends BaseTool {
             ctx.fill()
             ctx.closePath()
           }
-          if (entryPoints[i].type === 'control' && i >= index - 4 && i <= index + 4) {
+          if (entryPoints[i].type === 'control' && hoverAllowed.has(i)) {
             ctx.fillRect(entryPoints[i].x - d, entryPoints[i].y - d, 2 * d, 2 * d)
           }
           ctx.fillStyle = '#fff'
@@ -1660,14 +1693,19 @@ export class PenSelectTool extends BaseTool {
       }
     } else {
       // 显示选中锚点及其控制点
-      for (let i = 0; i < _points.length - 1; i++) {
+      const allowed = getAllowedControlIndices(
+        penComponent.points || [],
+        index,
+        !!penComponent.closePath,
+      )
+      for (let i = 0; i < _points.length; i++) {
         if (_points[i].type === 'anchor') {
           ctx.beginPath()
           ctx.ellipse(_points[i].x, _points[i].y, d, d, 0, 0, 2 * Math.PI)
           ctx.stroke()
           ctx.closePath()
         }
-        if (_points[i].type === 'control' && i >= index - 4 && i <= index + 4) {
+        if (_points[i].type === 'control' && allowed.has(i)) {
           const originUUID = _points[i].origin as string
           const originAnchor: IPoint = _map[originUUID]
           ctx.strokeRect(_points[i].x - d, _points[i].y - d, 2 * d, 2 * d)
@@ -1692,6 +1730,11 @@ export class PenSelectTool extends BaseTool {
     }
 
     // 高亮hover的点
+    const hoverAllowed = getAllowedControlIndices(
+      penComponent.points || [],
+      index,
+      !!penComponent.closePath,
+    )
     for (let i = 0; i < _points.length; i++) {
       if (this.hoverPenPoint === _points[i].uuid) {
         ctx.fillStyle = '#79bbff'
@@ -1701,7 +1744,7 @@ export class PenSelectTool extends BaseTool {
           ctx.fill()
           ctx.closePath()
         }
-        if (_points[i].type === 'control' && i >= index - 4 && i <= index + 4) {
+        if (_points[i].type === 'control' && hoverAllowed.has(i)) {
           ctx.fillRect(_points[i].x - d, _points[i].y - d, 2 * d, 2 * d)
         }
         ctx.fillStyle = '#fff'

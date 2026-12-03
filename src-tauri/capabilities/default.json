@@ -36,6 +36,7 @@
     },
     "core:default",
     "fs:read-files",
+    "fs:read-dirs",
     "fs:write-files",
     "fs:allow-appdata-read-recursive",
     "fs:allow-appdata-write-recursive",

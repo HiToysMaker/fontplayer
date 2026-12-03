@@ -24,3 +24,18 @@ export const roundToPrecision = (value: number, precision: number = 1): number =
 export function precisionFromParamMax(max?: number): number {
   return max != null && max <= 10 ? 2 : 0
 }
+
+/**
+ * 可变参数 (variable) 控件自适应步长: 范围 ≤10 时用 0.01, 否则 1。
+ * 修复 0-1 范围 slider step=1 无法设置小数值的问题。
+ */
+export function adaptiveStep(min: number, max: number): number {
+  return (max - min) <= 10 ? 0.01 : 1
+}
+
+/**
+ * 可变参数 (variable) 控件自适应小数位: 范围 ≤10 时保留 2 位, 否则为整数。
+ */
+export function adaptivePrecision(min: number, max: number): number {
+  return (max - min) <= 10 ? 2 : 0
+}
