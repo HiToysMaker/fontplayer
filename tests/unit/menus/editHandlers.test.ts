@@ -16,7 +16,7 @@ describe('createEditHandlers', () => {
   })
 
   it('wires cut/copy/paste/delete to editActions', () => {
-    const handlers = createEditHandlers({} as any)
+    const handlers = createEditHandlers({ message: { info: vi.fn() }, t: (k: string) => k } as any)
     handlers.cut()
     handlers.copy()
     handlers.paste()
@@ -27,12 +27,12 @@ describe('createEditHandlers', () => {
     expect(doDelete).toHaveBeenCalledTimes(1)
   })
 
-  it('undo/redo are defined', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-    const handlers = createEditHandlers({} as any)
+  it('undo/redo 点击弹提示 (暂不支持)', () => {
+    const message = { info: vi.fn() }
+    const handlers = createEditHandlers({ message, t: (k: string) => k } as any)
     handlers.undo()
     handlers.redo()
-    expect(log).toHaveBeenCalled()
-    log.mockRestore()
+    expect(message.info).toHaveBeenCalledTimes(2)
+    expect(message.info).toHaveBeenCalledWith('menus.edit.unsupported')
   })
 })

@@ -21,6 +21,7 @@ const menus = {
 			copy: '复制',
 			paste: '粘贴',
 			delete: '删除',
+			unsupported: '暂不支持撤销/重做',
 		},
 		import: {
 			import: '导入',
@@ -132,6 +133,7 @@ const menus = {
 			copy: 'Copy',
 			paste: 'Paste',
 			delete: 'Delete',
+			unsupported: 'Undo/Redo is not supported yet',
 		},
 		import: {
 			import: 'Import',

@@ -132,13 +132,11 @@ export async function initTauriMenu() {
     
     // 监听编辑菜单事件
     listen('undo', () => {
-      if (import.meta.env.DEV) { console.log('Edit -> Undo') }
-      // TODO: 实现撤销逻辑
+      window.dispatchEvent(new CustomEvent('editor-undo'))
     })
-    
+
     listen('redo', () => {
-      if (import.meta.env.DEV) { console.log('Edit -> Redo') }
-      // TODO: 实现重做逻辑
+      window.dispatchEvent(new CustomEvent('editor-redo'))
     })
     
     listen('cut', () => {

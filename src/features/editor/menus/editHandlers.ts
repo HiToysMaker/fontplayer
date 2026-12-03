@@ -1,13 +1,16 @@
 import type { MenuHandlerContext, MenuHandlersMap } from './menuHandlerTypes'
 import { doCut, doCopy, doPaste, doDelete } from '@/features/editor/actions/editActions'
 
-export function createEditHandlers(_ctx: MenuHandlerContext): MenuHandlersMap {
+export function createEditHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
+  const { message, t } = ctx
+
+  // 撤销/重做暂未实现: 点击时明确提示 (而非无响应)
   const handleUndo = () => {
-    if (import.meta.env.DEV) { console.log('Undo') }
+    message.info(t('menus.edit.unsupported'))
   }
 
   const handleRedo = () => {
-    if (import.meta.env.DEV) { console.log('Redo') }
+    message.info(t('menus.edit.unsupported'))
   }
 
   const handleCut = () => {

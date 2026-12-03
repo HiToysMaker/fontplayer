@@ -65,7 +65,11 @@ export function doPaste(): void {
 
   if (status === EditStatus.Edit) {
     const characterStore = useCharacterStore()
-    const components = characterStore.clipBoard.value
+    // 跨编辑器剪贴板回退: 字形界面复制的组件在字符界面也能粘贴 (反之亦然)
+    let components = characterStore.clipBoard.value
+    if (!components || components.length === 0) {
+      components = useGlyphStore().clipBoard.value
+    }
     if (!components || components.length === 0) return
 
     const orderedList = characterStore.orderedListForCurrentCharacterFile
@@ -89,7 +93,11 @@ export function doPaste(): void {
 
   if (status === EditStatus.Glyph) {
     const glyphStore = useGlyphStore()
-    const components = glyphStore.clipBoard.value
+    // 跨编辑器剪贴板回退: 字符界面复制的组件在字形界面也能粘贴 (反之亦然)
+    let components = glyphStore.clipBoard.value
+    if (!components || components.length === 0) {
+      components = useCharacterStore().clipBoard.value
+    }
     if (!components || components.length === 0) return
 
     const orderedList = glyphStore.orderedListForCurrentGlyph
