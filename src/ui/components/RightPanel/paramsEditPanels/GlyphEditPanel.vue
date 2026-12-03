@@ -294,15 +294,38 @@ async function handleEnterFreeEdit() {
         !!selectedComponent.value, selectedComponent.value?.type)
     }
 
+    // 全部图层笔进入上下文 (实线编辑 + 虚线幽灵); 点击幽灵锚点即切换 active 笔编辑该图层。
+    // 默认 active = 离当前参数值最近的关键帧图层的第一支笔 (进入时跳变最小)
+    const contextPens = innerPens
+    let defaultActiveUUID = contextPens[0]?.uuid || ''
+    {
+      const vs = glyphValue.variables || []
+      if (vs.length && vs[0]?.keyframes?.length) {
+        const cur = Number(vs[0].value)
+        let bestLayer = ''
+        let bestD = Infinity
+        for (const kf of vs[0].keyframes) {
+          const d = Math.abs(Number(kf.value) - cur)
+          if (d < bestD) {
+            bestD = d
+            bestLayer = kf.layer
+          }
+        }
+        const layerUUIDs = new Set(glyphValue.layers?.[bestLayer] || [])
+        const firstOfLayer = contextPens.find((p) => layerUUIDs.has(p.uuid))
+        if (firstOfLayer) defaultActiveUUID = firstOfLayer.uuid
+      }
+    }
+
     PenSelectTool.skeletonFreeEditContext = {
       glyphComponent: selectedComponent.value,
-      pens: innerPens.map((p) => ({
+      pens: contextPens.map((p) => ({
         penComponent: enrichedByUuid.get(p.uuid)!,
         penUUID: p.uuid,
       })),
-      activePenUUID: innerPens[0].uuid,
+      activePenUUID: defaultActiveUUID,
     }
-    enterSkeletonFreeEdit(innerPens.map((p) => p.uuid), selectedComponent.value.uuid)
+    enterSkeletonFreeEdit(contextPens.map((p) => p.uuid), glyphValue.uuid)
 
     // 切换到参数工具（'params'），轮廓编辑在此工具下进行
     const toolStore = useToolStore()

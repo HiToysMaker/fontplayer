@@ -16,6 +16,7 @@ import { useProjectStore } from '@/stores/project'
 import { getGlobalConstantsMap } from '../script/ParametersMap'
 import { renderCanvas } from '../canvas/EditorCanvasRenderer'
 import { fontRenderStyle } from '../script/globals'
+import { skeletonFreeEdit, skeletonFreeEditGlyphUUID } from '@/stores/skeletonDragger'
 import { genUUID } from '@/utils/uuid'
 import { computeCoords, type ILayoutTransformGrid } from '../utils/grid'
 import { precisionFromParamMax, roundToPrecision } from '@/utils/number'
@@ -319,7 +320,11 @@ export class CustomGlyph implements IInstance {
         scale: scale
       })
     }
-    if (glyphComponents.length > 0) {
+    // 轮廓自由编辑时: 本字形的笔组件由 overlay 绘制 (编辑图层实线 + 插值虚线幽灵),
+    // 画布不再画插值轮廓, 避免"编辑层锚点悬在插值轮廓上"的错位
+    const freeEditThisGlyph =
+      skeletonFreeEdit.value && skeletonFreeEditGlyphUUID.value === this._glyph.uuid
+    if (!freeEditThisGlyph && glyphComponents.length > 0) {
       renderCanvas(glyphComponents, canvas, {
         needsBeginPath: needsBeginPath,
         offset,

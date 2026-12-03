@@ -1472,10 +1472,46 @@ export class PenSelectTool extends BaseTool {
       return { index: -1, pointType: '' }
     })()
 
+    // 编辑图层轮廓: 实线 accent (自由编辑的画布上笔组件渲染已让位给 overlay)
+    {
+      const accentStroke =
+        getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() ||
+        '#3b82f6'
+      ctx.save()
+      ctx.strokeStyle = accentStroke
+      ctx.lineWidth = 2
+      // 与锚点相同的坐标映射: +ox/oy 偏移后再转画布坐标 (否则与锚点差一个 (ox,oy))
+      // active 笔 = 实线编辑层; 其余图层笔 = 虚线幽灵 (点击其锚点即切换编辑)
+      const activeUUID = PenSelectTool.skeletonFreeEditContext?.activePenUUID
+      for (const entry of (PenSelectTool.skeletonFreeEditContext?.pens || [])) {
+        const pts = entry.penComponent?.points as Array<{ x: number; y: number }> | undefined
+        if (!pts || pts.length < 2) continue
+        const mapped = pts.map((pt) =>
+          mapCanvasCoords({ x: (pt.x || 0) + bounds.x, y: (pt.y || 0) + bounds.y }),
+        )
+        ctx.beginPath()
+        ctx.moveTo(mapped[0].x, mapped[0].y)
+        for (let i = 1; i < mapped.length - 2; i += 3) {
+          if (i + 2 < mapped.length) {
+            ctx.bezierCurveTo(mapped[i].x, mapped[i].y, mapped[i + 1].x, mapped[i + 1].y, mapped[i + 2].x, mapped[i + 2].y)
+          }
+        }
+        if (entry.penUUID !== activeUUID) {
+          ctx.save()
+          ctx.setLineDash([6, 4])
+          ctx.stroke()
+          ctx.restore()
+        } else {
+          ctx.stroke()
+        }
+      }
+      ctx.restore()
+    }
+
     ctx.strokeStyle = '#153063'
 
     if (!this.selectAnchor) {
-      // 未选中锚点时：绘制所有钢笔的锚点
+      // 未选中锚点时：绘制所有钢笔的锚点 (全部同深浅, active 图层以实线轮廓区分)
       const fullCtx = PenSelectTool.skeletonFreeEditContext
       const allPens = fullCtx ? fullCtx.pens : [{ penComponent: penComponent, penUUID }]
       for (const entry of allPens) {
