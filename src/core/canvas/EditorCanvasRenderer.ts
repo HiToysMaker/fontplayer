@@ -221,7 +221,17 @@ export function renderCanvas(
         pixelMode,
         pixels,
       } = component.value as IPictureComponent
-      
+
+      // 图片组件保存时只保留 value.data，运行时 img 可能缺失 (重载/水合失败)，
+      // 这里从 data 惰性重建，避免 drawImage(空对象) 抛错
+      let drawableImg = img
+      const pictureData = (component.value as any)?.data
+      if (!(drawableImg instanceof HTMLImageElement) && typeof pictureData === 'string' && pictureData) {
+        drawableImg = new Image()
+        drawableImg.src = pictureData
+        ;(component.value as any).img = drawableImg
+      }
+
       if (!pixelMode) {
         if (component.opacity) {
           ctx.globalAlpha = component.opacity
@@ -230,7 +240,7 @@ export function renderCanvas(
         ctx.translate(_x + _w / 2, _y + _h / 2)
         ctx.rotate(rotation * Math.PI / 180)
         ctx.translate(-(_x + _w / 2), -(_y + _h / 2))
-        ctx.drawImage(img, _x, _y, _w, _h)
+        ctx.drawImage(drawableImg, _x, _y, _w, _h)
         ctx.setTransform(1, 0, 0, 1, 0, 0)
         if (component.opacity) {
           ctx.globalAlpha = 1.0
@@ -245,8 +255,8 @@ export function renderCanvas(
         ctx.translate(-(_x + _w / 2), -(_y + _h / 2))
         for (let i = 0; i < _w; i++) {
           for (let j = 0; j < _h; j++) {
-            const originWidth = img.width
-            const originHeight = img.height
+            const originWidth = drawableImg.width
+            const originHeight = drawableImg.height
             const col = Math.floor(i * originWidth / _w) 
             const row = Math.floor(j * originHeight / _h)
             const index = (row * originWidth + col) * 4

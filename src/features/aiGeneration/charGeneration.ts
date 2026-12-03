@@ -13,7 +13,7 @@
 import * as ort from 'onnxruntime-web'
 import { useProjectStore } from '@/stores/project'
 import { useEditorStore } from '@/stores/editor'
-import { EditStatus, type ICharacterFileLite, type ICharacterFileMetadata, type ICharacterInfo } from '@/core/types'
+import { EditStatus, type ICharacterFileLite, type ICharacterFileMetadata, type ICharacterInfo, type IComponent } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
 import { PictureImportPipelineService } from '@/features/editor/services/PictureImportPipelineService'
@@ -21,6 +21,7 @@ import { getAiSession } from './modelLoader'
 import { sampleRandomChar } from './stylePool'
 import { getCachedBasechar, setCachedBasechar, clearMemoryCache, getMaskSize } from './basecharCache'
 import { canvasToImage, imageToAlphaMask, outputTensorToCanvas, stackMasks, broadcastStyleVec } from './tensorUtils'
+import { genPictureComponent } from '@/features/tools/picture'
 
 const CHAR_IMAGE_SIZE = 128
 const EM_SIZE = 1000
@@ -36,6 +37,8 @@ function aiUrl(path: string): string {
 
 export interface CharGenOptions {
   chars: string[]
+  /** 生成方式: pen=钢笔组件 (默认), reference=参考图 (图片组件, 默认 50% 透明度) */
+  mode?: 'pen' | 'reference'
   /** processing 阶段 (逐字符轮廓识别+入库) 的进度回调 */
   onProgress?: (done: number, total: number) => void
   /** 阶段回调: inference=风格采样+骨架懒加载+批量推理, processing=轮廓识别+入库 */
@@ -195,14 +198,27 @@ async function _generateCharGlyphs(options: CharGenOptions): Promise<CharGenResu
       (inChunk + 1) * CHAR_IMAGE_SIZE * CHAR_IMAGE_SIZE,
     )
 
-    // 字形图 → 1000×1000 → 轮廓识别 → 钢笔组件
+    // 字形图 → 1000×1000 → 按生成方式产出组件
     const canvas = outputTensorToCanvas(single, CHAR_IMAGE_SIZE, EM_SIZE, 0.5)
-    const img = await canvasToImage(canvas)
-    const components = PictureImportPipelineService.traceHandDrawnImageToPenComponents(img, {
-      importEmWidth: EM_SIZE,
-      importEmHeight: EM_SIZE,
-      thumbnailMax: EM_SIZE,
-    })
+    let components: IComponent[]
+    if (options.mode === 'reference') {
+      // 参考图模式：生成图片组件 (genPictureComponent 默认 opacity 0.5)
+      const pictureComponent = await genPictureComponent(canvas.toDataURL('image/png'), EM_SIZE, EM_SIZE)
+      // 入库前清理运行时数据 (img/originImg/pixels)，与 .fp 保存清理一致；
+      // 图片组件重载时由 CharacterDataManager 从 value.data 惰性重建 img
+      const value = pictureComponent.value as any
+      delete value.img
+      delete value.originImg
+      delete value.pixels
+      components = [pictureComponent]
+    } else {
+      const img = await canvasToImage(canvas)
+      components = PictureImportPipelineService.traceHandDrawnImageToPenComponents(img, {
+        importEmWidth: EM_SIZE,
+        importEmHeight: EM_SIZE,
+        thumbnailMax: EM_SIZE,
+      }) as unknown as IComponent[]
+    }
 
     const fuuid = genUUID()
     const cuuid = genUUID()

@@ -145,6 +145,9 @@ const dialogs = {
 		randomCharDialog: {
 			title: '随机生成字符',
 			charsLabel: '输入要生成的字符',
+			modeLabel: '生成方式',
+			modePen: '钢笔组件',
+			modeReference: '参考图（50%透明度）',
 			useTxt: '使用 txt 文本',
 			txtLoaded: '已加载 txt：{name}（{count} 个字符）',
 			txtEmpty: '文件中没有可识别的字符',
@@ -632,6 +635,9 @@ const dialogs = {
 		randomCharDialog: {
 			title: 'Random Character Generation',
 			charsLabel: 'Enter characters to generate',
+			modeLabel: 'Generation mode',
+			modePen: 'Pen components',
+			modeReference: 'Reference image (50% opacity)',
 			useTxt: 'Use txt text',
 			txtLoaded: 'Txt loaded: {name} ({count} characters)',
 			txtEmpty: 'No recognizable characters in the file',

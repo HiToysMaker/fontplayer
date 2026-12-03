@@ -6,6 +6,37 @@
 import { indexedDBManager } from './IndexedDBManager'
 import type { ICharacterFileLite, ICharacterFileMetadata } from '../types'
 
+/**
+ * 图片组件重载水合: 保存时只保留 value.data (dataURL)，运行时 img 会被清理。
+ * 从 IndexedDB 加载字符时据此重建 HTMLImageElement，保证画布可正常 drawImage。
+ */
+function loadDataUrlImage(dataUrl: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('图片组件水合失败: dataURL 无法解码'))
+    img.src = dataUrl
+  })
+}
+
+async function hydratePictureComponents(character: ICharacterFileLite): Promise<void> {
+  const components = character?.components as unknown as any[] | undefined
+  if (!Array.isArray(components)) return
+  for (const component of components) {
+    if (!component || component.type !== 'picture') continue
+    const value = component.value as any
+    if (!value || typeof value.data !== 'string' || !value.data) continue
+    if (value.img instanceof HTMLImageElement) continue
+    try {
+      value.img = await loadDataUrlImage(value.data)
+    } catch (err) {
+      if (import.meta.env.DEV) {
+        console.warn('[CharacterDataManager] picture hydration failed:', err)
+      }
+    }
+  }
+}
+
 export class CharacterDataManager {
   private static instance: CharacterDataManager
   private cache: Map<string, ICharacterFileLite> = new Map()
@@ -97,6 +128,8 @@ export class CharacterDataManager {
     const character = await indexedDBManager.get<ICharacterFileLite>(key)
 
     if (character) {
+      // 图片组件水合（img 在存储时被清理，从 data 重建）
+      await hydratePictureComponents(character)
       // 添加到缓存
       this.addToCache(cacheKey, character)
       return character

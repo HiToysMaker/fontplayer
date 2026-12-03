@@ -18,6 +18,12 @@
           :placeholder="t('dialogs.randomCharDialog.charsLabel')"
         />
       </n-form-item>
+      <n-form-item :label="tm('dialogs.randomCharDialog.modeLabel')">
+        <n-radio-group v-model:value="formData.mode" :disabled="generating">
+          <n-radio value="pen">{{ t('dialogs.randomCharDialog.modePen') }}</n-radio>
+          <n-radio value="reference">{{ t('dialogs.randomCharDialog.modeReference') }}</n-radio>
+        </n-radio-group>
+      </n-form-item>
       <div class="txt-row">
         <n-button size="small" :disabled="generating" @click="handleBatchBtnClick" @pointerup="handleBatchBtnClick">
           {{ t('dialogs.randomCharDialog.useTxt') }}
@@ -55,7 +61,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NModal, NForm, NFormItem, NInput, NButton, NProgress, NSpin, useMessage } from 'naive-ui'
+import { NModal, NForm, NFormItem, NInput, NButton, NProgress, NSpin, NRadioGroup, NRadio, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import { isTauri } from '@/utils/env'
@@ -82,6 +88,7 @@ const visible = computed({
 
 const formData = ref({
   text: '',
+  mode: 'pen' as 'pen' | 'reference',
 })
 
 const selectedFile = ref<File | null>(null)
@@ -155,6 +162,7 @@ const handleClearFile = createDebouncedHandler(() => {
 // ---- 生成 ----
 const resetForm = () => {
   formData.value.text = ''
+  formData.value.mode = 'pen'
   selectedFile.value = null
   selectedChars.value = []
   progress.value = 0
@@ -184,6 +192,7 @@ const _handleConfirm = async () => {
   try {
     const result = await generateCharGlyphs({
       chars,
+      mode: formData.value.mode,
       onProgress: (done, total) => {
         progress.value = Math.round((done / total) * 100)
       },
