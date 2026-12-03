@@ -88,6 +88,9 @@ export function createDisabledRules(ctx: {
 
   const enableAtListNoProject = () => enableAtList() && !projectStore.hasFiles
 
+  /** 导出字库(含可变/彩色): 字符编辑界面禁用 —— 编辑中导出会丢失当前编辑字符 */
+  const enableFontExport = () => editorStore.editStatus !== EditStatus.Edit
+
   return {
     // file
     'create-file': enableAtList,
@@ -112,9 +115,9 @@ export function createDisabledRules(ctx: {
     'import-svg': enableAtEdit,
 
     // export
-    'export-font-file': enable,
-    'export-var-font-file': enableWithConstants,
-    'export-color-font': enable,
+    'export-font-file': enableFontExport,
+    'export-var-font-file': () => enableFontExport() && enableWithConstants(),
+    'export-color-font': enableFontExport,
     'export-glyphs': enableAtGlyphListOnly,
     'export-jpeg': enableAtEdit,
     'export-png': enableAtEdit,
