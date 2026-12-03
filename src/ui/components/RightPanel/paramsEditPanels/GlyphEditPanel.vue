@@ -1357,6 +1357,13 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
   }
 
   // === Number / Enum 类型：按参数名称匹配，遍历所有选中 glyph 组件 ===
+  // Enum: 目标选项 (显示组件 = 最后选中组件的选项), 用于校验其他组件的同名选项
+  const sourceEnumOption =
+    parameter.type === ParameterType.Enum
+      ? (parameter.options || []).find((o: any) => o.value === value)
+      : undefined
+
+  let anyChanged = false
   for (const comp of glyphComponents) {
     // 锁定保护: 多选场景下跳过锁定组件
     if ((comp as any)?.lock) continue
@@ -1367,6 +1374,15 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
     const param = glyphValue.parameters.find(p => p.name === parameter.name)
     if (!param) continue
 
+    // Enum: 该组件须存在 value 与 name(label) 都与目标完全一致的选项才修改;
+    // 没有该选项 (或同名不同义) 的组件跳过, 不做修改
+    if (parameter.type === ParameterType.Enum) {
+      const targetOpt = (param.options || []).find(
+        (o: any) => o.value === value && o.label === sourceEnumOption?.label,
+      )
+      if (!targetOpt) continue
+    }
+
     // 使用当前组件参数自身的 min/max 做裁剪
     let processedValue: number | string = value
     if (typeof value === 'number' && param.type === ParameterType.Number) {
@@ -1376,7 +1392,10 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
       processedValue = roundToPrecision(clamped, precisionFromParamMax(param.max))
     }
 
+    if (param.value === processedValue) continue
+
     param.value = processedValue
+    anyChanged = true
 
     const updatedGlyphValue = {
       ...glyphValue,
@@ -1399,6 +1418,13 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
     } catch (error) {
       console.error('Error executing glyph script after parameter change:', error)
     }
+  }
+
+  // 显式重绘画布: 多选批量修改/相等值兜底场景下 watcher 可能不触发,
+  // 否则必须切换选择 canvas 才刷新
+  {
+    const ctx = getEditCanvasContext()
+    ctx?.onRender()
   }
 
   // 参数修改后显式触发画布重绘（store 深层变更不一定触发编辑器 watcher）
@@ -1759,6 +1785,8 @@ const handleFormatGlyphComponent = () => {
                     :disabled="skeletonFreeEditMode"
                     :precision="precisionFromParamMax(parameter.max)"
                     @update:value="(v) => handleChangeParameter(parameter, v ?? 0)"
+                    @blur="() => handleChangeParameter(parameter, displayGlyphNumberParamValue(parameter))"
+                    @keyup.enter="() => handleChangeParameter(parameter, displayGlyphNumberParamValue(parameter))"
                   />
                   <n-slider
                     :value="displayGlyphNumberParamValue(parameter)"
