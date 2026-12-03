@@ -25,7 +25,7 @@
     }
   },
   "bundle": {
-    "macOS":{
+    "macOS": {
       "dmg": {
         "appPosition": {
           "x": 180,
@@ -46,11 +46,24 @@
     },
     "active": true,
     "targets": "all",
-    "resources": ["resources/default-template.fpz"],
+    "resources": [
+      "resources/default-template.fpz"
+    ],
     "icon": [
       "icons/icon.ico",
       "icons/icon.png",
       "icons/icon.icns"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "fp"
+        ],
+        "name": "字玩工程",
+        "description": "字玩 FontPlayer 工程文件",
+        "role": "Editor",
+        "mimeType": "application/x-fontplayer-project"
+      }
     ]
   }
 }
