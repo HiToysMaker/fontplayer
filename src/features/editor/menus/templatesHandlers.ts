@@ -26,6 +26,7 @@ import { digits } from '@/templates/digits'
 import { symbols_en, symbols_zh } from '@/templates/symbols'
 import { strokes } from '@/templates/private/v1/strokes'
 import { paramsFromStroke, buildShiYanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
+import { applyRestrictRuleMinMaxToGlyph } from '@/templates/config/restrict'
 import { ensureStrokeParamCompatibility } from '@/features/strokeStyleReplace'
 
 const TEMPLATES_BASE = ''
@@ -193,6 +194,8 @@ export async function importTemplate2(): Promise<void> {
       parameters,
     )
     glyph.uuid = uuid
+    // 标准黑体笔画：延伸参数 min/max 修正为 restrict 规则约束值
+    applyRestrictRuleMinMaxToGlyph(glyph)
     file.stroke_glyphs!.push(glyph)
   }
   projectStore.markFileUnsaved(file.uuid)
@@ -317,6 +320,8 @@ export async function importTemplate5(): Promise<void> {
     // 兼容处理：宋体脚本读取的参数名与 strokes 数据存在别名（originParam「竖-长度」等、
     // 弯曲度→弯曲游标），补上别名参数，避免脚本 getParam 拿 undefined 产生 NaN 空笔画
     ensureStrokeParamCompatibility(glyph)
+    // 标准宋体笔画：延伸参数 min/max 修正为 restrict 规则约束值
+    applyRestrictRuleMinMaxToGlyph(glyph)
     file.stroke_glyphs!.push(glyph)
   }
   projectStore.markFileUnsaved(file.uuid)

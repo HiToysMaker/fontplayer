@@ -1,32 +1,77 @@
 import { describe, it, expect } from 'vitest'
-import { getRestrictRuleMinMax, DEFAULT_TEMPLATE_PROJECT_TAG } from '@/templates/config/restrict'
+import {
+  getRestrictRuleMinMax,
+  isRestrictScope,
+  applyRestrictRuleMinMaxToGlyph,
+  DEFAULT_TEMPLATE_PROJECT_TAG,
+} from '@/templates/config/restrict'
 
 describe('getRestrictRuleMinMax', () => {
   it('默认模板工程命中规则时返回规则 min/max', () => {
-    const r = getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横', '竖直延伸')
+    const r = getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, undefined, '横', '竖直延伸')
     expect(r).toEqual({ min: -150, max: 150 })
   })
 
-  it('非默认模板工程始终返回 null（使用原始数据）', () => {
-    expect(getRestrictRuleMinMax(undefined, '横', '竖直延伸')).toBeNull()
-    expect(getRestrictRuleMinMax('', '横', '竖直延伸')).toBeNull()
-    expect(getRestrictRuleMinMax('字玩标准黑体', '横', '竖直延伸')).toBeNull()
-    expect(getRestrictRuleMinMax('AI功能测试', '横', '竖直延伸')).toBeNull()
+  it('标准黑体/标准宋体模板笔画（任意工程）命中规则', () => {
+    expect(getRestrictRuleMinMax(undefined, '字玩标准黑体', '横', '竖直延伸')).toEqual({ min: -150, max: 150 })
+    expect(getRestrictRuleMinMax('', '字玩标准宋体', '横', '竖直延伸')).toEqual({ min: -150, max: 150 })
+    expect(getRestrictRuleMinMax(undefined, '字玩标准黑体', '横折钩', '折-水平延伸')).toEqual({ min: -150, max: 150 })
+  })
+
+  it('非约束作用域始终返回 null（使用原始数据）', () => {
+    expect(getRestrictRuleMinMax(undefined, undefined, '横', '竖直延伸')).toBeNull()
+    expect(getRestrictRuleMinMax('', '', '横', '竖直延伸')).toBeNull()
+    expect(getRestrictRuleMinMax('AI功能测试', '测试手绘风格', '横', '竖直延伸')).toBeNull()
+    expect(getRestrictRuleMinMax('字玩标准黑体', '手绘模板1', '横', '竖直延伸')).toBeNull()
   })
 
   it('字形名或参数名未命中规则时返回 null', () => {
     // 横 规则只约束 竖直延伸，不约束 水平延伸
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横', '水平延伸')).toBeNull()
+    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, undefined, '横', '水平延伸')).toBeNull()
     // 未知字形
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '撇', '竖直延伸')).toBeNull()
-    // 模板菜单导入的字玩标准黑体笔画参数（起笔数值等）不命中
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横', '起笔数值')).toBeNull()
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '', '竖直延伸')).toBeNull()
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横', '')).toBeNull()
+    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, undefined, '撇', '竖直延伸')).toBeNull()
+    // 不命中规则的参数（起笔数值等）
+    expect(getRestrictRuleMinMax(undefined, '字玩标准黑体', '横', '起笔数值')).toBeNull()
+    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, undefined, '', '竖直延伸')).toBeNull()
+    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, undefined, '横', '')).toBeNull()
+  })
+})
+
+describe('isRestrictScope', () => {
+  it('默认模板工程或约束模板风格返回 true', () => {
+    expect(isRestrictScope(DEFAULT_TEMPLATE_PROJECT_TAG, undefined)).toBe(true)
+    expect(isRestrictScope(undefined, '字玩标准黑体')).toBe(true)
+    expect(isRestrictScope('', '字玩标准宋体')).toBe(true)
   })
 
-  it('带前缀参数的规则（如 横折钩-折-水平延伸）可命中', () => {
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横折钩', '横-竖直延伸')).toEqual({ min: -150, max: 150 })
-    expect(getRestrictRuleMinMax(DEFAULT_TEMPLATE_PROJECT_TAG, '横折钩', '折-水平延伸')).toEqual({ min: -150, max: 150 })
+  it('其他工程/风格返回 false', () => {
+    expect(isRestrictScope(undefined, undefined)).toBe(false)
+    expect(isRestrictScope('AI功能测试', '手绘模板1')).toBe(false)
+    expect(isRestrictScope(undefined, '字玩实验黑体')).toBe(false)
+  })
+})
+
+describe('applyRestrictRuleMinMaxToGlyph', () => {
+  it('命中规则的字形参数 min/max 被修正为规则值', () => {
+    const glyph = {
+      name: '横',
+      style: '字玩标准黑体',
+      parameters: [
+        { uuid: 'p1', name: '水平延伸', value: 500, min: 50, max: 1000 },
+        { uuid: 'p2', name: '竖直延伸', value: 0, min: 0, max: 0 },
+      ],
+    }
+    applyRestrictRuleMinMaxToGlyph(glyph)
+    expect(glyph.parameters[0]).toMatchObject({ min: 50, max: 1000 })
+    expect(glyph.parameters[1]).toMatchObject({ min: -150, max: 150 })
+  })
+
+  it('未命中规则的字形不做修改', () => {
+    const glyph = {
+      name: '未知字形',
+      parameters: [{ uuid: 'p1', name: '竖直延伸', value: 0, min: 0, max: 0 }],
+    }
+    applyRestrictRuleMinMaxToGlyph(glyph)
+    expect(glyph.parameters[0]).toMatchObject({ min: 0, max: 0 })
   })
 })

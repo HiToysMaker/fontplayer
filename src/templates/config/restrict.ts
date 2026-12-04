@@ -311,22 +311,49 @@ const rule1 = [
 /** 带此 tag 的工程（字玩默认模板）中，笔画延伸参数始终使用本规则 min/max；约束开关也仅在此 tag 下显示 */
 export const DEFAULT_TEMPLATE_PROJECT_TAG = '字玩默认模板工程'
 
+/** 模板菜单导入的模板笔画风格：这些风格的字形同样使用本规则约束（与工程 tag 无关） */
+export const RESTRICT_TEMPLATE_STYLES = ['字玩标准黑体', '字玩标准宋体']
+
+/** 判断字形是否处于约束作用域（默认模板工程，或约束模板风格的字形） */
+export function isRestrictScope(projectTag: string | undefined, glyphStyle: string | undefined): boolean {
+  if (projectTag === DEFAULT_TEMPLATE_PROJECT_TAG) return true
+  return !!glyphStyle && RESTRICT_TEMPLATE_STYLES.includes(glyphStyle)
+}
+
 /**
  * 返回字形参数应使用的约束 min/max。
- * 仅默认模板工程 + 字形名/参数名命中规则时返回，其余情况返回 null（使用原始数据）。
+ * 仅约束作用域（默认模板工程 / 约束模板风格字形）+ 字形名/参数名命中规则时返回，
+ * 其余情况返回 null（使用原始数据）。
  */
 export function getRestrictRuleMinMax(
   projectTag: string | undefined,
+  glyphStyle: string | undefined,
   glyphName: string,
   paramName: string,
 ): { min?: number; max?: number } | null {
-  if (projectTag !== DEFAULT_TEMPLATE_PROJECT_TAG) return null
+  if (!isRestrictScope(projectTag, glyphStyle)) return null
   if (!glyphName || !paramName) return null
   const rule = rule1.find((r: any) => r.name === glyphName)
   if (!rule) return null
   const p = rule.params.find((p: any) => p.name === paramName)
   if (!p) return null
   return { min: p.min, max: p.max }
+}
+
+/**
+ * 将字形数据中命中规则的延伸参数 min/max 修正为规则值。
+ * 用于导入时数据迁移（默认模板导入 / 模板菜单导入的标准黑体与标准宋体笔画）。
+ */
+export function applyRestrictRuleMinMaxToGlyph(glyph: any): void {
+  if (!glyph || !Array.isArray(glyph.parameters)) return
+  const rule = rule1.find((r: any) => r.name === glyph.name)
+  if (!rule) return
+  for (const rp of rule.params) {
+    const p = glyph.parameters.find((x: any) => x.name === rp.name)
+    if (!p) continue
+    p.min = rp.min
+    p.max = rp.max
+  }
 }
 
 export { rule1 }

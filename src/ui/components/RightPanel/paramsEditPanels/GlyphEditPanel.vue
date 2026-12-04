@@ -37,8 +37,7 @@ import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { glyphSkeletonBind, glyphSkeletonRebind } from '@/features/glyphSkeletonBind'
 import { releaseStoredBindRuntimeData } from '@/features/skeletonSampling'
-import { rule1, getRestrictRuleMinMax } from '@/templates/config/restrict'
-import { DEFAULT_TEMPLATE_PROJECT_TAG } from '@/features/editor/services/ProjectLoader'
+import { rule1, getRestrictRuleMinMax, isRestrictScope } from '@/templates/config/restrict'
 import { orderedListWithItemsForGlyph } from '@/core/utils/glyph'
 import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
 import { skeletonFreeEdit, enterSkeletonFreeEdit, exitSkeletonFreeEdit } from '@/stores/skeletonDragger'
@@ -66,8 +65,7 @@ const message = useMessage()
 
 const { selectedComponent, selectedComponentUUID, selectedComponents, modifyComponent, editStatus } = useComponentEditor()
 
-// ---- 参数约束（字玩标准黑体） ----
-const isRestrictProject = computed(() => projectStore.selectedFile?.tag === DEFAULT_TEMPLATE_PROJECT_TAG)
+// ---- 参数约束（字玩默认模板 + 模板菜单导入的标准黑体/标准宋体笔画） ----
 const paramRestrictEnabled = ref(true)
 // 存储被修改参数的原始 value/min/max，取消约束时恢复
 const restrictOriginalValues = new Map<string, { value: number; min: number; max: number }>()
@@ -77,16 +75,31 @@ function getGlyphNameForRestrict(): string {
   return (selectedComponent.value.value as any)?.name || (selectedComponent.value as any).name || ''
 }
 
+function getGlyphStyleForRestrict(): string {
+  if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') return ''
+  return (selectedComponent.value.value as any)?.style || (selectedComponent.value as any)?.style || ''
+}
+
+/** 约束作用域：默认模板工程，或选中字形为标准黑体/标准宋体模板笔画 */
+const restrictScopeActive = computed(() =>
+  isRestrictScope(projectStore.selectedFile?.tag, getGlyphStyleForRestrict()),
+)
+
 function getRestrictedMinMax(paramName: string): { min?: number; max?: number } | null {
   const glyphName = getGlyphNameForRestrict()
   if (!glyphName) return null
-  // 默认模板工程的笔画延伸参数始终使用规则 min/max（与开关状态无关）；
+  // 约束作用域内笔画延伸参数始终使用规则 min/max（与开关状态无关）；
   // 开关只控制数值约束（应用/恢复 value），见 setParamRestrict。
-  return getRestrictRuleMinMax(projectStore.selectedFile?.tag, glyphName, paramName)
+  return getRestrictRuleMinMax(
+    projectStore.selectedFile?.tag,
+    getGlyphStyleForRestrict(),
+    glyphName,
+    paramName,
+  )
 }
 
 function applyRestrictToParameters() {
-  if (!isRestrictProject.value) return
+  if (!restrictScopeActive.value) return
   const glyphName = getGlyphNameForRestrict()
   if (!glyphName) return
   const rule = rule1.find((r: any) => r.name === glyphName)
@@ -1767,7 +1780,7 @@ const handleFormatGlyphComponent = () => {
         </div>
         <!-- 参数约束开关（字玩标准黑体） -->
         <n-form label-placement="left" label-width="80px">
-          <n-form-item v-if="isRestrictProject" label="参数约束">
+          <n-form-item v-if="restrictScopeActive" label="参数约束">
             <n-switch :value="paramRestrictEnabled" @update:value="setParamRestrict" />
           </n-form-item>
           <n-form-item

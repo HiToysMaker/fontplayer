@@ -4,7 +4,7 @@
 
 import { isTauri } from '@/utils/env'
 import { projectLoader, DEFAULT_TEMPLATE_PROJECT_TAG } from '@/features/editor/services/ProjectLoader'
-import { rule1 } from '@/templates/config/restrict'
+import { applyRestrictRuleMinMaxToGlyph } from '@/templates/config/restrict'
 import { useProjectStore } from '@/stores/project'
 
 /** Tauri bundle.resources 中的相对路径（见 tauri.conf.json） */
@@ -29,21 +29,9 @@ export async function readBundledDefaultTemplateFpzBytes(): Promise<ArrayBuffer>
  * 模板菜单导入的其他模板笔画不受影响（仅此导入入口执行）。
  */
 function migrateDefaultTemplateExtensionParams(projectFile: any): void {
-  const ruleByName = new Map(rule1.map((r: any) => [r.name, r]))
-  const migrateGlyph = (g: any) => {
-    if (!g || !Array.isArray(g.parameters)) return
-    const rule = ruleByName.get(g.name)
-    if (!rule) return
-    for (const rp of rule.params) {
-      const p = g.parameters.find((x: any) => x.name === rp.name)
-      if (!p) continue
-      p.min = rp.min
-      p.max = rp.max
-    }
-  }
   for (const key of ['glyphs', 'stroke_glyphs', 'radical_glyphs', 'comp_glyphs']) {
     const list = projectFile[key]
-    if (Array.isArray(list)) list.forEach(migrateGlyph)
+    if (Array.isArray(list)) list.forEach(applyRestrictRuleMinMaxToGlyph)
   }
 }
 

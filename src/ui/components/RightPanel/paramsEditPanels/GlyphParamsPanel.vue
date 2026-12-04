@@ -77,13 +77,14 @@ const skeletonDragger = new GlyphSkeletonDragger()
 const editGlyph = computed<any>(() => (glyphStore as any).editingGlyph)
 
 /**
- * 默认模板工程中，笔画字形本身的延伸参数始终使用 restrict 规则 min/max；
- * 其他工程（如模板菜单导入的模板笔画）返回 null，使用原始数据。
+ * 约束作用域（默认模板工程 / 标准黑体与标准宋体模板笔画）中，
+ * 笔画字形本身的延伸参数始终使用 restrict 规则 min/max；其余返回 null 使用原始数据。
  */
 function glyphRestrictMinMax(paramName: string): { min?: number; max?: number } | null {
-  const name = (editGlyph.value as any)?.name
+  const g = editGlyph.value as any
+  const name = g?.name
   if (!name) return null
-  return getRestrictRuleMinMax(projectStore.selectedFile?.tag, name, paramName)
+  return getRestrictRuleMinMax(projectStore.selectedFile?.tag, g?.style, name, paramName)
 }
 
 function glyphRestrictEffectiveMax(param: IParameter): number {
