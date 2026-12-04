@@ -50,6 +50,8 @@ export interface StrokeGenOptions {
   weights?: number[]
   /** 随机模式 (demo6 random: 随机质心 + 全局协方差噪声) */
   randomMode: boolean
+  /** 自动绑定骨架时勾选「动态调整字重」: skeleton.dynamicWeight = true */
+  dynamicWeight?: boolean
   /** processing 阶段 (逐笔画轮廓识别+绑定) 的进度回调 */
   onProgress?: (done: number, total: number) => void
   /** 阶段回调: inference=风格采样+批量推理, processing=轮廓识别+骨架绑定 */
@@ -172,7 +174,7 @@ async function _generateStrokeGlyphs(options: StrokeGenOptions): Promise<number>
       type: name,
       ox: 0,
       oy: 0,
-      dynamicWeight: false,
+      dynamicWeight: !!options.dynamicWeight,
     }
 
     const strokeFn = strokeFnMap[name as keyof typeof strokeFnMap]

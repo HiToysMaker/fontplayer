@@ -15,6 +15,14 @@
           :disabled="generating"
         />
       </n-form-item>
+      <n-form-item :label="tm('dialogs.randomStrokeDialog.dynamicWeight')">
+        <n-checkbox
+          :checked="formData.dynamicWeight"
+          :disabled="generating"
+          @click="handleToggleDynamicWeight"
+          @pointerup="handleToggleDynamicWeight"
+        />
+      </n-form-item>
     </n-form>
     <div class="canvas-wrapper">
       <canvas
@@ -54,7 +62,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
-import { NModal, NForm, NFormItem, NInput, NButton, NProgress, NSpin, useMessage } from 'naive-ui'
+import { NModal, NForm, NFormItem, NInput, NButton, NProgress, NSpin, NCheckbox, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import { getCSSVariable } from '@/utils/theme'
@@ -80,7 +88,14 @@ const visible = computed({
 
 const formData = ref({
   styleName: '',
+  dynamicWeight: false,
 })
+
+// Tauri WKWebView: input 聚焦时点击 checkbox 的 click 可能被 blur 吞掉或延迟派发，
+// 按项目约定同时绑定 click + pointerup 并防抖（防双重触发）
+const handleToggleDynamicWeight = createDebouncedHandler(() => {
+  formData.value.dynamicWeight = !formData.value.dynamicWeight
+}, 'RandomStrokeDialog.dynamicWeight')
 
 const generating = ref(false)
 const progress = ref(0)
@@ -274,6 +289,7 @@ onMounted(() => {
 
 const resetForm = () => {
   formData.value.styleName = ''
+  formData.value.dynamicWeight = false
   randomMode.value = false
   weights.value = [0.2, 0.2, 0.2, 0.2, 0.2]
   progress.value = 0
@@ -297,6 +313,7 @@ const _handleConfirm = async () => {
       styleName: formData.value.styleName,
       weights: [...weights.value],
       randomMode: randomMode.value,
+      dynamicWeight: formData.value.dynamicWeight,
       onProgress: (done, total) => {
         progress.value = Math.round((done / total) * 100)
       },
