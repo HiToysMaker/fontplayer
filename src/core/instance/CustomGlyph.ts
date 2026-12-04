@@ -13,6 +13,7 @@ import { interpolateGlyphOutline, getPreviewDisplayUUIDs } from '@/features/vari
 import { instanceManager, type IInstance } from './InstanceManager'
 import { orderedListWithItemsForGlyph } from '../utils/glyph'
 import { useProjectStore } from '@/stores/project'
+import { getRestrictRuleMinMax } from '@/templates/config/restrict'
 import { getGlobalConstantsMap } from '../script/ParametersMap'
 import { renderCanvas } from '../canvas/EditorCanvasRenderer'
 import { fontRenderStyle } from '../script/globals'
@@ -966,12 +967,31 @@ export class CustomGlyph implements IInstance {
     if (!this._glyph.parameters || !Array.isArray(this._glyph.parameters)) {
       return undefined
     }
-    
+
     const param = this._glyph.parameters.find((p: IParameter) => p.name === name)
     if (!param) {
       return undefined
     }
-    
+
+    // 约束作用域（默认模板工程 / 标准黑体与标准宋体模板笔画）中，
+    // 命中规则的延伸参数范围与参数面板一致——脚本侧骨架拖拽倾斜
+    // (onSkeletonDrag 内 range 夹取) 依赖 getParamRange，需同步使用规则 min/max，
+    // 否则数据中烤死的 0/0 会让拖拽倾斜永远被夹回 0。
+    try {
+      const projectStore = useProjectStore()
+      const restrict = getRestrictRuleMinMax(
+        projectStore.selectedFile?.tag,
+        (this._glyph as any)?.style,
+        (this._glyph as any)?.name,
+        name,
+      )
+      if (restrict) {
+        return { min: restrict.min ?? 0, max: restrict.max ?? 1000 }
+      }
+    } catch {
+      // 无 pinia 环境（单测等）忽略，走原始数据范围
+    }
+
     return {
       min: param.min || 0,
       max: param.max === 0 ? 0 : param.max || 1000,
