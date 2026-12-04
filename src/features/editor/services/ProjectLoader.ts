@@ -211,6 +211,10 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      if (data.file?.uuid) {
+        await characterDataManager.clearFileCharacters(data.file.uuid)
+      }
       const projectTag = typeof data.file?.tag === 'string' ? data.file.tag : undefined
 
       // MARK 临时脚本
@@ -346,6 +350,10 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      if (data.file?.uuid) {
+        await characterDataManager.clearFileCharacters(data.file.uuid)
+      }
 
       store.loadingTotal = this.calculateTotal(data)
       store.loadingProgress = 0
@@ -450,6 +458,10 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      if (data.file?.uuid) {
+        await characterDataManager.clearFileCharacters(data.file.uuid)
+      }
 
       store.loadingTotal = this.calculateTotal(data)
       store.loadingProgress = 0

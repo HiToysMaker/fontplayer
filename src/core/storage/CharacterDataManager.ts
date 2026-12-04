@@ -252,12 +252,18 @@ export class CharacterDataManager {
   }
 
   /**
-   * 清空文件的所有字符数据
+   * 清空文件的所有字符数据。
+   * 打开工程前调用：避免旧会话遗留的 IndexedDB 记录在新数据写入完成前
+   * 先渲染成旧预览（列表打开后 1-2 秒才刷新）。
    */
   async clearFileCharacters(fileUUID: string): Promise<void> {
-    const keys = await indexedDBManager.keys()
-    const fileKeys = keys.filter(key => key.startsWith(`character_${fileUUID}_`))
-    await indexedDBManager.removeBatch(fileKeys)
+    try {
+      await indexedDBManager.removeByPrefix(`character_${fileUUID}_`)
+    } catch (e) {
+      if (import.meta.env.DEV) {
+        console.warn('[CharacterDataManager] clearFileCharacters IDB failed:', e)
+      }
+    }
 
     // 清空相关缓存
     const cacheKeysToDelete: string[] = []

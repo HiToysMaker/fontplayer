@@ -139,6 +139,44 @@ export class IndexedDBManager {
   }
 
   /**
+   * 删除指定前缀的全部记录（raw IndexedDB 单事务游标删除；回退 keys+removeBatch）
+   */
+  async removeByPrefix(prefix: string): Promise<void> {
+    try {
+      const lf = this.db as any
+      await lf.ready()
+      const dbInfo = lf._dbInfo
+      const idb: IDBDatabase | undefined = dbInfo && dbInfo.db
+      if (idb && typeof idb.transaction === 'function' && idb.objectStoreNames?.contains(dbInfo.storeName)) {
+        await new Promise<void>((resolve, reject) => {
+          const tx = idb.transaction(dbInfo.storeName, 'readwrite')
+          const store = tx.objectStore(dbInfo.storeName)
+          const range = IDBKeyRange.bound(prefix, `${prefix}￿`)
+          const req = store.openCursor(range)
+          req.onsuccess = () => {
+            const cursor = req.result
+            if (cursor) {
+              cursor.delete()
+              cursor.continue()
+            }
+          }
+          tx.oncomplete = () => resolve()
+          tx.onabort = () => reject(tx.error || new Error('removeByPrefix transaction aborted'))
+          tx.onerror = () => reject(tx.error || new Error('removeByPrefix transaction error'))
+        })
+        return
+      }
+    } catch (error) {
+      console.warn('removeByPrefix via raw IndexedDB failed, falling back to keys+removeBatch:', error)
+    }
+    const allKeys = await this.keys()
+    const target = allKeys.filter((k) => k.startsWith(prefix))
+    if (target.length > 0) {
+      await this.removeBatch(target)
+    }
+  }
+
+  /**
    * 清空所有数据
    */
   async clear(): Promise<void> {
