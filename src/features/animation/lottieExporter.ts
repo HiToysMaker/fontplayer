@@ -178,6 +178,9 @@ export function buildLottieJson(opts: LottieExportOptions): string {
   const firstTime = kfs.length > 0 ? kfs[0].time : 0
   const lastTime = kfs.length > 0 ? kfs[kfs.length - 1].time : 0
   const totalFrames = Math.max(1, Math.round((lastTime - firstTime) * fps))
+  // 关键帧 t 与 totalFrames 对齐（末帧 t === totalFrames）；Lottie 渲染区间为 [ip, op)，
+  // op 必须比末帧多 1，否则末帧永远不可达——末笔会在 op-1 处定格在插值中间态（断笔）。
+  const opFrames = totalFrames + 1
 
   // comp|k -> 形状数组（每轮廓一个 {c,v,i,o}）；null = 隐藏或无轮廓
   const shapeMap = new Map<string, Array<{ c: boolean; v: number[][]; i: number[][]; o: number[][] }> | null>()
@@ -433,7 +436,7 @@ export function buildLottieJson(opts: LottieExportOptions): string {
         ty: 4,
         nm: layerName,
         ip: 0,
-        op: totalFrames,
+        op: opFrames,
         st: 0,
         ind: layers.length + 1,
         ks: {
@@ -452,7 +455,7 @@ export function buildLottieJson(opts: LottieExportOptions): string {
     v: '5.7.4',
     fr: fps,
     ip: 0,
-    op: totalFrames,
+    op: opFrames,
     w: canvasW,
     h: canvasH,
     nm: clip.name,
