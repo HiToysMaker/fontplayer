@@ -84,6 +84,26 @@ export function createFileHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
     }
   }
 
+  /** 保存工程（Tauri 左侧栏）：与原生菜单同逻辑（记住路径） */
+  const handleSaveProject = async () => {
+    try {
+      await ctx.fileHandler.saveProjectTauriRememberPath()
+    } catch (error) {
+      console.error('Failed to save project from sidebar:', error)
+      ctx.message.error((error as Error).message || '保存工程失败')
+    }
+  }
+
+  /** 另存为（Tauri 左侧栏）：与原生菜单同逻辑 */
+  const handleSaveProjectAs = async () => {
+    try {
+      await ctx.fileHandler.saveProjectTauriAs()
+    } catch (error) {
+      console.error('Failed to save-as project from sidebar:', error)
+      ctx.message.error((error as Error).message || '另存为失败')
+    }
+  }
+
   return {
     'create-file': handleCreateFile,
     'open-file': handleOpenFile,
@@ -91,6 +111,8 @@ export function createFileHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
     'clear-cache': handleClearCache,
     'sync-data': handleSyncData,
     'save-as-json': handleSaveAsJson,
+    'save-project': handleSaveProject,
+    'save-project-as': handleSaveProjectAs,
   }
 }
 

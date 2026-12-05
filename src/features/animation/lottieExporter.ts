@@ -57,6 +57,7 @@ import {
   componentFillColor,
   createBakeClone,
   executeAllGlyphScriptsOnClone,
+  visibleComponentsForBake,
   withKeyframeConstantsMap,
   type SdfMetrics,
 } from './render'
@@ -273,8 +274,10 @@ export function buildLottieJson(opts: LottieExportOptions): string {
         }
       }
       // 字符级 z 序与应用渲染一致：按 orderedList（characterOrderedComponents），
-      // 而非 components 原始数组顺序
-      flattenClone(characterOrderedComponents(session.clone))
+      // 而非 components 原始数组顺序。
+      // hiddenComponents（按原始 uuid）同样生效：被隐藏组件的叶子不进入本帧展平，
+      // 形状缺失 → 交叉淡化组在其出现帧淡入（与编辑管线 vectorRender 语义对齐）。
+      flattenClone(visibleComponentsForBake(session, kf))
       kfKeyOrders.push(kfKeyOrder)
 
       for (const [key, leaf] of leaves) {

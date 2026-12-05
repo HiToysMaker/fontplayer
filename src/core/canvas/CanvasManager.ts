@@ -803,19 +803,30 @@ export class CanvasManager {
   
   /**
    * 清理所有缓存（内存和 IndexedDB）
+   * @param onProgress 进度回调 (已删除数, 总数)，供打开工程清缓存阶段显示百分比
    */
-  static async clearAllCaches(): Promise<void> {
+  static async clearAllCaches(onProgress?: (done: number, total: number) => void): Promise<void> {
     // 清理内存缓存
     this.renderCache.clear()
     this.contentVersions.clear()
-    
+
     // 清理 IndexedDB 中的预览缓存
     try {
-      const keys = await indexedDBManager.keys()
-      const previewKeys = keys.filter(key => key.startsWith(this.CACHE_PREFIX))
-      await indexedDBManager.removeBatch(previewKeys)
+      await indexedDBManager.removeByPrefix(this.CACHE_PREFIX, onProgress)
     } catch (error) {
       console.error('Failed to clear IndexedDB caches:', error)
+    }
+  }
+
+  /**
+   * 统计 IndexedDB 中的预览缓存记录数（打开工程清缓存前用于进度显示）
+   */
+  static async countCachedRecords(): Promise<number> {
+    try {
+      return await indexedDBManager.countByPrefix(this.CACHE_PREFIX)
+    } catch (error) {
+      console.error('Failed to count IndexedDB caches:', error)
+      return 0
     }
   }
 }

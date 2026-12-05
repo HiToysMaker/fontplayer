@@ -1058,9 +1058,6 @@ fn build_menu<R: tauri::Runtime>(app: &AppHandle<R>, texts: &MenuTexts) -> Resul
                     &MenuItemBuilder::with_id("template-2", texts.templates.test2)
                         .build(app)
                         ?,
-                    &MenuItemBuilder::with_id("template-3", texts.templates.test3)
-                        .build(app)
-                        ?,
                     &MenuItemBuilder::with_id("template-5", texts.templates.test5)
                         .build(app)
                         ?,

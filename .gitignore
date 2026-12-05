@@ -50,3 +50,5 @@ src/templates/private/icons_v1
 works
 
 AGENTS.md
+# 本地营销工具（含本机私有路径，不随开源仓库发布）
+tests/marketing

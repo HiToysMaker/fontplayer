@@ -407,7 +407,10 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 	// 定义head表
 	// define head table
 	const headTable = {
-		majorVersion: _headTable.majorVersion ?? 0x0001,
+		// head 表主版本规范为 1；OTS（浏览器字体解析）拒绝 0。
+		// 旧工程 fontSettings 可能存有 majorVersion: 0，此处兜底为 1
+		// （0 是 falsy，?? 无法兜底，必须用 ||）。
+		majorVersion: _headTable.majorVersion || 0x0001,
 		minorVersion: _headTable.minorVersion ?? 0x0000,
 		fontRevision: _headTable.fontRevision ?? 0x00010000,
 		checkSumAdjustment: 0,

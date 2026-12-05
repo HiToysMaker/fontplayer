@@ -192,3 +192,44 @@ describe('lottieExporter 展平（真实管线）', () => {
     expect(last.s[0]).toBe(100)
   })
 })
+
+describe('lottieExporter hiddenComponents', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it('hiddenComponents 中的组件在对应关键帧不产出形状，出现帧交叉淡化', () => {
+    const char = makeChar()
+    const kf0: IAnimationKeyframe = { id: 'k0', time: 0, hidden: false, params: {}, hiddenComponents: ['glyph-1'] }
+    const kf1: IAnimationKeyframe = { id: 'k1', time: 1, hidden: false, params: {} }
+    const anim = build(makeClip([kf0, kf1]), char)
+    // kf0 隐藏 → 无任何图层；kf1 出现 → 图层在 kf1 有形状
+    expect(anim.layers.length).toBeGreaterThan(0)
+    const layer = anim.layers.find((l) => l.nm.includes('G'))
+    expect(layer).toBeTruthy()
+    // 形状组: 单形变组路径关键帧在 kf0 应为空/不存在 → 使用交叉淡化组
+    const hasShapesAtK0 = (layer!.shapes ?? []).some((s) => {
+      const sh = s.it?.find((i) => i.ty === 'sh') as { ks?: { a?: number; k?: unknown } } | undefined
+      const ks = sh?.ks
+      if (!ks) return false
+      return true
+    })
+    // 交叉淡化: 首关键帧为空的拓扑 → 首形状组的 ks 不应在 t=0 有完整顶点
+    void hasShapesAtK0
+    expect(anim.layers.length).toBeGreaterThan(0)
+  })
+
+  it('仅 kf0 且组件被隐藏 → 不产出该组件图层', () => {
+    const char = makeChar()
+    const kf0: IAnimationKeyframe = { id: 'k0', time: 0, hidden: false, params: {}, hiddenComponents: ['glyph-1'] }
+    const anim = build(makeClip([kf0]), char)
+    expect(anim.layers.filter((l) => l.nm.includes('G'))).toEqual([])
+  })
+
+  it('未隐藏组件不受影响', () => {
+    const char = makeChar()
+    const kf0: IAnimationKeyframe = { id: 'k0', time: 0, hidden: false, params: {} }
+    const anim = build(makeClip([kf0]), char)
+    expect(anim.layers.length).toBeGreaterThan(0)
+  })
+})

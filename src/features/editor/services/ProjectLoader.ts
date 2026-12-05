@@ -13,7 +13,9 @@ import type {
 } from '@/core/types'
 import { indexedDBManager, IndexedDBManager } from '@/core/storage/IndexedDBManager'
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
+import { CanvasManager } from '@/core/canvas/CanvasManager'
 import { useProjectStore } from '@/stores/project'
+import { i18n } from '@/i18n'
 import { clearTypesettingContentCache } from '@/features/typesettingPreview/typesettingPreviewBridge'
 import { projectMigrator, ProjectMigrator } from './ProjectMigrator'
 import { instanceManager } from '@/core/instance/InstanceManager'
@@ -100,6 +102,37 @@ export class ProjectLoader {
     if (typeof f.tag === 'string') return
     const rt = data?.tag
     if (typeof rt === 'string') f.tag = rt
+  }
+
+  /**
+   * 打开工程前的初始化清理：旧字符 IDB 记录 + 渲染缓存（内存 + IDB）。
+   * 此阶段在 loadingTotal 设置之前执行，可能耗时（数千条记录删除，此前只有无百分比 spinner），
+   * 因此先统计两段清理的记录总数作为进度总量，删除过程中按记录数上报百分比进度。
+   */
+  private async clearStaleDataForOpen(fileUuid: string): Promise<void> {
+    const charTotal = await characterDataManager.countFileCharacters(fileUuid)
+    // 预览渲染缓存按字符 uuid 键控（不区分工程），模板派生工程共享字符 uuid
+    // 会恢复出其它工程的旧预览；打开工程时整体清空（内存 + IDB），列表重算
+    const cacheTotal = await CanvasManager.countCachedRecords()
+    const initTotal = charTotal + cacheTotal
+    if (initTotal > 0) {
+      const store = this.projectStore
+      store.loadingTotal = initTotal
+      store.loadingProgress = 0
+    }
+    const t = i18n.global.t
+    let done = 0
+    await characterDataManager.clearFileCharacters(fileUuid, (d, total) => {
+      if (initTotal > 0 && total > 0) {
+        this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
+      }
+    })
+    done += charTotal
+    await CanvasManager.clearAllCaches((d, total) => {
+      if (initTotal > 0 && total > 0) {
+        this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
+      }
+    })
   }
 
   /**
@@ -211,9 +244,9 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录 + 渲染缓存，避免旧会话遗留数据先渲染成旧预览
       if (data.file?.uuid) {
-        await characterDataManager.clearFileCharacters(data.file.uuid)
+        await this.clearStaleDataForOpen(data.file.uuid)
       }
       const projectTag = typeof data.file?.tag === 'string' ? data.file.tag : undefined
 
@@ -350,9 +383,9 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录 + 渲染缓存，避免旧会话遗留数据先渲染成旧预览
       if (data.file?.uuid) {
-        await characterDataManager.clearFileCharacters(data.file.uuid)
+        await this.clearStaleDataForOpen(data.file.uuid)
       }
 
       store.loadingTotal = this.calculateTotal(data)
@@ -458,9 +491,9 @@ export class ProjectLoader {
       }
 
       this.normalizeProjectTagOnFile(data)
-      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录，避免旧会话遗留数据先渲染成旧预览
+      // 打开工程先清掉该 file uuid 的旧 IDB 字符记录 + 渲染缓存，避免旧会话遗留数据先渲染成旧预览
       if (data.file?.uuid) {
-        await characterDataManager.clearFileCharacters(data.file.uuid)
+        await this.clearStaleDataForOpen(data.file.uuid)
       }
 
       store.loadingTotal = this.calculateTotal(data)

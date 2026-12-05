@@ -6,6 +6,7 @@
  */
 
 import { i18n } from '@/i18n'
+import { isTauri } from '@/utils/env'
 
 interface IMenu {
 	label: string;
@@ -27,10 +28,19 @@ const getWebMenu = (): Array<IMenu> => {
 			submenu: [
 				{ label: tm('menus.file.new'), key: 'create-file', click: (handlers: IHandlerMap) => { handlers['create-file']() } },
 				{ label: tm('menus.file.open'), key: 'open-file', click: (handlers: IHandlerMap) => { handlers['open-file']() } },
+				// Tauri 端：保存工程 / 另存为（与原生菜单同逻辑），并移除导出工程；web 端保持原样
+				...(isTauri()
+					? [
+						{ label: tm('menus.file.save'), key: 'save-project', click: (handlers: IHandlerMap) => { handlers['save-project']() } },
+						{ label: tm('menus.file.saveas'), key: 'save-project-as', click: (handlers: IHandlerMap) => { handlers['save-project-as']() } },
+					]
+					: []),
 				{ label: tm('menus.file.cache'), key: 'save-file', click: (handlers: IHandlerMap) => { handlers['save-file']() } },
 				{ label: tm('menus.file.clear'), key: 'clear-cache', click: (handlers: IHandlerMap) => { handlers['clear-cache']() } },
 				{ label: tm('menus.file.sync_data'), key: 'sync-data', click: (handlers: IHandlerMap) => { handlers['sync-data']() } },
-				{ label: tm('menus.file.export'), key: 'save-as-json', click: (handlers: IHandlerMap) => { handlers['save-as-json']() } },
+				...(isTauri()
+					? []
+					: [{ label: tm('menus.file.export'), key: 'save-as-json', click: (handlers: IHandlerMap) => { handlers['save-as-json']() } }]),
 			],
 		},
 		{
@@ -91,7 +101,6 @@ const getWebMenu = (): Array<IMenu> => {
 			key: 'templates',
 			submenu: [
 				{ label: tm('menus.templates.test2'), key: 'template-2', click: (handlers: IHandlerMap) => { handlers['template-2']() } },
-				{ label: tm('menus.templates.test3'), key: 'template-3', click: (handlers: IHandlerMap) => { handlers['template-3']() } },
 				{ label: tm('menus.templates.test5'), key: 'template-5', click: (handlers: IHandlerMap) => { handlers['template-5']() } },
 				{ label: tm('menus.templates.test6'), key: 'template-6', click: (handlers: IHandlerMap) => { handlers['template-6']() } },
 				{ label: tm('menus.templates.test7'), key: 'template-7', click: (handlers: IHandlerMap) => { handlers['template-7']() } },

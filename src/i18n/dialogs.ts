@@ -143,6 +143,12 @@ const dialogs = {
 			success: '已生成 {count} 个笔画字形',
 			failed: '笔画生成失败',
 		},
+		animationIntegrity: {
+			title: '动效引用确认',
+			content: '即将{action}的组件被 {count} 个动效引用（{names}）。{action}后相关引用将被清除，动效可能失效。',
+			proceed: '继续并清除引用',
+			cancel: '取消',
+		},
 		randomCharDialog: {
 			title: '随机生成字符',
 			charsLabel: '输入要生成的字符',
@@ -633,6 +639,12 @@ const dialogs = {
 			runningModel: 'Running model, please wait…',
 			success: 'Generated {count} stroke glyphs',
 			failed: 'Stroke generation failed',
+		},
+		animationIntegrity: {
+			title: 'Animation Reference Confirmation',
+			content: 'The component(s) to {action} are referenced by {count} animation(s) ({names}). References will be removed and the animations may become invalid.',
+			proceed: 'Continue & Remove References',
+			cancel: 'Cancel',
 		},
 		randomCharDialog: {
 			title: 'Random Character Generation',

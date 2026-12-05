@@ -18,7 +18,11 @@
     </div>
 
     <div v-if="isTauri()" class="template-section">
-      <n-checkbox v-model:checked="useTemplate">使用默认模板</n-checkbox>
+      <n-checkbox
+        :checked="useTemplate"
+        @click="handleToggleUseTemplate"
+        @pointerup="handleToggleUseTemplate"
+      >使用默认模板</n-checkbox>
       <div v-if="useTemplate" class="template-select-wrap">
         <n-form label-placement="left" label-width="72"><n-form-item label="笔画风格"><n-select v-model:value="templateStyle" :options="templateStyleOptions" placeholder="选择笔画风格" /></n-form-item></n-form>
       </div>
@@ -70,6 +74,12 @@ const selectedChars = ref<string[]>([])
 const showCharListModal = ref(false)
 const displayChars = computed(() => selectedChars.value.slice(0, 500))
 const useTemplate = ref(false)
+
+// Tauri WKWebView: input 聚焦时点击 checkbox 的 click 可能被 blur 吞掉或延迟派发，
+// 按项目约定同时绑定 click + pointerup 并防抖（防双重触发）
+const handleToggleUseTemplate = createDebouncedHandler(() => {
+  useTemplate.value = !useTemplate.value
+}, 'AddCharacterDialog.useTemplate')
 const templateStyle = ref('字玩标准黑体')
 const templateStyleOptions = [
   { label: '字玩标准黑体', value: '字玩标准黑体' }, { label: '字玩标准宋体', value: '字玩标准宋体' },
@@ -199,7 +209,29 @@ const _handleConfirm = async () => {
           const newGlyph = R.clone(matched) as any
           if (newGlyph.parameters) { for (const p of newGlyph.parameters) { if (p.type === 1 && typeof p.value === 'string') { const r = resolveConstant(p.value); if (r !== undefined) { p.value = r; p.type = 0 } } } }
           const destParams = newGlyph.parameters || []; const srcParams = gc.value?.parameters || []
-          for (const dp of destParams) { const sp = srcParams.find((q: any) => q.name === dp.name); if (!sp) continue; if (sp.type === 1 && typeof sp.value === 'string') { const r = resolveConstant(sp.value); if (r !== undefined) { dp.value = r; dp.type = sp.type === 3 ? 3 : 0 } else { dp.value = sp.value } } else { dp.value = sp.value } }
+          for (const dp of destParams) {
+            const sp = srcParams.find((q: any) => q.name === dp.name)
+            if (!sp) continue
+            if (sp.type === 1 && typeof sp.value === 'string') {
+              // 常量引用: 解析成功还需校验与目标参数兼容, 不兼容则跳过(保留目标笔画默认值)。
+              // 例: 模板黑体「起笔风格=2(凸笔圆角)」在宋体枚举(0/1)中不存在,
+              // 直接写入会让脚本分支失效(宋体撇: 起笔风格 === 1/0 均不命中 → 轮廓为空, 只剩骨架)。
+              const r = resolveConstant(sp.value)
+              if (r !== undefined) {
+                const rn = Number(r)
+                if (dp.type === 3) {
+                  const opts = (dp as any).options
+                  if (Array.isArray(opts) && opts.length > 0 && !opts.some((o: any) => Number(o.value) === rn)) continue
+                } else if (typeof dp.min === 'number' && rn < dp.min) continue
+                else if (typeof dp.max === 'number' && rn > dp.max) continue
+                dp.value = r
+                dp.type = sp.type === 3 ? 3 : 0
+              }
+              // 解析失败 → 跳过(保留默认), 不写 UUID 字符串
+            } else {
+              dp.value = sp.value
+            }
+          }
           gc.value = newGlyph; executeGlyphScript(newGlyph, comp.uuid)
         }
         lite = { uuid: fuuid, type: 'text', character: { uuid: cuuid, text: ch, unicode: ul }, components: tmplChar.components, groups: tmplChar.groups || [], orderedList: tmplChar.orderedList || [], view: tmplChar.view || { zoom: 100, translateX: 0, translateY: 0 }, info: tmplChar.info || buildCharacterInfo(file.width), selectedComponentsTree: [], selectedComponentsUUIDs: [], script: tmplChar.script || '' }

@@ -30,7 +30,7 @@ import { useCharacterStore } from '@/stores/character'
 import { useGlyphStore } from '@/stores/glyph'
 import { useProjectStore } from '@/stores/project'
 import { useCharacterGridEditStore } from '@/stores/characterGridEdit'
-import { EditStatus, ParameterType, PostProcessRuleType, type IParameter, type ICustomGlyph, type IConstant, type IVariable } from '@/core/types'
+import { EditStatus, ParameterType, PostProcessRuleType, type IParameter, type ICustomGlyph, type IConstant, type IVariable, type ICharacterFileLite } from '@/core/types'
 import type { IGlyphComponent, PostProcessRule, IDifferenceRule, IDifferenceRetainWhitespaceRule } from '@/core/types'
 import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { instanceManager } from '@/core/instance/InstanceManager'
@@ -38,6 +38,7 @@ import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { glyphSkeletonBind, glyphSkeletonRebind } from '@/features/glyphSkeletonBind'
 import { releaseStoredBindRuntimeData } from '@/features/skeletonSampling'
 import { rule1, getRestrictRuleMinMax, isRestrictScope } from '@/templates/config/restrict'
+import { confirmComponentRemovalImpact } from '@/features/animation/animationIntegrity'
 import { orderedListWithItemsForGlyph } from '@/core/utils/glyph'
 import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
 import { skeletonFreeEdit, enterSkeletonFreeEdit, exitSkeletonFreeEdit } from '@/stores/skeletonDragger'
@@ -1645,6 +1646,22 @@ const handleFormatGlyphComponent = () => {
     positiveText: '确定',
     negativeText: '取消',
     onPositiveClick: async () => {
+      // 动效引用确认拦截：替换的组件被动效引用时提示，确认后清除引用
+      const targetChar =
+        editStatus.value === EditStatus.Edit
+          ? characterStore.editingCharacter
+          : editStatus.value === EditStatus.Glyph
+            ? glyphStore.editingGlyph
+            : null
+      const ok = await confirmComponentRemovalImpact({
+        dialog,
+        t,
+        char: targetChar as ICharacterFileLite | null,
+        uuids: [glyphComponent.uuid],
+        action: '替换',
+      })
+      if (!ok) return
+
       // 如果在轮廓编辑中，先清理自由编辑状态
       if (skeletonFreeEdit.value) {
         PenSelectTool.skeletonFreeEditContext = null

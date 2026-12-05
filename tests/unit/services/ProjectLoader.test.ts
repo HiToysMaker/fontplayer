@@ -12,6 +12,7 @@ import { createMockFile, createMockGlyph, createMockCharacter } from '../../help
 vi.mock('@/core/storage/IndexedDBManager', () => ({
   indexedDBManager: {
     set: vi.fn().mockResolvedValue(undefined),
+    remove: vi.fn().mockResolvedValue(undefined),
   },
   IndexedDBManager: {
     generateContourKey: vi.fn((uuid: string) => `contour_${uuid}`),
@@ -22,6 +23,15 @@ vi.mock('@/core/storage/IndexedDBManager', () => ({
 vi.mock('@/core/storage/CharacterDataManager', () => ({
   characterDataManager: {
     storeCharacters: vi.fn().mockResolvedValue(undefined),
+    clearFileCharacters: vi.fn().mockResolvedValue(undefined),
+    countFileCharacters: vi.fn().mockResolvedValue(0),
+  },
+}))
+
+vi.mock('@/core/canvas/CanvasManager', () => ({
+  CanvasManager: {
+    clearAllCaches: vi.fn().mockResolvedValue(undefined),
+    countCachedRecords: vi.fn().mockResolvedValue(0),
   },
 }))
 

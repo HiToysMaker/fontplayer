@@ -96,6 +96,8 @@ export function createDisabledRules(ctx: {
     'create-file': enableAtList,
     'open-file': enableAtListNoProject,
     'save-file': enable,
+    'save-project': enable,
+    'save-project-as': enable,
     'clear-cache': enable,
     'sync-data': enableAtListNoProject,
     'save-as-json': enable,

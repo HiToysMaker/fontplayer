@@ -222,7 +222,7 @@ import { useAnimationStore } from '@/stores/animation'
 import { useCharacterStore } from '@/stores/character'
 import { useProjectStore } from '@/stores/project'
 import {
-  characterGlyphComponents,
+  characterOrderedComponents,
   characterParameterRows,
   editableParameterRows,
 } from '@/features/animation/render'
@@ -487,7 +487,12 @@ function refreshComponentRows() {
     componentRows.value = []
     return
   }
-  componentRows.value = characterGlyphComponents(ch).map((gc: IGlyphComponent) => ({
+  // 顺序与应用渲染一致：按 orderedList（书写顺序/z 序），未列入的组件兜底追加（避免历史数据中组件从面板消失）
+  const ordered = characterOrderedComponents(ch)
+  const seen = new Set(ordered.map((c) => c.uuid))
+  const rest = (ch.components ?? []).filter((c) => !seen.has(c.uuid))
+  const glyphList = [...ordered, ...rest].filter((c): c is IGlyphComponent => c.type === 'glyph')
+  componentRows.value = glyphList.map((gc) => ({
     uuid: gc.uuid,
     name: (gc as any).name || (gc.value as ICustomGlyph)?.name || gc.uuid,
     glyph: gc.value as ICustomGlyph,

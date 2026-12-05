@@ -138,11 +138,12 @@
 
 <script setup lang="ts">
 import { ref, computed, reactive, watch } from 'vue'
-import { NScrollbar, NPopover, NSelect, NIcon, NModal, NButton, NInput } from 'naive-ui'
+import { NScrollbar, NPopover, NSelect, NIcon, NModal, NButton, NInput, useDialog } from 'naive-ui'
 import { useGlyphStore } from '@/stores/glyph'
 import { useToolStore } from '@/stores/tool'
 import { useEditorStore } from '@/stores/editor'
 import { useI18n } from 'vue-i18n'
+import { confirmComponentRemovalImpact } from '@/features/animation/animationIntegrity'
 import type { IGlyphComponent } from '@/core/types'
 import { selectedItemByUUID } from '@/core/utils/component'
 import { genUUID } from '@/utils/uuid'
@@ -151,6 +152,7 @@ import { createDebouncedHandler } from '@/utils/debounce-click'
 import { DEFAULT_LAYER_SENTINEL, getLayerUUIDs } from '@/features/layerUtils'
 
 const { t } = useI18n()
+const dialog = useDialog()
 const glyphStore = useGlyphStore()
 const toolStore = useToolStore()
 const editorStore = useEditorStore()
@@ -588,11 +590,15 @@ const onContainerDrop = (e: DragEvent) => {
   glyphStore.setOrderedList(list)
 }
 
-// 剪切
-const _clip = (uuid: string) => {
+// 剪切（含动效引用确认拦截）
+const _clip = async (uuid: string) => {
   if (!selectedComponents.value || !selectedComponents.value.length) {
     const component = orderedListWithItemsForCurrentGlyph.value.find(c => c.uuid === uuid)
     if (component) {
+      const ok = await confirmComponentRemovalImpact({
+        dialog, t, char: editingGlyph.value, uuids: [uuid], action: '剪切',
+      })
+      if (!ok) return
       glyphStore.setClipBoard(component)
       glyphStore.removeComponent(uuid)
     }
@@ -607,6 +613,11 @@ const _clip = (uuid: string) => {
     }
     if (mark) {
       // 剪切所有选中组件
+      const ok = await confirmComponentRemovalImpact({
+        dialog, t, char: editingGlyph.value,
+        uuids: selectedComponents.value.map((c) => c.uuid), action: '剪切',
+      })
+      if (!ok) return
       glyphStore.setClipBoard(selectedComponents.value)
       selectedComponents.value.forEach((component: IGlyphComponent) => {
         glyphStore.removeComponent(component.uuid)
@@ -615,6 +626,10 @@ const _clip = (uuid: string) => {
       // 剪切菜单对应组件
       const component = orderedListWithItemsForCurrentGlyph.value.find(c => c.uuid === uuid)
       if (component) {
+        const ok = await confirmComponentRemovalImpact({
+          dialog, t, char: editingGlyph.value, uuids: [uuid], action: '剪切',
+        })
+        if (!ok) return
         glyphStore.setClipBoard(component)
         glyphStore.removeComponent(uuid)
       }
@@ -684,28 +699,23 @@ const _paste = (uuid: string) => {
 const paste = createDebouncedHandler(_paste, 'GlyphComponentList.paste', (args) => args[0])
 
 // 删除
-const _remove = (uuid: string) => {
+const _remove = async (uuid: string) => {
+  let targetUuids: string[]
   if (!selectedComponents.value || !selectedComponents.value.length) {
-    glyphStore.removeComponent(uuid)
+    targetUuids = [uuid]
   } else {
-    let mark = false
-    if (selectedComponents.value) {
-      for (let i = 0; i < selectedComponents.value.length; i++) {
-        if (selectedComponents.value[i].uuid === uuid) {
-          mark = true
-        }
-      }
-    }
-    if (mark) {
-      // 删除所有选中组件
-      selectedComponents.value.forEach((component: IGlyphComponent) => {
-        glyphStore.removeComponent(component.uuid)
-      })
-    } else {
-      // 删除菜单对应组件
-      glyphStore.removeComponent(uuid)
-    }
+    const mark = selectedComponents.value.some((c) => c.uuid === uuid)
+    targetUuids = mark ? selectedComponents.value.map((c) => c.uuid) : [uuid]
   }
+  const ok = await confirmComponentRemovalImpact({
+    dialog,
+    t,
+    char: editingGlyph.value,
+    uuids: targetUuids,
+    action: '删除',
+  })
+  if (!ok) return
+  targetUuids.forEach((u) => glyphStore.removeComponent(u))
   glyphStore.setSelection('')
   popoverVisibleMap[uuid] = false
 }

@@ -453,6 +453,8 @@ export interface IAnimationClip {
    * 预览/导出/应用视频合成统一按此渲染，与全局预览模式解耦。
    */
   renderStyle?: 'contour' | 'black' | 'color'
+  /** 失效标记：关键帧引用的组件已被删除且无任何现存组件引用（编辑完整性保护） */
+  invalid?: boolean
 }
 
 // ==================== 动效微交互（状态机） ====================

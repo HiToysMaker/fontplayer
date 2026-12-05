@@ -483,6 +483,7 @@ const panels = {
 			loadingProject: '正在加载工程文件...',
 			openingCharacter: '正在打开字符...',
 			updatingCharacterPreview: '正在生成字符预览...',
+			clearingCache: '正在清理缓存 ({done}/{total})...',
 		},
 		editorSidebar: {
 			onlyOneProjectWarning: '目前字玩仅支持同时编辑一个工程，请关闭当前工程再新建。注意，关闭工程前请保存工程以避免数据丢失。',
@@ -977,6 +978,7 @@ const panels = {
 			loadingProject: 'Loading project file...',
 			openingCharacter: 'Opening character...',
 			updatingCharacterPreview: 'Generating character preview...',
+			clearingCache: 'Clearing cache ({done}/{total})...',
 		},
 		editorSidebar: {
 			onlyOneProjectWarning: 'FontPlayer currently only supports editing one project at a time. Please close the current project before creating a new one. Note: Please save the project before closing to avoid data loss.',

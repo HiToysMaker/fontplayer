@@ -255,10 +255,14 @@ export class CharacterDataManager {
    * 清空文件的所有字符数据。
    * 打开工程前调用：避免旧会话遗留的 IndexedDB 记录在新数据写入完成前
    * 先渲染成旧预览（列表打开后 1-2 秒才刷新）。
+   * @param onProgress 进度回调 (已删除数, 总数)，供打开工程清缓存阶段显示百分比
    */
-  async clearFileCharacters(fileUUID: string): Promise<void> {
+  async clearFileCharacters(
+    fileUUID: string,
+    onProgress?: (done: number, total: number) => void,
+  ): Promise<void> {
     try {
-      await indexedDBManager.removeByPrefix(`character_${fileUUID}_`)
+      await indexedDBManager.removeByPrefix(`character_${fileUUID}_`, onProgress)
     } catch (e) {
       if (import.meta.env.DEV) {
         console.warn('[CharacterDataManager] clearFileCharacters IDB failed:', e)
@@ -273,6 +277,20 @@ export class CharacterDataManager {
       }
     }
     cacheKeysToDelete.forEach(key => this.cache.delete(key))
+  }
+
+  /**
+   * 统计文件在 IndexedDB 中的字符记录数（打开工程清缓存前用于进度显示）
+   */
+  async countFileCharacters(fileUUID: string): Promise<number> {
+    try {
+      return await indexedDBManager.countByPrefix(`character_${fileUUID}_`)
+    } catch (e) {
+      if (import.meta.env.DEV) {
+        console.warn('[CharacterDataManager] countFileCharacters IDB failed:', e)
+      }
+      return 0
+    }
   }
 
   /**

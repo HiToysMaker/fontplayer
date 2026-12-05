@@ -139,40 +139,108 @@ export class IndexedDBManager {
   }
 
   /**
-   * 删除指定前缀的全部记录（raw IndexedDB 单事务游标删除；回退 keys+removeBatch）
+   * 获取 raw IndexedDB 连接（仅 IndexedDB 驱动可用），用于单事务批量操作
    */
-  async removeByPrefix(prefix: string): Promise<void> {
+  private async getRawIdb(): Promise<{ idb: IDBDatabase; storeName: string } | null> {
     try {
       const lf = this.db as any
       await lf.ready()
       const dbInfo = lf._dbInfo
       const idb: IDBDatabase | undefined = dbInfo && dbInfo.db
       if (idb && typeof idb.transaction === 'function' && idb.objectStoreNames?.contains(dbInfo.storeName)) {
-        await new Promise<void>((resolve, reject) => {
-          const tx = idb.transaction(dbInfo.storeName, 'readwrite')
-          const store = tx.objectStore(dbInfo.storeName)
+        return { idb, storeName: dbInfo.storeName }
+      }
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.warn('[IndexedDBManager] getRawIdb failed:', error)
+      }
+    }
+    return null
+  }
+
+  /** 统计指定前缀的记录数（打开工程清缓存前用于进度显示） */
+  async countByPrefix(prefix: string): Promise<number> {
+    const raw = await this.getRawIdb()
+    if (raw) {
+      try {
+        return await new Promise<number>((resolve, reject) => {
+          const tx = raw.idb.transaction(raw.storeName, 'readonly')
+          const store = tx.objectStore(raw.storeName)
           const range = IDBKeyRange.bound(prefix, `${prefix}￿`)
-          const req = store.openCursor(range)
-          req.onsuccess = () => {
-            const cursor = req.result
-            if (cursor) {
-              cursor.delete()
-              cursor.continue()
+          const req = store.count(range)
+          req.onsuccess = () => resolve(req.result)
+          req.onerror = () => reject(req.error || new Error('countByPrefix failed'))
+        })
+      } catch (error) {
+        if (import.meta.env.DEV) {
+          console.warn('[IndexedDBManager] countByPrefix via raw IndexedDB failed, falling back to keys:', error)
+        }
+      }
+    }
+    const allKeys = await this.keys()
+    return allKeys.filter((k) => k.startsWith(prefix)).length
+  }
+
+  /**
+   * 删除指定前缀的全部记录（raw IndexedDB 单事务游标删除；回退分块 keys+remove）
+   * @param onProgress 进度回调 (已删除数, 总数)，供打开工程清缓存阶段显示百分比
+   */
+  async removeByPrefix(
+    prefix: string,
+    onProgress?: (done: number, total: number) => void,
+  ): Promise<void> {
+    const raw = await this.getRawIdb()
+    if (raw) {
+      try {
+        await new Promise<void>((resolve, reject) => {
+          const tx = raw.idb.transaction(raw.storeName, 'readwrite')
+          const store = tx.objectStore(raw.storeName)
+          const range = IDBKeyRange.bound(prefix, `${prefix}￿`)
+          let total = 0
+          let deleted = 0
+          // 先统计总数，进度条才能显示百分比
+          const countReq = store.count(range)
+          countReq.onsuccess = () => {
+            total = countReq.result
+            if (onProgress) onProgress(0, total)
+            const req = store.openCursor(range)
+            req.onsuccess = () => {
+              const cursor = req.result
+              if (cursor) {
+                cursor.delete()
+                deleted++
+                if (deleted % 20 === 0 && onProgress) {
+                  onProgress(deleted, total)
+                }
+                cursor.continue()
+              } else if (onProgress) {
+                onProgress(total, total)
+              }
             }
+            req.onerror = () => reject(req.error || new Error('removeByPrefix cursor error'))
           }
+          countReq.onerror = () => reject(countReq.error || new Error('removeByPrefix count error'))
           tx.oncomplete = () => resolve()
           tx.onabort = () => reject(tx.error || new Error('removeByPrefix transaction aborted'))
           tx.onerror = () => reject(tx.error || new Error('removeByPrefix transaction error'))
         })
         return
+      } catch (error) {
+        if (import.meta.env.DEV) {
+          console.warn('[IndexedDBManager] removeByPrefix via raw IndexedDB failed, falling back to keys+chunked remove:', error)
+        }
       }
-    } catch (error) {
-      console.warn('removeByPrefix via raw IndexedDB failed, falling back to keys+removeBatch:', error)
     }
     const allKeys = await this.keys()
     const target = allKeys.filter((k) => k.startsWith(prefix))
     if (target.length > 0) {
-      await this.removeBatch(target)
+      if (onProgress) onProgress(0, target.length)
+      const CHUNK = 50
+      for (let i = 0; i < target.length; i += CHUNK) {
+        const slice = target.slice(i, i + CHUNK)
+        await Promise.all(slice.map((key) => this.remove(key)))
+        if (onProgress) onProgress(Math.min(i + CHUNK, target.length), target.length)
+      }
     }
   }
 
