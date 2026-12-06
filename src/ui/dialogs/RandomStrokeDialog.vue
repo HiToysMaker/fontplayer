@@ -30,6 +30,7 @@
         class="pentagon-canvas"
         :width="CANVAS_SIZE * dpr"
         :height="CANVAS_SIZE * dpr"
+        @pointerenter="commitActiveInput"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
@@ -65,6 +66,7 @@ import { computed, ref, watch, onMounted, nextTick } from 'vue'
 import { NModal, NForm, NFormItem, NInput, NButton, NProgress, NSpin, NCheckbox, useMessage } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { commitActiveInput } from '@/utils/tauri-input-fix'
 import { getCSSVariable } from '@/utils/theme'
 import { generateStrokeGlyphs } from '@/features/aiGeneration/strokeGeneration'
 
@@ -218,6 +220,9 @@ function eventPos(e: PointerEvent): { x: number; y: number } {
 }
 
 function onPointerDown(e: PointerEvent) {
+  // Tauri WKWebView：输入框聚焦时第一次在画布上按下会被 input blur 吞掉，
+  // 权重圆点要点两次才能拖拽。这里兜底提交并失焦输入框（无焦点时是安全的空操作）
+  commitActiveInput()
   const canvas = canvasRef.value
   if (!canvas) return
   canvas.setPointerCapture(e.pointerId)
