@@ -4,87 +4,11 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 
 // 横钩的骨架转骨骼函数
-export const skeletonToBones_heng_gou = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { heng_start, heng_end, gou_start, gou_end } = skeleton;
-  
-  // 横的部分 - 直线段
-  const hengLength = Math.sqrt((heng_end.x - heng_start.x) ** 2 + (heng_end.y - heng_start.y) ** 2);
-  const hengSegments = maxSegment;
-  
-  for (let i = 0; i < hengSegments; i++) {
-    const t1 = i / hengSegments;
-    const t2 = (i + 1) / hengSegments;
-    
-    const p1 = {
-      x: heng_start.x + (heng_end.x - heng_start.x) * t1,
-      y: heng_start.y + (heng_end.y - heng_start.y) * t1
-    };
-    const p2 = {
-      x: heng_start.x + (heng_end.x - heng_start.x) * t2,
-      y: heng_start.y + (heng_end.y - heng_start.y) * t2
-    };
-    
-    bones.push({
-      id: `heng_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    });
-  }
-  
-  // 钩的部分 - 直线段
-  const gouLength = Math.sqrt((gou_end.x - gou_start.x) ** 2 + (gou_end.y - gou_start.y) ** 2);
-  const gouSegments = maxSegment;
-  
-  for (let i = 0; i < gouSegments; i++) {
-    const t1 = i / gouSegments;
-    const t2 = (i + 1) / gouSegments;
-    
-    const p1 = {
-      x: gou_start.x + (gou_end.x - gou_start.x) * t1,
-      y: gou_start.y + (gou_end.y - gou_start.y) * t1
-    };
-    const p2 = {
-      x: gou_start.x + (gou_end.x - gou_start.x) * t2,
-      y: gou_start.y + (gou_end.y - gou_start.y) * t2
-    };
-    
-    const bone: any = {
-      id: `gou_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    // 设置骨骼层级关系
-    if (i === 0) {
-      bone.parent = `heng_segment_${hengSegments - 1}`;
-      bones[hengSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `gou_segment_${i - 1}`;
-      bones[hengSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {

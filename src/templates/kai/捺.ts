@@ -4,44 +4,10 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 // 捺的骨架转骨骼函数
-export const skeletonToBones_na = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { start, bend, end } = skeleton;
-  
-  // 贝塞尔曲线段
-  const segments = maxSegment;
-  for (let i = 0; i < segments; i++) {
-    const t1 = i / segments;
-    const t2 = (i + 1) / segments;
-    
-    const p1 = quadraticBezierPoint(start, bend, end, t1);
-    const p2 = quadraticBezierPoint(start, bend, end, t2);
-    
-    const bone: any = {
-      id: `segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i > 0) {
-      bone.parent = `segment_${i - 1}`;
-      bones[i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {

@@ -4,93 +4,10 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 // 横折的骨架转骨骼函数
-export const skeletonToBones_heng_zhe = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { heng_start, heng_end, zhe_start, zhe_end } = skeleton;
-  
-  // 横的部分 - 直线段
-  const hengLength = Math.sqrt((heng_end.x - heng_start.x) ** 2 + (heng_end.y - heng_start.y) ** 2);
-  const hengSegments = maxSegment;
-  
-  for (let i = 0; i < hengSegments; i++) {
-    const t1 = i / hengSegments;
-    const t2 = (i + 1) / hengSegments;
-    
-    const p1 = {
-      x: heng_start.x + (heng_end.x - heng_start.x) * t1,
-      y: heng_start.y + (heng_end.y - heng_start.y) * t1
-    };
-    const p2 = {
-      x: heng_start.x + (heng_end.x - heng_start.x) * t2,
-      y: heng_start.y + (heng_end.y - heng_start.y) * t2
-    };
-    
-    const bone: any = {
-      id: `heng_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i > 0) {
-      bone.parent = `heng_segment_${i - 1}`;
-      bones[i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  // 折的部分 - 直线段
-  const zheLength = Math.sqrt((zhe_end.x - zhe_start.x) ** 2 + (zhe_end.y - zhe_start.y) ** 2);
-  const zheSegments = maxSegment;
-  
-  for (let i = 0; i < zheSegments; i++) {
-    const t1 = i / zheSegments;
-    const t2 = (i + 1) / zheSegments;
-    
-    const p1 = {
-      x: zhe_start.x + (zhe_end.x - zhe_start.x) * t1,
-      y: zhe_start.y + (zhe_end.y - zhe_start.y) * t1
-    };
-    const p2 = {
-      x: zhe_start.x + (zhe_end.x - zhe_start.x) * t2,
-      y: zhe_start.y + (zhe_end.y - zhe_start.y) * t2
-    };
-    
-    const bone: any = {
-      id: `zhe_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i === 0) {
-      // 第一个折段连接到最后一个横段
-      bone.parent = `heng_segment_${hengSegments - 1}`;
-      bones[hengSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `zhe_segment_${i - 1}`;
-      bones[hengSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {
@@ -105,7 +22,6 @@ const quadraticBezierPoint = (p0: any, p1: any, p2: any, t: number) => {
   const y = (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * p1.y + t ** 2 * p2.y;
   return { x, y };
 };
-
 
 
 const instanceBasicGlyph_heng_zhe = (plainGlyph: ICustomGlyph, glyphInstance?: CustomGlyph) => {

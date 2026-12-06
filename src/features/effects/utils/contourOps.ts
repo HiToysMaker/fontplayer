@@ -3,7 +3,7 @@
  * 为效果滤镜提供通用的轮廓 ↔ 折线 ↔ 组件转换能力
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import { type IContour, type IContours, PathType } from '@/core/font/types'
 import type { IComponent, IPenComponent } from '@/core/types'
 import { ContourConverter } from '@/core/font/converter'

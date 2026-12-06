@@ -5,7 +5,7 @@
  * 支持棱角精度参数：高精度时检测棱角并使用斜接偏移（miter）代替圆角
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IComponent, IContour } from '@/core/types'
 import { penComponentsToContours, contoursToPenComponents } from '../utils/contourOps'
 import type { IContour as IFontContour, IContours as IFontContours } from '@/core/font/types'

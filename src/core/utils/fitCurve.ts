@@ -6,7 +6,7 @@
  */
 
 import { bezierCurve } from "./bezierCurve"
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 
 // 简化的全局状态（可变字体导出等场景需与 Pinia 解耦，用模块级开关）
 const useFixedCurves = { value: false }

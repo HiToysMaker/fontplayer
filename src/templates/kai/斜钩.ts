@@ -4,85 +4,10 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 // 斜钩的骨架转骨骼函数
-export const skeletonToBones_xie_gou = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { xie_start, xie_end, xie_bend, gou_start, gou_end } = skeleton;
-  
-  // 斜的部分 - 贝塞尔曲线段
-  const xieSegments = maxSegment;
-  for (let i = 0; i < xieSegments; i++) {
-    const t1 = i / xieSegments;
-    const t2 = (i + 1) / xieSegments;
-    
-    const p1 = quadraticBezierPoint(xie_start, xie_bend, xie_end, t1);
-    const p2 = quadraticBezierPoint(xie_start, xie_bend, xie_end, t2);
-    
-    const bone: any = {
-      id: `xie_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i > 0) {
-      bone.parent = `xie_segment_${i - 1}`;
-      bones[i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  // 钩的部分 - 直线段
-  const gouLength = Math.sqrt((gou_end.x - gou_start.x) ** 2 + (gou_end.y - gou_start.y) ** 2);
-  const gouSegments = maxSegment;
-  
-  for (let i = 0; i < gouSegments; i++) {
-    const t1 = i / gouSegments;
-    const t2 = (i + 1) / gouSegments;
-    
-    const p1 = {
-      x: gou_start.x + (gou_end.x - gou_start.x) * t1,
-      y: gou_start.y + (gou_end.y - gou_start.y) * t1
-    };
-    const p2 = {
-      x: gou_start.x + (gou_end.x - gou_start.x) * t2,
-      y: gou_start.y + (gou_end.y - gou_start.y) * t2
-    };
-    
-    const bone: any = {
-      id: `gou_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i === 0) {
-      // 第一个钩段连接到最后一个斜段
-      bone.parent = `xie_segment_${xieSegments - 1}`;
-      bones[xieSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `gou_segment_${i - 1}`;
-      bones[xieSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {

@@ -3,7 +3,7 @@
  * 基于 Paper.js 提供轮廓间的差集布尔运算，用于后处理规则
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import { PathType, type IContour, type IContours } from '../font/types'
 
 function contourToPaperPath(contour: IContour): paper.Path {

@@ -1,5 +1,10 @@
 <template>
-  <n-layout class="editor-layout">
+  <!-- 注意：n-layout 会把子元素包进内部滚动容器（.n-layout-scroll-container），
+       flex 列布局必须通过 content-style 加到该容器上，直接写在 n-layout 根元素会失效
+       （banner 与编辑器会退化成块级流，编辑器高度塌陷到侧栏内容高度） -->
+  <n-layout class="editor-layout" :content-style="{ display: 'flex', flexDirection: 'column' }">
+    <!-- 网页版功能提示：主界面常驻（与欢迎页一致），桌面端不显示 -->
+    <WebNoticeBanner />
     <n-layout has-sider class="editor-content">
       <!-- 左侧菜单栏（Web和Tauri都显示） -->
       <n-layout-sider
@@ -29,6 +34,7 @@ import { onBeforeRouteLeave } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { NLayout, NLayoutSider, NLayoutContent } from 'naive-ui'
 import EditorSidebar from './EditorSidebar.vue'
+import WebNoticeBanner from '@/ui/components/WebNoticeBanner.vue'
 import EditorMain from './EditorMain.vue'
 import LoadingProgress from '@/ui/components/LoadingProgress.vue'
 import { isTauri, getEnv } from '@/utils/env'
@@ -171,8 +177,12 @@ onUnmounted(() => {
   height: 100vh;
 }
 
+/* 提示条（仅 web 显示）占据自身高度，编辑器区吃掉剩余空间；桌面端提示条不渲染，布局不变。
+ * flex 容器是 n-layout 的内部滚动容器（见模板 content-style 注释） */
 .editor-content {
-  height: 100vh;
+  flex: 1;
+  min-height: 0;
+  height: auto;
 }
 
 .editor-main {

@@ -3,7 +3,7 @@
  * 将光滑矢量字形转换为块状像素风格，边缘呈现"马赛克"锯齿
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IComponent } from '@/core/types'
 import { contourUnite, paperPathToContour } from '@/core/utils/contourDilate'
 import {

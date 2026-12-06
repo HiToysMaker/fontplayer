@@ -2,6 +2,7 @@ import { RSA_ALGORITHM } from './constants'
 import { deobfuscate } from './obfuscator'
 import { isTauri } from '@/utils/env'
 import { PUBLIC_KEY_PEM } from './publicKey'
+import { assetUrl } from '@/utils/assetUrl'
 
 let cachedPublicKey: CryptoKey | null = null
 let cachedPrivateKey: CryptoKey | null = null
@@ -32,7 +33,7 @@ async function loadObfuscatedPrivateKeyData(): Promise<string> {
     const { invoke } = await import('@tauri-apps/api/core')
     return invoke<string>('read_keydata')
   }
-  const response = await fetch('/.keydata')
+  const response = await fetch(assetUrl('/.keydata'))
   if (!response.ok) {
     throw new Error(`Failed to load private key data: ${response.status}`)
   }

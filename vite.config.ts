@@ -27,6 +27,9 @@ function cleanupOrtDeadAssets() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // web 子路径部署时通过环境变量传入，如 WEB_BASE=/online-demo/ npm run build。
+  // 默认 '/'：Tauri 打包与根路径部署不受影响。
+  base: process.env.WEB_BASE || '/',
   plugins: [
     vue({
       // 启用 Vue 的 HMR

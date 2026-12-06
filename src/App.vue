@@ -4,11 +4,11 @@ import { NConfigProvider, NMessageProvider, NNotificationProvider, NDialogProvid
 import ProjectTagPromptDialog from '@/ui/dialogs/ProjectTagPromptDialog.vue'
 import { initTauri } from './utils/tauri-renderer'
 import { getCSSVariable } from './utils/theme'
-import paper from 'paper'
+import WebBusyToast from '@/ui/components/WebBusyToast.vue'
 
+// paper.js 的全局初始化已移至 src/core/utils/paperGlobal.ts（随编辑器依赖图懒加载，
+// 模块求值时自动 setup），这里不再引用，避免进入 web 欢迎页首屏 chunk
 initTauri()
-let canvas = document.createElement('canvas')
-paper.setup(canvas)
 
 // 配置全局主题覆盖（设计系统「墨蓝工作台」，详见 .claude/skills/ui-design-system/SKILL.md）
 // 注意：Naive UI 需要直接的颜色值，不能使用 CSS 变量
@@ -234,6 +234,8 @@ const themeOverrides: GlobalThemeOverrides = {
         <n-dialog-provider>
           <RouterView />
           <ProjectTagPromptDialog />
+          <!-- web 端慢操作的全局加载提示（Tauri 端不渲染） -->
+          <WebBusyToast />
         </n-dialog-provider>
       </n-notification-provider>
     </n-message-provider>

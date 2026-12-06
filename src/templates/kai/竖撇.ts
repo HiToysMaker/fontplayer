@@ -4,79 +4,11 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 
 // 竖撇的骨架转骨骼函数
-export const skeletonToBones_shu_pie = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { shu_start, shu_end, pie_start, pie_bend, pie_end } = skeleton;
-  
-  // 竖的部分 - 直线段
-  const shuLength = Math.sqrt((shu_end.x - shu_start.x) ** 2 + (shu_end.y - shu_start.y) ** 2);
-  const shuSegments = maxSegment;
-  
-  for (let i = 0; i < shuSegments; i++) {
-    const t1 = i / shuSegments;
-    const t2 = (i + 1) / shuSegments;
-    
-    const p1 = {
-      x: shu_start.x + (shu_end.x - shu_start.x) * t1,
-      y: shu_start.y + (shu_end.y - shu_start.y) * t1
-    };
-    const p2 = {
-      x: shu_start.x + (shu_end.x - shu_start.x) * t2,
-      y: shu_start.y + (shu_end.y - shu_start.y) * t2
-    };
-    
-    bones.push({
-      id: `shu_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    });
-  }
-  
-  // 撇的部分 - 贝塞尔曲线段
-  const pieSegments = maxSegment;
-  for (let i = 0; i < pieSegments; i++) {
-    const t1 = i / pieSegments;
-    const t2 = (i + 1) / pieSegments;
-    
-    const p1 = quadraticBezierPoint(pie_start, pie_bend, pie_end, t1);
-    const p2 = quadraticBezierPoint(pie_start, pie_bend, pie_end, t2);
-    
-    const bone: any = {
-      id: `pie_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    // 设置骨骼层级关系
-    if (i === 0) {
-      bone.parent = `shu_segment_${shuSegments - 1}`;
-      bones[shuSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `pie_segment_${i - 1}`;
-      bones[shuSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {

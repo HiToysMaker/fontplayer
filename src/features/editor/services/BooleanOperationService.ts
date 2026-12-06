@@ -2,7 +2,7 @@
  * 组件布尔运算服务（并集/交集/差集）
  * 基于 paper.js + RemoveOverlapService 的路径转换逻辑实现
  */
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import { ContourConverter } from '@/core/font/converter'
 import type { IComponent } from '@/core/types'
 import { createOptimizedPath, pathToEditingPenComponents } from './RemoveOverlapService'

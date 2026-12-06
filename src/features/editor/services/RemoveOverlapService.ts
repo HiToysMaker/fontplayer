@@ -3,7 +3,7 @@
  * 将多个轮廓合并为单一路径，支持镂空；可输出为编辑用 pen 组件或字体用轮廓，供菜单与导出复用。
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IContour } from '@/core/font/types'
 import { PathType } from '@/core/font/types'
 import type { ILine, IQuadraticBezierCurve, ICubicBezierCurve } from '@/core/font/types'

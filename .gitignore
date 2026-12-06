@@ -52,3 +52,23 @@ works
 AGENTS.md
 # 本地营销工具（含本机私有路径，不随开源仓库发布）
 tests/marketing
+
+dist-web
+
+# 含本机/官网路径的本地脚本（不随开源仓库发布）
+scripts/generate-new-project-file.ts
+scripts/batch-hand-drawn-template-v2.test.mts
+scripts/sync-demo-to-site.mjs
+tests/unit/glyphDragger/bendCornerSmoothness.test.ts
+tests/unit/glyphDragger/bendReentryProbe.test.ts
+tests/unit/glyphDragger/bendReentryDistortion.test.ts
+tests/unit/glyphDragger/weight100Uniformity.test.ts
+
+# 覆盖率产物（HTML/JSON 内含本机绝对路径）
+coverage
+
+# wasm 构建产物（内含编译机绝对路径）
+public/overlap_wasm_bg.wasm
+
+# 含官网工程路径的本地脚本
+scripts/serve-gzip-preview.mjs

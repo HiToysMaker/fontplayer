@@ -8,6 +8,7 @@
  */
 
 import { unicodeToCode } from '@/utils/unicode'
+import { assetUrl } from '@/utils/assetUrl'
 
 export interface DictionaryEntry {
   pinyin?: string[]
@@ -16,7 +17,7 @@ export interface DictionaryEntry {
 
 export type DictionaryIndex = Record<string, DictionaryEntry>
 
-const DATA_URL = '/data/dictionary/dictionary_zh.min.json'
+const DATA_URL = assetUrl('/data/dictionary/dictionary_zh.min.json')
 
 let loadPromise: Promise<DictionaryIndex | null> | null = null
 

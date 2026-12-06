@@ -9,6 +9,10 @@ import CardAppEditorPage from '../ui/views/applications/CardAppEditorPage.vue'
 import LogoAppEditorPage from '../ui/views/applications/LogoAppEditorPage.vue'
 import AvatarAppEditorPage from '../ui/views/applications/AvatarAppEditorPage.vue'
 
+// 单包 SPA：欢迎页与主界面打包在同一个 bundle 中。
+// 曾在低带宽（3G/4G）实测：路由/入口懒加载会把等待时间转移到「点击后」，
+// 用户点击新建工程/确定时出现数秒卡顿并造成重复创建，体验更差。
+// 改为一次下载全部代码（服务器预压缩 gzip/brotli 后约 1.3MB），操作零等待。
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [

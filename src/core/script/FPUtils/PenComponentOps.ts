@@ -1,5 +1,5 @@
 import { PenComponent } from "../PenComponent";
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import { genUUID } from '@/utils/uuid'
 import type { IContour } from '@/core/font/types'
 import { PathType } from '@/core/font/types'

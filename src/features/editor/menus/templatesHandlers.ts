@@ -11,6 +11,27 @@ import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { PictureImportPipelineService } from '@/features/editor/services/PictureImportPipelineService'
 import { indentScriptBody } from '@/features/programming/glyphProgrammingUtils'
+import { i18n } from '@/i18n'
+import { withWebBusy } from '@/features/editor/services/webBusy'
+
+// 模板导入进程级互斥：web 慢网络下导入需要数秒，加载期间重复点击菜单会并行执行
+// 同一导入，产生重复数据。导入进行中后续点击直接忽略（桌面端本地加载瞬间完成，无感知）
+let templateImportRunning = false
+
+/** 是否有模板导入正在进行（供外层菜单在调用前判断本次调用是否会被忽略，避免误弹成功提示） */
+export function isTemplateImportRunning(): boolean {
+  return templateImportRunning
+}
+async function runTemplateImport(fn: () => Promise<void>): Promise<void> {
+  if (templateImportRunning) return
+  templateImportRunning = true
+  try {
+    await fn()
+  } finally {
+    templateImportRunning = false
+  }
+}
+import { assetUrl } from '@/utils/assetUrl'
 import { strokeFnMap } from '@/templates/strokeFnMap'
 import { ParameterType, EditStatus } from '@/core/types'
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
@@ -30,12 +51,11 @@ import { paramsFromStroke, buildShiYanStrokeParameters } from '@/templates/priva
 import { applyRestrictRuleMinMaxToGlyph } from '@/templates/config/restrict'
 import { ensureStrokeParamCompatibility } from '@/features/strokeStyleReplace'
 
-const TEMPLATES_BASE = ''
-
 function getScriptUrl(path: string): string {
   // 追加时间戳戳穿 HTTP 缓存：WKWebView 对 no-cache 的遵从不可靠，
   // 曾导致「改了脚本但模板导入仍是旧内容」的随机缓存问题
-  const url = TEMPLATES_BASE ? `${TEMPLATES_BASE}${path}` : path
+  // assetUrl：web 子路径部署（如 /online-demo/）时自动带 base 前缀
+  const url = assetUrl(path)
   return `${url}${url.includes('?') ? '&' : '?'}v=${Date.now()}`
 }
 
@@ -174,7 +194,9 @@ function addKaiLiExtraParams(parameters: IParameter[], 字重Default: number) {
   if (字重) 字重.value = 字重Default
 }
 
-export async function importTemplate2(): Promise<void> {
+export async function importTemplate2(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -201,9 +223,13 @@ export async function importTemplate2(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test2')))
 }
 
-export async function importTemplate3(): Promise<void> {
+export async function importTemplate3(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -284,9 +310,13 @@ export async function importTemplate3(): Promise<void> {
 
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test3')))
 }
 
-export async function importTemplate5(): Promise<void> {
+export async function importTemplate5(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -327,9 +357,13 @@ export async function importTemplate5(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test5')))
 }
 
-export async function importTemplate6(): Promise<void> {
+export async function importTemplate6(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -356,9 +390,13 @@ export async function importTemplate6(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test6')))
 }
 
-export async function importTemplate7(): Promise<void> {
+export async function importTemplate7(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -385,9 +423,13 @@ export async function importTemplate7(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test7')))
 }
 
-export async function importTemplate8(): Promise<void> {
+export async function importTemplate8(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -414,6 +456,8 @@ export async function importTemplate8(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test8')))
 }
 
 export function buildLetterOrDigitParams(
@@ -457,7 +501,9 @@ export function buildLetterOrDigitParams(
   return parameters
 }
 
-export async function importTemplateDigits(): Promise<void> {
+export async function importTemplateDigits(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -481,9 +527,13 @@ export async function importTemplateDigits(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.GlyphList)
+
+  }, i18n.global.t('menus.templates.digits')))
 }
 
-export async function importTemplateLetters(): Promise<void> {
+export async function importTemplateLetters(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -523,9 +573,13 @@ export async function importTemplateLetters(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.GlyphList)
+
+  }, i18n.global.t('menus.templates.letters')))
 }
 
-export async function importTemplateSymbols(): Promise<void> {
+export async function importTemplateSymbols(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -571,9 +625,13 @@ export async function importTemplateSymbols(): Promise<void> {
   }
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.GlyphList)
+
+  }, i18n.global.t('menus.templates.symbols')))
 }
 
-export async function importTemplateTest(): Promise<void> {
+export async function importTemplateTest(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -706,9 +764,13 @@ export async function importTemplateTest(): Promise<void> {
 
   projectStore.markFileUnsaved(file.uuid)
   editorStore.setEditStatus(EditStatus.StrokeGlyphList)
+
+  }, i18n.global.t('menus.templates.test')))
 }
 
-export async function importTemplateIcons(): Promise<void> {
+export async function importTemplateIcons(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -921,6 +983,8 @@ export async function importTemplateIcons(): Promise<void> {
   } else {
     editorStore.setEditStatus(EditStatus.CompGlyphList)
   }
+
+  }, i18n.global.t('menus.templates.icons')))
 }
 
 /**
@@ -967,7 +1031,9 @@ export function rebuildSkeletonBindForImportedGlyph(g: ICustomGlyph): void {
  * v7 打包的全部手绘笔画字形 (含样式变量/骨架绑定/字重100/字玩风格 tag)。
  * 同名笔画先移除再写入 (幂等重导)。
  */
-export async function importTemplateHandDrawn(): Promise<void> {
+export async function importTemplateHandDrawn(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
   const projectStore = useProjectStore()
   const editorStore = useEditorStore()
   const file = projectStore.selectedFile
@@ -1014,6 +1080,8 @@ export async function importTemplateHandDrawn(): Promise<void> {
     projectStore.loadingTotal = 0
     projectStore.loadingProgress = 0
   }
+
+  }, i18n.global.t('menus.templates.hand_drawn')))
 }
 
 export const templateHandlers: Record<string, () => Promise<void>> = {

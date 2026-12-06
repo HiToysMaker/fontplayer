@@ -11,7 +11,7 @@
  *   调用 contourDilate(contours, -distance) 向内偏移。
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import { PathType, type IContour, type IContours } from '../font/types'
 
 // ---------- 内部：IContour ↔ Paper.js Path ----------

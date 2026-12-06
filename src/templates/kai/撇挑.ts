@@ -4,77 +4,10 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 // 撇挑的骨架转骨骼函数
-export const skeletonToBones_pie_tiao = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { pie_start, pie_end, pie_bend, tiao_start, tiao_end, tiao_bend } = skeleton;
-  
-  // 撇的部分 - 贝塞尔曲线段
-  const pieSegments = maxSegment;
-  for (let i = 0; i < pieSegments; i++) {
-    const t1 = i / pieSegments;
-    const t2 = (i + 1) / pieSegments;
-    
-    const p1 = quadraticBezierPoint(pie_start, pie_bend, pie_end, t1);
-    const p2 = quadraticBezierPoint(pie_start, pie_bend, pie_end, t2);
-    
-    const bone: any = {
-      id: `pie_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i > 0) {
-      bone.parent = `pie_segment_${i - 1}`;
-      bones[i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  // 挑的部分 - 贝塞尔曲线段
-  const tiaoSegments = maxSegment;
-  for (let i = 0; i < tiaoSegments; i++) {
-    const t1 = i / tiaoSegments;
-    const t2 = (i + 1) / tiaoSegments;
-    
-    const p1 = quadraticBezierPoint(tiao_start, tiao_bend, tiao_end, t1);
-    const p2 = quadraticBezierPoint(tiao_start, tiao_bend, tiao_end, t2);
-    
-    const bone: any = {
-      id: `tiao_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i === 0) {
-      // 第一个挑段连接到最后一个撇段
-      bone.parent = `pie_segment_${pieSegments - 1}`;
-      bones[pieSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `tiao_segment_${i - 1}`;
-      bones[pieSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {
@@ -89,7 +22,6 @@ const quadraticBezierPoint = (p0: any, p1: any, p2: any, t: number) => {
   const y = (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * p1.y + t ** 2 * p2.y;
   return { x, y };
 };
-
 
 
 const instanceBasicGlyph_pie_tiao = (plainGlyph: ICustomGlyph, glyphInstance?: CustomGlyph) => {

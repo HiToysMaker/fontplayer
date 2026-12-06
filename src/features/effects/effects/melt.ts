@@ -3,7 +3,7 @@
  * 字形像受热融化一样向下流淌，底部出现垂滴
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IComponent } from '@/core/types'
 import { PathType } from '@/core/font/types'
 import { contourUnite, paperPathToContour } from '@/core/utils/contourDilate'

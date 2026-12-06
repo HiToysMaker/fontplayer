@@ -31,6 +31,7 @@ import {
   standardTransformStrokes,
 } from '@/features/advancedEdit/scripts/utils'
 import { genUUID } from '@/utils/uuid'
+import { assetUrl } from '@/utils/assetUrl'
 
 /** 与 processing.CharacterDecompositionRow 一致（避免与 processing 循环依赖） */
 interface DictionaryRowForReplace {
@@ -119,7 +120,7 @@ export async function mergeProjectStrokeGlyphsWithTemplatePack(
 
 async function ensureComponentsListJson(): Promise<unknown[]> {
   if (cachedComponentsList) return cachedComponentsList
-  const res = await fetch('/data/components_list_draft_v5_temp.json')
+  const res = await fetch(assetUrl('/data/components_list_draft_v5_temp.json'))
   if (!res.ok) throw new Error(`[replaceTemplateComponents] components_list fetch ${res.status}`)
   cachedComponentsList = (await res.json()) as unknown[]
   return cachedComponentsList
@@ -127,7 +128,7 @@ async function ensureComponentsListJson(): Promise<unknown[]> {
 
 async function ensureTemplateCharacterPack(): Promise<ICharacterFileLite[]> {
   if (cachedTemplatePack) return cachedTemplatePack.targetCharactersJson
-  const res = await fetch('/data/字玩标准黑体_组件_v3.json')
+  const res = await fetch(assetUrl('/data/字玩标准黑体_组件_v3.json'))
   if (!res.ok) throw new Error(`[replaceTemplateComponents] template JSON fetch ${res.status}`)
   const json = (await res.json()) as {
     file?: { characterList?: unknown[] }

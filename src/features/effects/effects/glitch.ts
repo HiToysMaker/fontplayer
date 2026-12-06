@@ -3,7 +3,7 @@
  * 用 Paper.js intersect 将轮廓按水平 band 矩形裁剪 → 位移 → 布尔合并
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IComponent, IContour } from '@/core/types'
 import { penComponentsToContours, contourToPolyline, getBounds, contoursToPenComponents } from '../utils/contourOps'
 import { createPRNG } from '../utils/noise'

@@ -27,7 +27,11 @@
     "test:renderer": "vitest tests/unit/renderer",
     "test:script": "vitest tests/unit/script",
     "test:integration": "vitest tests/integration",
-    "test:fontManager": "vitest run tests/unit/fontManager tests/integration/fontManager"
+    "test:fontManager": "vitest run tests/unit/fontManager tests/integration/fontManager",
+    "web:prepare": "node scripts/prepare-web-deploy.mjs",
+    "build:web": "WEB_BASE=/online-demo/ npm run build && npm run web:prepare",
+    "web:sync": "node scripts/sync-demo-to-site.mjs",
+    "web:deploy": "npm run build:web && npm run web:sync"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.2",

@@ -8,6 +8,7 @@ import { characterDataManager } from '@/core/storage/CharacterDataManager'
 import { useDecompositionDataStore } from '@/stores/decompositionData'
 import { DECOMPOSITION_CHARACTER_LIST_IDB_KEY } from '@/features/decomposition/constants'
 import { buildStrokeUuidGroupsFromOrderedComponents } from '@/features/decomposition/utils'
+import { assetUrl } from '@/utils/assetUrl'
 
 export interface CharacterDecompositionRow {
   character: string
@@ -54,7 +55,7 @@ export async function loadDecompositionData(): Promise<void> {
       }
       if (import.meta.env.DEV) { console.log('[decomposition] loadDecompositionData: IDB 无缓存，尝试 fetch /data/character_list_final_v2.json ...') }
 
-      const res = await fetch('/data/character_list_final_v2.json')
+      const res = await fetch(assetUrl('/data/character_list_final_v2.json'))
       if (!res.ok) {
         throw new Error(`[decomposition] fetch failed: ${res.status}`)
       }

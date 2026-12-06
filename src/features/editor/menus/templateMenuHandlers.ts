@@ -1,4 +1,5 @@
 import type { MenuHandlerContext, MenuHandlersMap } from './menuHandlerTypes'
+import { isTemplateImportRunning } from './templatesHandlers'
 
 export function createTemplateMenuHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
   const { projectStore, templateHandlers, message, t } = ctx
@@ -13,9 +14,13 @@ export function createTemplateMenuHandlers(ctx: MenuHandlerContext): MenuHandler
       message.warning(t('panels.editorSidebar.openProjectFirst') || '请先新建或打开工程')
       return
     }
+    // 若已有导入在进行，本次调用会被单飞守卫忽略：不弹成功提示
+    const ignored = isTemplateImportRunning()
     try {
       await handler()
-      message.success(t('panels.editorSidebar.templateImportSuccess') || '模板导入成功')
+      if (!ignored) {
+        message.success(t('panels.editorSidebar.templateImportSuccess') || '模板导入成功')
+      }
     } catch (err) {
       console.error('Template import failed:', err)
       message.error((err as Error).message || '模板导入失败')

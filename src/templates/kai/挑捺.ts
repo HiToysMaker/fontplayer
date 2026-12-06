@@ -4,85 +4,10 @@ import { ICustomGlyph } from "@/core/types";
 import { refline, range } from "@/utils/glyph";
 import { FP } from "@/core/script/FPUtils";
 import { applySkeletonTransformation, glyphSkeletonBind } from "@/features/glyphSkeletonBind";
-import { updateSkeletonTransformation } from "@/templates/kai/strokeFnMap";
+import { updateSkeletonTransformation } from "@/templates/kai/skeletonTransformation";
 import { minSegment, maxSegment } from "./constants";
 // 挑捺的骨架转骨骼函数
-export const skeletonToBones_tiao_na = (skeleton: any): any[] => {
-  const bones: any[] = [];
-  const { tiao_start, tiao_end, na_start, na_end, na_bend } = skeleton;
-  
-  // 挑的部分 - 直线段
-  const tiaoLength = Math.sqrt((tiao_end.x - tiao_start.x) ** 2 + (tiao_end.y - tiao_start.y) ** 2);
-  const tiaoSegments = maxSegment;
-  
-  for (let i = 0; i < tiaoSegments; i++) {
-    const t1 = i / tiaoSegments;
-    const t2 = (i + 1) / tiaoSegments;
-    
-    const p1 = {
-      x: tiao_start.x + (tiao_end.x - tiao_start.x) * t1,
-      y: tiao_start.y + (tiao_end.y - tiao_start.y) * t1
-    };
-    const p2 = {
-      x: tiao_start.x + (tiao_end.x - tiao_start.x) * t2,
-      y: tiao_start.y + (tiao_end.y - tiao_start.y) * t2
-    };
-    
-    const bone: any = {
-      id: `tiao_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i > 0) {
-      bone.parent = `tiao_segment_${i - 1}`;
-      bones[i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  // 捺的部分 - 贝塞尔曲线段
-  const naSegments = maxSegment;
-  for (let i = 0; i < naSegments; i++) {
-    const t1 = i / naSegments;
-    const t2 = (i + 1) / naSegments;
-    
-    const p1 = quadraticBezierPoint(na_start, na_bend, na_end, t1);
-    const p2 = quadraticBezierPoint(na_start, na_bend, na_end, t2);
-    
-    const bone: any = {
-      id: `na_segment_${i}`,
-      start: p1,
-      end: p2,
-      length: Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2),
-      uAxis: normalize({ x: p2.x - p1.x, y: p2.y - p1.y }),
-      vAxis: normalize({ x: -(p2.y - p1.y), y: p2.x - p1.x }),
-      children: [],
-      bindMatrix: createIdentityMatrix(),
-      currentMatrix: createIdentityMatrix()
-    };
-    
-    if (i === 0) {
-      // 第一个捺段连接到最后一个挑段
-      bone.parent = `tiao_segment_${tiaoSegments - 1}`;
-      bones[tiaoSegments - 1].children.push(bone.id);
-    } else {
-      bone.parent = `na_segment_${i - 1}`;
-      bones[tiaoSegments + i - 1].children.push(bone.id);
-    }
-    
-    bones.push(bone);
-  }
-  
-  return bones;
-};
+;
 
 // 辅助函数
 const normalize = (vector: { x: number; y: number }) => {
@@ -97,7 +22,6 @@ const quadraticBezierPoint = (p0: any, p1: any, p2: any, t: number) => {
   const y = (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * p1.y + t ** 2 * p2.y;
   return { x, y };
 };
-
 
 
 const instanceBasicGlyph_tiao_na = (plainGlyph: ICustomGlyph, glyphInstance?: CustomGlyph) => {

@@ -6,6 +6,7 @@
 import type { IFile, IFontSettings } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { useProjectStore } from '@/stores/project'
+import { acquireProjectCreation, releaseProjectCreation } from './projectCreationLock'
 import { loadDecompositionData } from '@/features/decomposition/processing'
 import { getSafeEnName } from '@/fontManager/utils'
 import { createDefaultManufacturerEntries } from '@/ui/dialogs/fontSettings/types'
@@ -90,6 +91,19 @@ export class ProjectCreator {
    * @returns 创建的工程文件
    */
   async createProject(config: ProjectConfig): Promise<IFile> {
+    // 0. 进程级互斥：慢网络下重复点击「新建工程」会并行创建多个工程，
+    //    违反「同时仅允许一个工程」的限制（见 projectCreationLock.ts）
+    if (!acquireProjectCreation()) {
+      throw new Error('工程创建中，请稍候')
+    }
+    try {
+      return await this.createProjectInner(config)
+    } finally {
+      releaseProjectCreation()
+    }
+  }
+
+  private async createProjectInner(config: ProjectConfig): Promise<IFile> {
     // 1. 验证配置
     this.validateConfig(config)
 
@@ -124,11 +138,11 @@ export class ProjectCreator {
       throw new Error('Failed to add project to store')
     }
 
-    try {
-      await loadDecompositionData()
-    } catch (e) {
+    // 预热不阻塞创建：decomposition 数据体积大（数 MB），慢网络下 await 会让
+    // 「新建工程」对话框点确定后卡数秒；后台预热即可，真正使用时会自行等待
+    loadDecompositionData().catch((e) => {
       console.error('[decomposition] createProject prewarm failed', e)
-    }
+    })
 
     // 4. 选择新创建的工程
     projectStore.selectFile(project.uuid)

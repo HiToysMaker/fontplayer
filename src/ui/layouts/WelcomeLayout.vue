@@ -1,5 +1,7 @@
 <template>
   <div class="welcome">
+    <!-- 网页版功能提示：常驻欢迎页顶部，桌面端不显示（组件内部按 isTauri 隐藏） -->
+    <WebNoticeBanner class="welcome-notice" />
     <div class="main-panel">
       <div class="items-wrapper">
         <div class="item new-project-item" data-testid="new-project-button" @click="handleNewProject" @pointerup="handleNewProject">
@@ -66,18 +68,21 @@ import { ref, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useMessage, useDialog } from 'naive-ui'
-import { fileHandler } from '@/features/editor/menus/FileHandler'
-import NewProjectDialog from '@/ui/dialogs/NewProjectDialog.vue'
 import { createDebouncedHandler } from '@/utils/debounce-click'
+import { isTauri } from '@/utils/env'
+import { isProjectCreating } from '@/features/editor/services/projectCreationLock'
+import WebNoticeBanner from '@/ui/components/WebNoticeBanner.vue'
+import NewProjectDialog from '@/ui/dialogs/NewProjectDialog.vue'
+import { fileHandler } from '@/features/editor/menus/FileHandler'
 import { useProjectStore } from '@/stores/project'
 import { useEditorStore } from '@/stores/editor'
 import { useCharacterStore } from '@/stores/character'
 import { runFontLibraryImportPicker } from '@/features/editor/services/FontLibraryImportService'
-import { isTauri } from '@/utils/env'
 import { importBundledDefaultTemplate } from '@/features/editor/services/DefaultTemplateImportService'
 import { hasRestorableSession } from '@/features/sessionSnapshot/SessionSnapshotService'
 import { restoreLastSession } from '@/features/sessionSnapshot/restoreSession'
 
+// 单包 SPA：全部静态导入（低带宽下把等待集中在首屏一次，点击零等待，见 router 注释）
 const { t } = useI18n()
 const message = useMessage()
 const dialog = useDialog()
@@ -112,6 +117,8 @@ const _handleRestoreSession = async () => {
 const handleRestoreSession = createDebouncedHandler(_handleRestoreSession, 'WelcomeLayout.restoreSession')
 
 const _handleNewProject = () => {
+  // 进程锁占用（正在创建工程）或对话框已打开：直接忽略，防止重复点击并行创建多个工程
+  if (isProjectCreating() || showNewProjectDialog.value) return
   showNewProjectDialog.value = true
 }
 
@@ -257,6 +264,15 @@ const handleProjectCreated = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* 网页版提示条：贴顶不参与居中布局 */
+.welcome .welcome-notice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
 }
 
 /* 会话恢复入口：页面最底部居中的灰色小字，不影响主布局 */

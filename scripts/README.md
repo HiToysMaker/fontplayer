@@ -16,7 +16,7 @@ npm run migrate-project [原文件路径] [输出文件路径(可选)]
 
 示例：
 ```bash
-npm run migrate-project /Users/xuepei/Documents/projects/fontplayer/public/data/字玩标准黑体_12_28.json
+npm run migrate-project <本机工程数据文件路径>.json
 ```
 
 ### 方法2：在浏览器中运行

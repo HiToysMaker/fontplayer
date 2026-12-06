@@ -3,7 +3,7 @@
  * 模拟墨水在纸上渗透：轻微膨胀 + 边缘噪声扰动 + 随机溅洒墨点
  */
 
-import paper from 'paper'
+import { paper } from '@/core/utils/paperGlobal'
 import type { IComponent } from '@/core/types'
 import { PathType } from '@/core/font/types'
 import { contourDilate, contourUnite, contourToPaperPath, paperPathToContour } from '@/core/utils/contourDilate'

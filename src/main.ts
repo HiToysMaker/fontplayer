@@ -86,6 +86,7 @@ import {
 } from '@fortawesome/free-regular-svg-icons'
 
 import localForage from 'localforage'
+import { isTauri, isMobileBrowser } from '@/utils/env'
 
 // 配置 localForage
 localForage.config({
@@ -112,7 +113,6 @@ declare global {
   }
 }
 
-import { startMemCensus } from '@/features/memCensus'
 
 /**
  * 控制台输出治理:
@@ -324,6 +324,20 @@ document.addEventListener('keydown', async (e) => {
 // 此时若 hash 在 #/editor 且 store 为空，先从 IndexedDB 快照恢复会话再挂载，
 // 避免空 store 白屏闪烁。恢复失败静默进入正常流程。
 void (async () => {
+  // 网页版仅支持桌面端：手机/平板直接访问演示地址时显示提示，不挂载应用
+  if (!isTauri() && isMobileBrowser()) {
+    const appEl = document.getElementById('app')
+    if (appEl) {
+      appEl.innerHTML =
+        '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background-color:#14161e;padding:24px;">' +
+        '<div style="max-width:340px;width:100%;text-align:center;background-color:#1b1e28;border:1px solid #3b4154;border-radius:16px;padding:28px 24px;">' +
+        '<div style="font-size:17px;font-weight:700;color:#eef1f7;margin-bottom:12px;">请在电脑上体验</div>' +
+        '<div style="font-size:14px;color:#aab1c2;line-height:1.7;margin-bottom:8px;">字玩在线体验为桌面端设计，暂不支持手机访问。请使用电脑浏览器打开本页面。</div>' +
+        '</div></div>'
+    }
+    return
+  }
+
   if (location.hash.startsWith('#/editor')) {
     try {
       const { restoreLastSession } = await import('@/features/sessionSnapshot/restoreSession')
@@ -334,8 +348,12 @@ void (async () => {
   }
   app.mount('#app')
 
-  // DEV-only 内存普查: 每 5 分钟记录缓存池/工程数据体积, 定位长时间运行后的内存残留
-  startMemCensus()
+  // DEV-only 内存普查: 每 5 分钟记录缓存池/工程数据体积, 定位长时间运行后的内存残留。
+  // 动态加载：memCensus 会拉入 CanvasManager/工程 store 等编辑核心依赖，
+  // 静态导入会把它们带进 web 欢迎页首屏 chunk（渐进加载）
+  if (import.meta.env.DEV) {
+    void import('@/features/memCensus').then(({ startMemCensus }) => startMemCensus())
+  }
 
   // 空闲时预热读音释义数据（gzip 154KB，不阻塞启动）
   if (typeof (window as any).requestIdleCallback === 'function') {

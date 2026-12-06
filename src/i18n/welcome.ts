@@ -32,6 +32,9 @@ const welcome = {
 			title: '玩一玩字玩',
 			description: '通过参数化快速创建一个迷你字库',
 		},
+		webNoticeTitle: '网页版功能提示',
+		webNoticeBody: '您正在使用字玩网页版。为保持轻量流畅，网页版仅开放基础编辑能力，部分功能（如导入完整模板工程、工程文件本地保存等）需要桌面版支持。推荐下载桌面版，完整体验全部功能。',
+		loading: '加载中…',
 	},
 	en: {
 		new: {
@@ -66,6 +69,9 @@ const welcome = {
 			title: 'Playground',
 			description: 'Quickly create a mini font library through parameterization',
 		},
+		webNoticeTitle: 'Web Version Notice',
+		webNoticeBody: 'You are using the web version of FontPlayer. To keep it lightweight and fast, only core editing is available here — some features (such as importing the full template project and saving project files locally) require the desktop app. We recommend downloading the desktop version for the full experience.',
+		loading: 'Loading…',
 	},
 }
 
