@@ -513,6 +513,10 @@ const handleForceCharacterListRefresh = async () => {
     visibleItems.value = reloaded
   }
 
+  // 按当前 characterList 重新切片：列表可能新增/删除了字符（如 AI 生成字符追加在末尾），
+  // 可见范围不变时仅重载已有项会漏掉新字符（大列表下必须切 tab 才会显示的根因）
+  await updateVisibleItems()
+
   scheduleRender()
   // 批量操作常在 finally 里才将 projectStore.loading 置 false；若本回调触发时仍为 true，
   // scheduleRender 会直接 return。下一帧再调度一次，避免前几项预览一直空白。

@@ -241,7 +241,9 @@ async function _generateCharGlyphs(options: CharGenOptions): Promise<CharGenResu
 
   // 先 IndexedDB 后 characterList (与 AddCharacterDialog 顺序一致)
   await characterDataManager.storeCharacters(file.uuid, newRecords)
-  file.characterList.push(...newMetas)
+  // 替换数组引用（而非原地 push）：字符列表 computed 按引用变化响应，
+  // 原地 push 不会触发虚拟列表刷新（列表要切 tab 再切回才显示新字符）
+  file.characterList = [...file.characterList, ...newMetas]
   projectStore.markFileUnsaved(file.uuid)
   if (editorStore.editStatus !== EditStatus.CharacterList) {
     editorStore.setEditStatus(EditStatus.CharacterList)

@@ -971,7 +971,8 @@ export async function importTemplateIcons(): Promise<void>{
       )
     }
 
-    file.characterList.push(metadata)
+    // 替换数组引用：字符列表 computed 按引用变化响应（原地 push 不会触发列表刷新）
+    file.characterList = [...file.characterList, metadata]
     file.iconsCount = (file.iconsCount || 0) + 1
   }
 
