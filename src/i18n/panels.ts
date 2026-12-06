@@ -348,6 +348,12 @@ const panels = {
 				movePoint: 'Shift + 方向键：移动当前点（未选控制点时移动锚点，选中控制点时移动控制点）',
 				dragPoint: '鼠标拖拽：移动锚点/控制点',
 			},
+			glyphSnapHint: {
+				label: '笔画拖拽提示',
+				title: '笔画组件拖拽功能',
+				snap: '自动吸附：拖拽笔画组件时，自动对齐其他笔画关键点形成的参考线',
+				cancelSnap: '临时取消吸附：拖动时按住 Ctrl（Windows）或 ⌘（Mac）',
+			},
 		},
 		filesBar: {
 			advancedEdit: '高级编辑',
@@ -845,6 +851,12 @@ const panels = {
 				cycleControl: '↑/↓ Arrow keys: switch control point selection (left control → none → right control)',
 				movePoint: 'Shift + Arrow keys: move current point (anchor when no control selected, control point when selected)',
 				dragPoint: 'Mouse drag: move anchor / control points',
+			},
+			glyphSnapHint: {
+				label: 'Stroke Drag Tips',
+				title: 'Stroke Component Drag Features',
+				snap: "Auto snap: while dragging a stroke component, it automatically aligns to guide lines formed by other strokes' key points",
+				cancelSnap: 'Temporarily disable snap: hold Ctrl (Windows) or ⌘ (Mac) while dragging',
 			},
 		},
 		filesBar: {

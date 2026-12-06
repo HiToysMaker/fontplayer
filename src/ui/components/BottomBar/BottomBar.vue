@@ -23,6 +23,24 @@
           </div>
         </n-popover>
       </div>
+      <!-- 笔画组件（脚本组件）拖拽吸附提示：字符编辑中选中字形组件时显示 -->
+      <div v-if="showGlyphSnapHint" class="pen-edit-hint">
+        <n-popover trigger="hover" placement="top" :show-arrow="true">
+          <template #trigger>
+            <span class="pen-edit-hint-trigger">
+              <font-awesome-icon :icon="['fas', 'circle-question']" class="pen-edit-hint-icon" />
+              <span class="pen-edit-hint-label">{{ t('panels.bottomBar.glyphSnapHint.label') }}</span>
+            </span>
+          </template>
+          <div class="pen-edit-hint-pop">
+            <div class="pen-edit-hint-title">{{ t('panels.bottomBar.glyphSnapHint.title') }}</div>
+            <ul class="pen-edit-hint-list">
+              <li>{{ t('panels.bottomBar.glyphSnapHint.snap') }}</li>
+              <li>{{ t('panels.bottomBar.glyphSnapHint.cancelSnap') }}</li>
+            </ul>
+          </div>
+        </n-popover>
+      </div>
       <span class="tools-wrapper">
         <!-- <span class="translate-wrapper">
           <div v-if="tool === 'translateMover'" class="translate-input-wrapper">
@@ -101,11 +119,23 @@
 <script setup lang="ts">
 import { NInput, NButton, NInputNumber, NPopover } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
+import { computed } from 'vue'
 import { useBottomBar } from './composables/useBottomBar'
 import { EditStatus } from '@/core/types'
 import { penPathEditingActive } from '@/features/tools/penEditStatus'
+import { useCharacterStore } from '@/stores/character'
 
 const { t } = useI18n()
+
+const characterStore = useCharacterStore()
+
+// 字符编辑中选中字形（脚本）组件时，在底部栏左侧展示拖拽吸附提示
+const showGlyphSnapHint = computed(() => {
+  if (editStatus.value !== EditStatus.Edit) return false
+  if (penPathEditingActive.value) return false
+  const selected = characterStore.selectedComponents
+  return selected.some((c) => c.type === 'glyph')
+})
 
 const {
   editStatus,
