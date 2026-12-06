@@ -21,7 +21,7 @@ import { genUUID } from '@/utils/uuid'
 import { isTauri } from '@/utils/env'
 import { emit, listen } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { defaultCharacterScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback } from '@/features/programming/glyphProgrammingUtils'
+import { defaultCharacterScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback, normalizeFlatScriptIndent } from '@/features/programming/glyphProgrammingUtils'
 import { basicSetup, EditorView } from 'codemirror'
 import { indentUnit } from '@codemirror/language'
 import { javascript } from '@codemirror/lang-javascript'
@@ -99,7 +99,7 @@ function applyInitPayload(payload: {
   window.__script = payload.__script
   constants.value = payload.__constants || []
   parameters.value = payload.__parameters || []
-  script.value = payload.__script ?? ''
+  script.value = normalizeFlatScriptIndent(payload.__script ?? '')
   constants.value.forEach((c) => { editMap.value[c.uuid] = false })
   parameters.value.forEach((p) => { editMap.value[p.uuid] = false })
   mountEditor()
@@ -133,7 +133,7 @@ onMounted(async () => {
     const op = window.opener as Window & typeof window
     constants.value = op.__constants ? [...op.__constants] : []
     parameters.value = op.__parameters ? [...op.__parameters] : []
-    script.value = op.__script ?? ''
+    script.value = normalizeFlatScriptIndent(op.__script ?? '')
     window.__uuid = op.__uuid
     window.__constants = constants.value
     window.__parameters = parameters.value

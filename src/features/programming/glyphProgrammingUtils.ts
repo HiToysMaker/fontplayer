@@ -104,6 +104,27 @@ export function indentScriptBody(body: string): string {
     .join('\n')
 }
 
+/**
+ * 修正「扁平缺陷」脚本的缩进（历史数据兼容）：
+ * 旧版模板菜单导入把正文直接内插，只有正文第一行带 tab、后续行全部顶格。
+ * 检测该模式（函数头 + tab 首行 + 后续内容行全部顶格）后，用 indentScriptBody
+ * 统一重缩进——只改变行首空白，不触碰代码内容；正常缩进的脚本原样返回。
+ * 脚本编辑器加载时调用，用户一旦编辑并保存，缩进即固化回工程数据。
+ */
+export function normalizeFlatScriptIndent(script: string): string {
+  // 贪婪匹配：正文可能含对象字面量（其闭合 } 也在行首），必须取到函数最后的 \n}
+  const m = /^(function\s+script_\w+\s*\((?:glyph|character),\s*constants,\s*FP\)\s*\{\n)(\t[^\n]*\n)([\s\S]*)\n\}(\s*)$/.exec(script)
+  if (!m) return script
+  const restLines = m[3].split('\n')
+  const contentLines = restLines.filter((l) => l.trim().length > 0)
+  if (contentLines.length === 0) return script
+  // 已正常缩进（正文所有内容行都以 tab 起始）→ 原样返回
+  if (contentLines.every((l) => l.startsWith('\t'))) return script
+  // 扁平缺陷：正文缺基础 tab（嵌套行只剩相对空格缩进），统一重缩进
+  const body = m[2].replace(/^\t/, '') + m[3]
+  return `${m[1]}${indentScriptBody(body)}\n}${m[4]}`
+}
+
 export function defaultGlyphScriptTemplate(uuid: string): string {
   return `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t//Todo something\n}`
 }

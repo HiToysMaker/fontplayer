@@ -26,7 +26,7 @@ import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { writeText, readText } from '@tauri-apps/plugin-clipboard-manager'
-import { defaultGlyphScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback } from '@/features/programming/glyphProgrammingUtils'
+import { defaultGlyphScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback, normalizeFlatScriptIndent } from '@/features/programming/glyphProgrammingUtils'
 
 const { t } = useI18n()
 const dialog = useDialog()
@@ -132,7 +132,7 @@ function applyInitPayload(payload: {
   window.__script = payload.__script
   constants.value = payload.__constants
   parameters.value = payload.__parameters
-  script.value = payload.__script ?? ''
+  script.value = normalizeFlatScriptIndent(payload.__script ?? '')
   constants.value.forEach((c) => {
     editMap.value[c.uuid] = false
   })
@@ -171,7 +171,7 @@ onMounted(async () => {
     const op = window.opener as Window & typeof window
     constants.value = op.__constants ? [...op.__constants] : []
     parameters.value = op.__parameters ? [...op.__parameters] : []
-    script.value = op.__script ?? ''
+    script.value = normalizeFlatScriptIndent(op.__script ?? '')
     window.__uuid = op.__uuid
     window.__constants = constants.value
     window.__parameters = parameters.value

@@ -3,7 +3,7 @@ import { EditorState } from '@codemirror/state'
 import { javascript } from '@codemirror/lang-javascript'
 import { insertNewlineAndIndent } from '@codemirror/commands'
 import { indentUnit, indentOnInput } from '@codemirror/language'
-import { computeNewlineInsert, indentScriptBody } from '@/features/programming/glyphProgrammingUtils'
+import { computeNewlineInsert, indentScriptBody, normalizeFlatScriptIndent } from '@/features/programming/glyphProgrammingUtils'
 
 const EDITOR_EXTENSIONS = [javascript(), indentUnit.of('    '), indentOnInput()]
 
@@ -112,5 +112,29 @@ describe('脚本编辑器回车缩进 - 真实 keymap 命令 vs 兜底逻辑（i
     expect(out).toBe(
       `\tconst ox = 500\n\tconst params = {\n\t  horizontalSpan: glyph.getParam('水平延伸'),\n\t}\n\n\treturn ox`,
     )
+  })
+
+  it('normalizeFlatScriptIndent：扁平字符脚本（旧包裹缺陷）→ 统一重缩进', () => {
+    const flat = `function script_abc (character, constants, FP) {\n\tconst ox = 500\nconst params = {\n  w1: 360,\n}\ncharacter.addGlyphComponent({ glyphName: '耳环' })\n}`
+    const out = normalizeFlatScriptIndent(flat)
+    console.log('[normalize] flat char script =>', show(out))
+    expect(out).toBe(
+      `function script_abc (character, constants, FP) {\n\tconst ox = 500\n\tconst params = {\n\t  w1: 360,\n\t}\n\tcharacter.addGlyphComponent({ glyphName: '耳环' })\n}`,
+    )
+  })
+
+  it('normalizeFlatScriptIndent：正常缩进的脚本原样返回', () => {
+    const ok = `function script_abc (glyph, constants, FP) {\n\tconst ox = 500\n\tconst params = {\n\t  w1: 360,\n\t}\n\treturn ox\n}`
+    expect(normalizeFlatScriptIndent(ok)).toBe(ok)
+  })
+
+  it('normalizeFlatScriptIndent：默认模板脚本原样返回', () => {
+    const tpl = `function script_abc (glyph, constants, FP) {\n\t//Todo something\n}`
+    expect(normalizeFlatScriptIndent(tpl)).toBe(tpl)
+  })
+
+  it('normalizeFlatScriptIndent：非 script_ 函数不处理', () => {
+    const other = `function f() {\n\tconst a = 1\nconst b = 2\n}`
+    expect(normalizeFlatScriptIndent(other)).toBe(other)
   })
 })
