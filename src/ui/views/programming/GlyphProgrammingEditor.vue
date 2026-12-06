@@ -21,11 +21,12 @@ import { genUUID } from '@/utils/uuid'
 import { isTauri } from '@/utils/env'
 import { emit, listen } from '@tauri-apps/api/event'
 import { basicSetup, EditorView } from 'codemirror'
+import { indentUnit } from '@codemirror/language'
 import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { writeText, readText } from '@tauri-apps/plugin-clipboard-manager'
-import { defaultGlyphScriptTemplate } from '@/features/programming/glyphProgrammingUtils'
+import { defaultGlyphScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback } from '@/features/programming/glyphProgrammingUtils'
 
 const { t } = useI18n()
 const dialog = useDialog()
@@ -83,11 +84,10 @@ function mountEditor() {
     extensions: [
       basicSetup,
       javascript(),
+      indentUnit.of('    '),
+      codeEditorTheme(),
       oneDark,
-      EditorView.theme({
-        '&': { height: '100%' },
-        '.cm-scroller': { overflow: 'auto' },
-      }),
+      enterIndentHandler(),
       EditorView.updateListener.of((v) => {
         script.value = v.state.doc.toString()
       }),
@@ -143,6 +143,7 @@ function applyInitPayload(payload: {
 }
 
 onMounted(async () => {
+  document.title = t('programming.windowTitle')
   if (isTauri()) {
     unlistenClose = await getCurrentWindow().onCloseRequested(() => {
       teardownEditor()
@@ -713,7 +714,6 @@ function resetScript() {
   overflow: hidden;
 }
 .right-panel .codes-header {
-  background-color: white;
   height: 40px;
   display: flex;
   align-items: center;
@@ -730,7 +730,6 @@ function resetScript() {
   min-height: 0;
   pointer-events: auto;
   z-index: 10;
-  background-color: #282c34;
   overflow: auto;
   width: 100%;
 }

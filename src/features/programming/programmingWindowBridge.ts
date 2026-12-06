@@ -1,4 +1,5 @@
 import * as R from 'ramda'
+import { i18n } from '@/i18n'
 import { getEnv } from '@/utils/env'
 import { useProjectStore } from '@/stores/project'
 import { useGlyphStore } from '@/stores/glyph'
@@ -288,6 +289,7 @@ export async function openProgrammingWindow(): Promise<void> {
   if (editorStore.editStatus === EditStatus.Edit && characterStore.editingCharacter) {
     const w = new WebviewWindow('character-script', {
       url: `${hashBase}#/character-programming-editor`,
+      title: i18n.global.t('programming.windowTitle'),
       width: 1280,
       height: 800,
       x: (screen.width - 1280) / 2,
@@ -297,6 +299,7 @@ export async function openProgrammingWindow(): Promise<void> {
   } else if (editorStore.editStatus === EditStatus.Glyph && glyphStore.editingGlyph) {
     const w = new WebviewWindow('glyph-script', {
       url: `${hashBase}#/glyph-programming-editor`,
+      title: i18n.global.t('programming.windowTitle'),
       width: 1280,
       height: 800,
       x: (screen.width - 1280) / 2,

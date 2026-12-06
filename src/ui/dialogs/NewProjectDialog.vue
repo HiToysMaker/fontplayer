@@ -52,11 +52,6 @@
           class="form-input-number"
         />
       </n-form-item>
-      <n-form-item :label-width="0" class="use-default-template-form-item">
-        <n-checkbox v-model:checked="formData.useDefaultTemplate">
-          {{ t('dialogs.newProjectDialog.useDefaultTemplate') }}
-        </n-checkbox>
-      </n-form-item>
     </n-form>
     <template #action>
       <div class="dialog-footer">
@@ -69,7 +64,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, nextTick } from 'vue'
-import { NModal, NForm, NFormItem, NInput, NInputNumber, NButton, NCheckbox, FormInst, useMessage, type FormRules } from 'naive-ui'
+import { NModal, NForm, NFormItem, NInput, NInputNumber, NButton, FormInst, useMessage, type FormRules } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { projectCreator } from '@/features/editor/services/ProjectCreator'
 import type { ProjectConfig } from '@/features/editor/services/ProjectCreator'
@@ -200,10 +195,5 @@ const handleCancel = createDebouncedHandler(_handleCancel, 'NewProjectDialog.can
 
 :deep(.form-input-number) {
   width: 100%;
-}
-
-.use-default-template-form-item {
-  margin-bottom: 0;
-  margin-left: 100px;
 }
 </style>

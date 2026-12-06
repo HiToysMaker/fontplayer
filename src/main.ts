@@ -186,6 +186,28 @@ window.addEventListener('unhandledrejection', (event) => {
 
 // 捕获未处理的错误
 window.addEventListener('error', (event) => {
+  const errorMessage =
+    event.error instanceof Error ? event.error.message : String(event.message || event.error || '')
+  // ResizeObserver 单帧回调超限是浏览器内部良性通知（元素尺寸会在下一帧自动修正，
+  // 不影响渲染与功能），忽略以免污染错误日志。
+  // 探针：若代码存在真实回环（尺寸互反馈不收敛），该错误会每帧连续爆发；良性级联
+  // 只在布局事件时偶发一次并收敛。DEV 下按频次打印（前5次全量，之后仅在新一轮爆发时）。
+  if (errorMessage.includes('ResizeObserver loop')) {
+    event.preventDefault()
+    if (import.meta.env.DEV) {
+      const w = window as Window & { __roProbe?: { count: number; lastTs: number } }
+      const p = w.__roProbe ?? { count: 0, lastTs: -1 }
+      const now = performance.now()
+      p.count += 1
+      const delta = p.lastTs < 0 ? -1 : Math.round(now - p.lastTs)
+      if (p.count <= 5 || delta > 500) {
+        console.warn('[probe] ResizeObserver loop #' + p.count + ', ' + delta + 'ms since last')
+      }
+      p.lastTs = now
+      w.__roProbe = p
+    }
+    return true
+  }
   console.error('未处理的错误:', event.error || event.message)
   // 阻止默认行为（页面刷新）
   event.preventDefault()

@@ -21,8 +21,9 @@ import { genUUID } from '@/utils/uuid'
 import { isTauri } from '@/utils/env'
 import { emit, listen } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { defaultCharacterScriptTemplate } from '@/features/programming/glyphProgrammingUtils'
+import { defaultCharacterScriptTemplate, codeEditorTheme, enterIndentHandler, attachEnterKeydownFallback } from '@/features/programming/glyphProgrammingUtils'
 import { basicSetup, EditorView } from 'codemirror'
+import { indentUnit } from '@codemirror/language'
 import { javascript } from '@codemirror/lang-javascript'
 import { oneDark } from '@codemirror/theme-one-dark'
 
@@ -70,7 +71,7 @@ function mountEditor() {
   if (!container || codeEditor) return
   codeEditor = new EditorView({
     doc: script.value || '',
-    extensions: [basicSetup, javascript(), oneDark, EditorView.updateListener.of((v) => {
+    extensions: [basicSetup, javascript(), indentUnit.of('    '), codeEditorTheme(), oneDark, enterIndentHandler(), EditorView.updateListener.of((v) => {
       if (v.docChanged) {
         script.value = v.state.doc.toString()
       }
@@ -105,6 +106,7 @@ function applyInitPayload(payload: {
 }
 
 onMounted(async () => {
+  document.title = t('programming.windowTitle')
   if (isTauri()) {
     unlistenClose = await getCurrentWindow().onCloseRequested(() => {
       void emit('on-webview-close')
@@ -544,7 +546,6 @@ function addRingParam(param: IRingParameter) {
   overflow: hidden;
 }
 .right-panel .codes-header {
-  background-color: white;
   height: 40px;
   display: flex;
   align-items: center;

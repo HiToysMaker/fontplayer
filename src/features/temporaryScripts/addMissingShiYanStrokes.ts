@@ -6,6 +6,7 @@ import type { ICustomGlyph, IParameter } from '@/core/types'
 import { genUUID } from '@/utils/uuid'
 import { strokes } from '@/templates/private/v1/strokes'
 import { buildShiYanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
+import { indentScriptBody } from '@/features/programming/glyphProgrammingUtils'
 
 function createBaseGlyph(name: string, style: string, script: string, parameters: IParameter[]): ICustomGlyph {
   return {
@@ -67,7 +68,7 @@ export async function addMissingShiYanStrokes(
       const uuid = genUUID()
       const parameters = buildShiYanStrokeParameters(stroke)
       const scriptFnName = `script_${uuid.replaceAll('-', '_')}`
-      const script = `function ${scriptFnName}(glyph, constants, FP) {\n\t${strokeScript}\n}`
+      const script = `function ${scriptFnName}(glyph, constants, FP) {\n${indentScriptBody(strokeScript)}\n}`
 
       const glyph = createBaseGlyph(name, '字玩实验黑体', script, parameters)
       glyph.uuid = uuid

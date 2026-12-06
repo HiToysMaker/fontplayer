@@ -12,6 +12,7 @@ import { lowercaseLetters } from '@/templates/lowercase_letters'
 import { digits } from '@/templates/digits'
 import { symbols_en, symbols_zh } from '@/templates/symbols'
 import { createBaseGlyph, buildLetterOrDigitParams } from '@/features/editor/menus/templatesHandlers'
+import { indentScriptBody } from '@/features/programming/glyphProgrammingUtils'
 
 const STYLE_CAPITAL = '字玩大写字母模板'
 const STYLE_LOWERCASE = '字玩小写字母模板'
@@ -97,7 +98,7 @@ async function ensureAsciiGlyphDef(
     )
   }
   // 与 importTemplateSymbols 完全一致：脚本外壳带空格、参数与字形创建流程相同
-  const script = `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${body}\n}`
+  const script = `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(body)}\n}`
   const glyph = createBaseGlyph(def.name, style, script, parameters)
   glyph.uuid = uuid
   glyphs.push(glyph)

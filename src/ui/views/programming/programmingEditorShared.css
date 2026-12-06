@@ -1,5 +1,9 @@
 /**
- * 字形/字符脚本页 — 左侧参数区与顶栏按钮，对齐原工程 Element Plus 视觉（颜色、间距、label 宽度、枚举行与删除图标位置）
+ * 字形/字符脚本页 — 墨蓝工作台设计系统：
+ * 左侧深色参数面板 + 右侧深色代码工作区。
+ * 所有 Naive 控件（输入/选择/步进按钮/按钮/标签页）不在此覆盖，
+ * 统一走全局 main.css + App.vue themeOverrides，与主窗口完全一致。
+ * 本文件只保留：窗口布局、面板底色、以及全局规则未覆盖的自定义元素（名称文本、图标按钮）。
  * 选择器均挂在 .glyph-programming-editor 下，避免污染全局
  */
 
@@ -23,8 +27,8 @@
   min-height: 0;
   align-self: stretch;
   padding: 10px;
-  border-right: 1px solid var(--primary-0);
-  background-color: var(--surface-light);
+  border-right: 1px solid var(--dark-4);
+  background-color: var(--dark-0);
   box-sizing: border-box;
 }
 
@@ -38,34 +42,18 @@
   overflow: hidden;
 }
 
-/* ---------- Tabs（对齐 el-tabs：灰字、激活深蓝+下划线） ---------- */
+/* ---------- Tabs：仅布局与发丝分隔线，颜色走全局主题 ---------- */
 .glyph-programming-editor .prog-tabs .n-tabs-nav {
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--dark-4);
 }
 
 .glyph-programming-editor .prog-tabs .n-tabs-tab {
-  color: var(--light-5);
   font-size: 14px;
   padding: 0 16px;
   height: 40px;
   line-height: 40px;
   border-radius: 0;
   box-sizing: border-box;
-}
-
-.glyph-programming-editor .prog-tabs .n-tabs-tab:hover {
-  color: var(--primary-0);
-}
-
-.glyph-programming-editor .prog-tabs .n-tabs-tab.n-tabs-tab--active {
-  color: var(--primary-0);
-  font-weight: 700;
-}
-
-.glyph-programming-editor .prog-tabs .n-tabs-bar {
-  height: 2px;
-  border-radius: 0;
-  background-color: var(--primary-0) !important;
 }
 
 .glyph-programming-editor .prog-tabs {
@@ -104,7 +92,7 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* ---------- 左侧 n-form：与 el-form horizontal 一致（label 与控件同一行、无校验预留高度） ---------- */
+/* ---------- 左侧 n-form：label 与控件同一行、无校验预留高度 ---------- */
 .glyph-programming-editor .prog-left-form {
   width: 100%;
 }
@@ -113,40 +101,18 @@
   min-height: 0;
 }
 
-/* ---------- 新建常量/参数/枚举选项：浅蓝底+深蓝描边 ---------- */
+/* ---------- 新建常量/参数/枚举选项：默认按钮全局样式（浅蓝灰），仅定宽高 ---------- */
 .glyph-programming-editor .left-panel .add-constant-button,
 .glyph-programming-editor .left-panel .add-parameter-button,
 .glyph-programming-editor .left-panel .add-option-button {
   width: 100%;
   margin-bottom: 10px;
-  border-radius: 0 !important;
   min-height: 32px;
-  --n-border: 1px solid var(--primary-0) !important;
-  background-color: var(--primary-5) !important;
-  color: var(--primary-0) !important;
 }
 
-.glyph-programming-editor .left-panel .add-constant-button:not(:disabled):hover,
-.glyph-programming-editor .left-panel .add-parameter-button:not(:disabled):hover,
-.glyph-programming-editor .left-panel .add-option-button:not(:disabled):hover {
-  background-color: var(--primary-4) !important;
-  color: var(--primary-0) !important;
-  border-color: var(--primary-0) !important;
-}
-
-.glyph-programming-editor .left-panel .add-constant-button:focus,
-.glyph-programming-editor .left-panel .add-parameter-button:focus,
-.glyph-programming-editor .left-panel .add-option-button:focus {
-  background-color: var(--primary-5) !important;
-}
-
-/* ---------- 表单项 label 宽度 42 / 80，黑字 ---------- */
+/* ---------- 表单项 label 宽度 42 / 80（布局），颜色走全局 .n-form-item-label ---------- */
 .glyph-programming-editor .prog-form-item {
   margin: 5px 0;
-}
-
-.glyph-programming-editor .prog-form-item .n-form-item-label {
-  color: var(--primary-0) !important;
 }
 
 .glyph-programming-editor .prog-form-item:not(.prog-form-item--label80) .n-form-item-label {
@@ -168,7 +134,7 @@
   min-width: 0;
 }
 
-/* number 类型：主值一行；min/max 与 el 一致（无双重 margin、无大块留白） */
+/* number 类型：主值一行；min/max 紧凑排列 */
 .glyph-programming-editor .parameter-number-block > .parameter-value {
   margin-bottom: 5px;
 }
@@ -186,35 +152,7 @@
   margin-bottom: 0;
 }
 
-/* ---------- 输入、选择：方角、白底、主色文字（对齐原 el-input） ---------- */
-.glyph-programming-editor .left-panel .n-input .n-input-wrapper {
-  border-radius: 0;
-  background-color: var(--field);
-}
-
-.glyph-programming-editor .left-panel .n-input__input-el {
-  color: var(--primary-0) !important;
-}
-
-.glyph-programming-editor .left-panel .n-base-selection {
-  border-radius: 0;
-  --n-border: 1px solid var(--border-light);
-}
-
-.glyph-programming-editor .left-panel .n-base-selection .n-base-selection-label {
-  color: var(--primary-0);
-}
-
-.glyph-programming-editor .left-panel .n-base-selection:hover,
-.glyph-programming-editor .left-panel .n-input-wrapper:hover {
-  border-color: var(--primary-0);
-}
-
-.glyph-programming-editor .left-panel .n-base-selection.n-base-selection--focus,
-.glyph-programming-editor .left-panel .n-input.n-input--focus .n-input-wrapper {
-  border-color: var(--primary-0);
-  box-shadow: none;
-}
+/* ---------- 输入/选择/步进按钮：无样式覆盖，走全局（浅底墨蓝文字、墨蓝 ± 按钮） ---------- */
 
 /* InputNumber 占满一行（含枚举行 value） */
 .glyph-programming-editor .parameter-value,
@@ -227,35 +165,6 @@
 .glyph-programming-editor .parameter-value .n-input-number,
 .glyph-programming-editor .option-value .n-input-number {
   width: 100% !important;
-}
-
-/* Naive InputNumber 内加减：颜色对齐原 el-input-number（深蓝底、白图标），位置仍为 Naive 默认 */
-.glyph-programming-editor .left-panel .n-input-number .n-button {
-  border-radius: 0 !important;
-  min-width: 28px;
-  height: 28px;
-  min-height: 28px;
-  align-self: center;
-  flex-shrink: 0;
-  color: #fff !important;
-  background-color: var(--primary-0) !important;
-  --n-text-color: #fff !important;
-  --n-text-color-hover: #fff !important;
-  --n-text-color-pressed: #fff !important;
-  --n-text-color-focus: #fff !important;
-}
-
-.glyph-programming-editor .left-panel .n-input-number .n-button:not(:disabled:hover) {
-  background-color: var(--primary-1) !important;
-}
-
-.glyph-programming-editor .left-panel .n-input-number .n-button:disabled {
-  opacity: 0.45;
-}
-
-.glyph-programming-editor .left-panel .n-input-number .n-button .n-icon,
-.glyph-programming-editor .left-panel .n-input-number .n-base-icon {
-  color: #fff !important;
 }
 
 .glyph-programming-editor .parameter-type-select,
@@ -273,11 +182,12 @@
   width: 100% !important;
 }
 
+/* 参数名文本（自定义 span，全局未覆盖） */
 .glyph-programming-editor .parameter-name-label {
-  color: var(--primary-0);
+  color: var(--light-2);
 }
 
-/* ---------- 参数块 hover 排序/删除（深蓝底浅色图标） ---------- */
+/* ---------- 参数块 hover 排序/删除（自定义图标按钮，深墨蓝底浅色图标） ---------- */
 .glyph-programming-editor .constant-item,
 .glyph-programming-editor .parameter-item {
   margin-bottom: 20px;
@@ -296,7 +206,12 @@
 .glyph-programming-editor .edit-icon {
   cursor: pointer;
   margin-left: 6px;
-  color: var(--primary-0);
+  color: var(--light-4);
+  transition: color var(--ease-out);
+}
+
+.glyph-programming-editor .edit-icon:hover {
+  color: var(--light-1);
 }
 
 .glyph-programming-editor .remove-btn,
@@ -314,7 +229,7 @@
   background-color: var(--primary-0);
   color: var(--light-0);
   cursor: pointer;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-size: 12px;
 }
 
@@ -335,7 +250,7 @@
   display: flex;
 }
 
-/* ---------- 枚举选项行：左侧垃圾桶 + 两列表单（对齐原 option-item） ---------- */
+/* ---------- 枚举选项行：左侧垃圾桶 + 两列表单 ---------- */
 .glyph-programming-editor .enum-wrap .parameter-const-select,
 .glyph-programming-editor .enum-wrap .add-option-button {
   width: 100% !important;
@@ -346,7 +261,7 @@
   width: 100%;
 }
 
-/* 枚举行：两列表单紧凑堆叠；左侧留足删除热区（对齐原工程可点范围） */
+/* 枚举行：两列表单紧凑堆叠；左侧留足删除热区 */
 .glyph-programming-editor .option-item > .prog-form-item {
   margin-top: 0;
   margin-bottom: 4px;
@@ -381,7 +296,7 @@
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: var(--light-5);
+  color: var(--light-4);
   cursor: pointer;
   background: transparent;
   border-radius: 0;
@@ -389,71 +304,31 @@
 
 .glyph-programming-editor .option-item .option-remove-btn:hover {
   background-color: var(--danger);
-  color: var(--primary-0);
+  color: var(--light-0);
 }
 
-/* ---------- ring 内层 tabs：近似 el border-card ---------- */
+/* ---------- ring 内层 tabs：仅布局，颜色走全局主题 ---------- */
 .glyph-programming-editor .ring-inner-tabs {
   margin-top: 6px;
 }
 
-.glyph-programming-editor .ring-inner-tabs .n-tabs-nav {
-  background-color: var(--surface-light);
-  border: 1px solid var(--border-light);
-  border-bottom: none;
-  border-radius: 0;
+/* ---------- 脚本区：深色工作台（顶栏墨蓝暗底 + 代码区暗底） ---------- */
+.glyph-programming-editor .codes-header {
+  background-color: var(--dark-1);
+  border-bottom: 1px solid var(--dark-4);
 }
 
-.glyph-programming-editor .ring-inner-tabs .n-tabs-pane-wrapper {
-  border: 1px solid var(--border-light);
-  padding: 10px;
-  background: var(--surface-light);
-  border-radius: 0;
+.glyph-programming-editor .codes-header .codes-title {
+  color: var(--light-1);
+  margin-left: 10px;
 }
 
-.glyph-programming-editor .ring-inner-tabs .n-tabs-tab {
-  border-radius: 0;
+.glyph-programming-editor #codes-container {
+  background-color: var(--dark-2);
 }
 
-/* ---------- 脚本区顶栏：重置=白底蓝框，运行=主色填充 ---------- */
-.glyph-programming-editor .codes-header .reset-btn {
-  border-radius: 0 !important;
-  margin-left: 8px;
-  background-color: var(--field) !important;
-  border: 1px solid var(--primary-0) !important;
-  color: var(--primary-0) !important;
-}
-
-.glyph-programming-editor .codes-header .reset-btn:hover:not(:disabled) {
-  background-color: var(--primary-5) !important;
-  color: var(--primary-0) !important;
-}
-
-.glyph-programming-editor .codes-header .reset-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
+/* 顶栏按钮：重置=全局默认按钮（浅蓝灰），运行=全局主按钮（墨蓝填充） */
+.glyph-programming-editor .codes-header .reset-btn,
 .glyph-programming-editor .codes-header .execute-btn {
-  border-radius: 0 !important;
   margin-left: 8px;
-  background-color: var(--primary-0) !important;
-  border: 1px solid var(--primary-0) !important;
-  color: #fff !important;
-}
-
-.glyph-programming-editor .codes-header .execute-btn:hover:not(:disabled) {
-  filter: brightness(1.05);
-}
-
-.glyph-programming-editor .codes-header .execute-btn:disabled {
-  opacity: 0.55;
-}
-
-.glyph-programming-editor .n-tabs .n-tabs-tab {
-  color: var(--primary-0) !important;
-}
-
-.glyph-programming-editor .n-form-item-label  {
-  color: var(--primary-0) !important;
 }

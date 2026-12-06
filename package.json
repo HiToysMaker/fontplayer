@@ -93,6 +93,9 @@
     "vue-tsc": "^0.40.7"
   },
   "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
     "@playwright/test": "^1.40.0",
     "@tauri-apps/cli": "^2.1.0",
     "@testing-library/user-event": "^14.5.1",

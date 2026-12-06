@@ -10,6 +10,7 @@ import type { ICustomGlyph, IGlyphComponent, IParameter, ICharacterFileLite, ICh
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { PictureImportPipelineService } from '@/features/editor/services/PictureImportPipelineService'
+import { indentScriptBody } from '@/features/programming/glyphProgrammingUtils'
 import { strokeFnMap } from '@/templates/strokeFnMap'
 import { ParameterType, EditStatus } from '@/core/types'
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
@@ -190,7 +191,7 @@ export async function importTemplate2(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩标准黑体',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -313,7 +314,7 @@ export async function importTemplate5(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩标准宋体',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -347,7 +348,7 @@ export async function importTemplate6(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩标准仿宋',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -376,7 +377,7 @@ export async function importTemplate7(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩标准楷体',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -405,7 +406,7 @@ export async function importTemplate8(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩标准隶书',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -472,7 +473,7 @@ export async function importTemplateDigits(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩数字模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${letter_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(letter_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -498,7 +499,7 @@ export async function importTemplateLetters(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩小写字母模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${letter_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(letter_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -514,7 +515,7 @@ export async function importTemplateLetters(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '字玩大写字母模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${letter_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(letter_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -543,7 +544,7 @@ export async function importTemplateSymbols(): Promise<void> {
     const glyph = createBaseGlyph(
       symbol.name,
       '字玩符号模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${letter_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(letter_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -562,7 +563,7 @@ export async function importTemplateSymbols(): Promise<void> {
     const glyph = createBaseGlyph(
       symbol.name,
       '字玩符号模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${letter_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(letter_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -591,7 +592,7 @@ export async function importTemplateTest(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '测试笔画模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${stroke_script}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(stroke_script)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -780,7 +781,7 @@ export async function importTemplateIcons(): Promise<void> {
     const glyph = createBaseGlyph(
       name,
       '图标模板',
-      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n\t${scriptBody}\n}`,
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(scriptBody)}\n}`,
       parameters,
     )
     glyph.uuid = uuid
@@ -855,7 +856,7 @@ export async function importTemplateIcons(): Promise<void> {
       info: buildCharacterInfo(file.width),
       selectedComponentsTree: [],
       selectedComponentsUUIDs: [],
-      script: `function script_${fileUUID.replaceAll('-', '_')}(character, constants, FP) {\n\t${scriptBody}\n}`,
+      script: `function script_${fileUUID.replaceAll('-', '_')}(character, constants, FP) {\n${indentScriptBody(scriptBody)}\n}`,
       parameters,
     }
 
