@@ -276,6 +276,41 @@ export function interpolateGlyphOutline(glyph: ICustomGlyph): InterpolationResul
     return { success: false, error: i18n.global.t('panels.paramsPanel.variablesPanel.keyframesInsufficient') as string }
   }
 
+  // 快路径：单变量且值精确落在关键帧端点（t=0/1）时，显示轮廓即该关键帧图层的
+  // 原始笔形，无需采样/DTW/拟合。手绘模板的默认值命中此路径——拖拽骨架时每帧渲染
+  // 不再重复跑插值引擎（此前 1ms+ 级别，WKWebView 下放大数倍导致拖拽卡顿）
+  if (variables.length === 1) {
+    const kf = variables[0].keyframes ?? []
+    const lo = firstSorted[0]
+    const hi = firstSorted[firstSorted.length - 1]
+    const v = Number(variables[0].value)
+    let hitLayer: string | null = null
+    if (Math.abs(v - Number(lo.value)) < 1e-9) hitLayer = lo.layer
+    else if (Math.abs(v - Number(hi.value)) < 1e-9) hitLayer = hi.layer
+    if (hitLayer) {
+      const map = new Map<string, {
+        points: Array<{ x: number; y: number }>
+        x: number; y: number; w: number; h: number
+        rotation: number; flipX: boolean; flipY: boolean
+      }>()
+      for (const comp of penCompsInLayer(glyph, hitLayer)) {
+        const vp = comp.value as IPenComponent
+        if (!vp || !Array.isArray(vp.points)) continue
+        map.set(comp.uuid, {
+          points: vp.points.map((pt: any) => ({ x: pt.x, y: pt.y })),
+          x: (comp as any).x ?? 0,
+          y: (comp as any).y ?? 0,
+          w: (comp as any).w ?? 0,
+          h: (comp as any).h ?? 0,
+          rotation: (comp as any).rotation ?? 0,
+          flipX: (comp as any).flipX ?? false,
+          flipY: (comp as any).flipY ?? false,
+        })
+      }
+      return { success: true, interpolatedComponents: map }
+    }
+  }
+
   const displayLayer = firstSorted[0].layer
   const baseComps = penCompsInLayer(glyph, displayLayer)
   if (baseComps.length === 0) {
