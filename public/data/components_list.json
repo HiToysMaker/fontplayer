@@ -1,0 +1,7714 @@
+[
+  {
+    "id": 670,
+    "name": "欸_⿰⿱厶矢⿱(？)人",
+    "characters": "欸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 767,
+    "name": "盦_⿳⿱人(？)酉皿",
+    "characters": "盦",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 287,
+    "name": "凹",
+    "characters": "兕凹",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 571,
+    "name": "廒_⿸广⿰(？)攵",
+    "characters": "廒",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 751,
+    "name": "璈_⿲王(？)攵",
+    "characters": "璈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 890,
+    "name": "鏖_⿸广⿳(？)⿰匕匕⿱人⿻王丷",
+    "characters": "鏖鹿麂麇麈麋麝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 261,
+    "name": "傲_⿰亻⿰(？)攵",
+    "characters": "傲嗷敖熬獒聱螯赘遨鏊骜鳌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 513,
+    "name": "奥_⿱⿵(？)米大",
+    "characters": "奥懊澳燠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 100,
+    "name": "丷",
+    "characters": "产亸位僧兑关兼兽冁凳剅前剪单厨商啬啴嘀噌噎噔墒墙增壹夹奠婵嫌嫡嫱尊崟嶝平并幸廉弟弹总悦悻惮慊憎懿掸搛摘撙曾来棁樯樽橙橱歉殚殪湔滏滴澄澧濂火熵燧猷甑痘瘅登瞪短磴禅税穑立箪簦缣缯罾聪脱臁莅蒹蓥蔷蕲蜕蝉蝤蠊觯说谦谪谫豆豇豉豌赚赠蹢蹬蹭蹰蹲逗遂遒道遵郸酆酋醴金鉴銎銮鋆鋈錾鍪鎏鏊鏖鐾鑫锐镝镫镰阅阐隧鞧首馗馘鬲鬻鳟鳢鹣",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 97,
+    "name": "八",
+    "characters": "交份佼佾供俊俗俱傻儋八公六兮共兴兵其具典冀凇凌分勘厮只叭吩咫咬哄唆嗌嗔嗡嘶噀坌基堪填墈夔夤姣嫔容宾寅小岔峧峪峻巅巷巽帜廙廛忪忿恭悛惧慎戡戴扒扮拱掰摈撕撰效斟斯旗暴曝朘期松枳柬校梭棋棱棻棼榕槟横檐欲欺殡殿氛汾洨洪浚浜浴淇港湛溢溶滃滇滘滚滨演潢澌澹瀍瀑瀵炽烘焌熔熵爆犋狡狻玢珙琪瑢璜瓮甚畯癀癜癫皎皴盆益盼真睃睦睿瞻碘磙磺祺祾积稷穴竣箕簧簸粉粪綦纷织绞绤绫缜缢缤羧翁翼耒职胶腆膑臀舆芬茓茭菘菱萁葓葖葚蓉蓊蕻蚣蛟蜞螠蟥蟾蠲衮裕詹讼识谌谡谥谵谷豁贫赡趴跤躔轵较逡逵郊郤酚酸铰镇镒镔阗陵隘韂颁颂颠飓饺馔骏骐骥髌鬓鲛鲮鲯鹆鹟麒黄黇黉黢鼢龚",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 392,
+    "name": "巴",
+    "characters": "吧巴悒扈把挹杷浥淝爬爸琶疤笆筢粑绝耙肥色艳艴芭葩邑邕钯铯靶鲃",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 617,
+    "name": "犮",
+    "characters": "拔祓绂菝跋钹韨魃鲅黻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 905,
+    "name": "霸_⿱雨⿰⿱廿(？)月",
+    "characters": "霸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 729,
+    "name": "灞_⿰氵⿱雨⿰⿱廿(？)月",
+    "characters": "灞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 147,
+    "name": "白",
+    "characters": "伯偕原唣啪喈喤嗥塬帕帛徨徼怕惶愿拍揩摺敫柏棉楷槔檄泉泊湝湟源激煌熠珀白百皂的皆皇皈皋皎皑皓皖皤碧穆箔篁篼粕绵缴翱腺舶菂葩蒈蔸藐藠蝗螈褶谐貌迫遑邀邈铂锦锴锽隍魄鲌鳇鳈",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 170,
+    "name": "百",
+    "characters": "佰奭宿弼缩蓿貊蹜陌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 618,
+    "name": "拜_⿰(？)？",
+    "characters": "拜看",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 344,
+    "name": "办",
+    "characters": "办协胁苏",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 148,
+    "name": "半",
+    "characters": "伴判半叛拌柈泮畔绊胖衅袢靽",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 913,
+    "name": "靽_⿰⿱廿(？)半",
+    "characters": "靽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 254,
+    "name": "傍_⿰亻⿱(？)方",
+    "characters": "傍啼帝旁榜滂碲磅缔耪膀蒂蒡螃谛谤蹄镑鳑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 159,
+    "name": "勹",
+    "characters": "佝劬勺勾匀包匈匍匏匐句咆哟啕均够妁孢尥岣峋庖徇恂抱拘掏掬敬旬昀朐杓构枸栒檠殉沟泃泡洵淘潟灼炮煦狍狗珣甸疱的笱筠约绚绹胞胸舄芍苞苟荀药菂菊萄葡蒟蜀蠋蠲袍訇警询豹购趵跑躅郇酌鋆钓钧钩镯陶雹鞠鞫韵飑饱驹髑鲍鸲鼩齁龅",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 330,
+    "name": "包",
+    "characters": "刨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 736,
+    "name": "爆_⿰火⿳日⿱(？)八水",
+    "characters": "爆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 654,
+    "name": "椑_⿰木⿱(？)十",
+    "characters": "椑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 808,
+    "name": "北",
+    "characters": "背褙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 190,
+    "name": "贝",
+    "characters": "侦侧债偾则勋勚匮厕呗员唝唢啧喷嘤圆坝埙婴屃帧帻恻惯愤愦懒损掼撄攒桢槚樱殒涢渍溃溅濑狈獭琐璎瓒瘿癞碛筼箦篑籁绩缨缵罂聩腻臜蒇蒉贝贞负贡财责贤败账货质贩贪贫贬购贮贯贰贱贲贳贴贵贶贷贸费贺贻贼贽贾贿赁赂赃资赅赆赇赈赉赊赋赌赍赎赏赐赑赓赔赖赘赙赚赛赜赝赞赟赠赡赢趱踬躜遗郧钡铡锁锧镄陨馈鲼鹦",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 915,
+    "name": "鞁_⿰⿱廿(？)皮",
+    "characters": "鞁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 854,
+    "name": "贲_⿱(？)贝",
+    "characters": "贲鲼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 891,
+    "name": "锛_⿰钅⿱大⿱十(？)",
+    "characters": "锛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 155,
+    "name": "本",
+    "characters": "体本笨苯钵",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 747,
+    "name": "琫_⿰王⿱？(？)",
+    "characters": "琫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 746,
+    "name": "琫_⿰王⿱(？)？",
+    "characters": "琫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 92,
+    "name": "匕",
+    "characters": "些仑仳伦佗佬倾偕冀凝匕化北匙华叱吡呢呲哔哗喈嗜嘴囵坨坭妣妮姥媲它尼屁嶷庀庇庼彘怩批抡指揩旨昆昵晔枇柁柴栳桦棍楷此死比毕毖毗毙沘沦沱泚泥混湝漉瀌烨焜熊牝狴琨琵疑疵瘪皆眦砒砣秕稽筚篦簏紫纰纶绲老耄耆耋肄能脂舵花茈荜蒈蓍蓖蚍蛇觜訾讹论诣谐貔货跎跐跸轮辊辘邶酡酯醌鏖铊铑铧锟锴镵陀陛雌靴顷颍颖馄驼骅骥髭鬯鲲鳍鸨鸵鹿麂麇麈麋麒麓麝龀龇",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 219,
+    "name": "俾_⿰亻⿱(？)十",
+    "characters": "俾卑啤婢庳捭睥碑稗脾蜱裨郫陴颦髀鹎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 167,
+    "name": "币",
+    "characters": "佩",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 454,
+    "name": "必",
+    "characters": "嘧宓密毖泌瑟秘蜜谧铋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 574,
+    "name": "弊_⿱⿰(？)攵廾",
+    "characters": "弊憋撇敝瞥蔽黹黻黼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 694,
+    "name": "卞",
+    "characters": "汴苄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 594,
+    "name": "釆",
+    "characters": "悉窸釉释",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 386,
+    "name": "变_⿳亠(？)又",
+    "characters": "变娈孪峦弯恋挛湾滦脔蛮銮鸾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 269,
+    "name": "灬",
+    "characters": "僬劁嘿噍墨庶憔摭曛杰樵潟瀌点烈烝热烹焉焘焦然煎煞煦照煮熊熏熙熟熬熹燃燕獯瞧礁禚糕罴羔羹舄蒸蔗蔫蕉薰蘸谯遮鄢醮醺镳隰鹧鹪黑黔默黛黜黝黟黠黢黥黧黩黯",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 932,
+    "name": "髟",
+    "characters": "髡髦髫髭髯髹髻鬃鬈鬏鬓鬟鬣",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 723,
+    "name": "瀌_⿰氵⿸广⿳(？)⿰匕匕灬",
+    "characters": "瀌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 899,
+    "name": "镳_⿰钅⿸广⿱(？)灬",
+    "characters": "镳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 214,
+    "name": "表",
+    "characters": "俵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 874,
+    "name": "蹩_⿱⿰(？)攵⿱口？",
+    "characters": "蹩鳖",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 64,
+    "name": "冫",
+    "characters": "习冯冰冱冲决况冶冷冻冼冽净凄准凇凉凋凌减凑凛凝匀咨均姿弱恣懿搦昀次瓷盗筠羡茨资趑鋆钧韵",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 806,
+    "name": "仌",
+    "characters": "肉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 258,
+    "name": "兵",
+    "characters": "傧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 16,
+    "name": "丙",
+    "characters": "丙柄炳病邴陋",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 517,
+    "name": "并",
+    "characters": "姘屏帡拼摒栟洴瓶胼迸饼骈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 644,
+    "name": "並",
+    "characters": "普氆潽碰谱镨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 318,
+    "name": "癶",
+    "characters": "凳噔嶝揆暌橙澄癸登睽瞪磴簦葵蹬镫阕骙",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 620,
+    "name": "拨_⿰扌(？)",
+    "characters": "拨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 554,
+    "name": "嶓_⿰山⿳(？)米田",
+    "characters": "嶓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 108,
+    "name": "亳_⿳亠口(？)",
+    "characters": "亳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 788,
+    "name": "簸_⿱⺮⿰⿱(？)八皮",
+    "characters": "簸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 116,
+    "name": "卜",
+    "characters": "仆卜卟卦卧咎处外扑昝晷朴盐糌绺补褂讣赴钋",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 8,
+    "name": "不",
+    "characters": "不丕伾否呸坏坯孬怀抔杯歪狉环甭痞罘胚苤还邳钚",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 416,
+    "name": "布",
+    "characters": "唏希怖晞浠烯瓻稀豨郗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 563,
+    "name": "布_⿱(？)巾",
+    "characters": "布",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 722,
+    "name": "步",
+    "characters": "濒陟频颦骘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 674,
+    "name": "步_⿱止(？)",
+    "characters": "步涉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 546,
+    "name": "歨",
+    "characters": "屣徙蓰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 489,
+    "name": "埠_⿰土⿱(？)十",
+    "characters": "埠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 475,
+    "name": "嚓_⿰口⿳宀⿰？(？)⿱二小",
+    "characters": "嚓察峄擦檫瘵礤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 474,
+    "name": "嚓_⿰口⿳宀⿰(？)？⿱二小",
+    "characters": "嚓察擦檫瘵礤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 478,
+    "name": "才",
+    "characters": "团才材豺财闭鼒",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 827,
+    "name": "蔡_⿱艹⿱⿰？(？)⿱二小",
+    "characters": "蔡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 826,
+    "name": "蔡_⿱艹⿱⿰(？)？⿱二小",
+    "characters": "蔡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 328,
+    "name": "仓",
+    "characters": "创抢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 449,
+    "name": "嘈_⿰口⿱(？)日",
+    "characters": "嘈曹槽漕糟艚螬遭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 240,
+    "name": "艹",
+    "characters": "偌劐劳募匿呓哎唠喏喵嗒嗬噶嚄嚆塃塔墓嫫孽宽寞崂嵘幕幪惹慌慕慝懂懑懵捞描搭搽摸摹敬暮朦栉棻模檠檬涝满滢漠漭潆潇灌猫獴獾瑛瓘甍痨瘩瘼瞄瞒瞢砹硭礞礤礴箬糵罐耢膜艨艺艽艾艿节芄芊芋芍芎芏芑芒芗芙芜芝芟芡芥芦芨芩芪芫芬芭芮芯芰花芳芴芷芸芹芼芽芾苁苄苇苈苊苋苌苍苎苏苑苒苓苔苕苗苘苛苜苞苟苠苡苣苤若苦苫苯英苴苷苹苻茀茁茂范茄茅茆茈茉茌茎茏茑茓茔茕茗茚茛茜茝茧茨茫茬茭茯茱茳茴茵茶茸茹茼荀荃荆荇草荏荐荑荒荔荙荚荛荜荞荟荠荡荣荤荥荦荧荨荩荪荫荬荭药荷荸荻荼荽莅莆莉莎莒莓莘莙莛莜莞莠莨莩莪莫莰莱莲莳莴莶获莸莹莺莼莽菀菁菂菅菇菊菌菏菔菖菘菜菝菟菠菡菥菩菪菰菱菲菹菼菽萁萃萄萋萌萍萎萏萑萘萜萝萤营萦萧萨萩萱萸萼落葆葑葓葖著葚葛葜葡董葩葫葬葭葱葳葵葶葸葺蒂蒇蒈蒉蒋蒌蒎蒗蒙蒜蒟蒡蒯蒲蒴蒸蒹蒺蒽蒿蓁蓂蓄蓇蓉蓊蓍蓐蓑蓓蓖蓝蓟蓠蓣蓥蓦蓬蓰蓼蓿蔌蔑蔓蔗蔚蔟蔡蔫蔬蔷蔸蔹蔺蔻蔼蔽蕃蕈蕉蕊蕖蕙蕞蕤蕨蕰蕲蕴蕹蕺蕻蕾薄薅薇薏薛薜薤薨薪薮薯薰薷薹藁藉藏藐藓藕藜藠藤藩藻藿蘅蘑蘖蘘蘧蘩蘸蘼蝾螨蟆蟒蠓蠖褡警诺谎谟貘蹒躇躏醛铹锘锚镆镬鞯颟颧馍髋鹋鹱鹲鹳",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 438,
+    "name": "冊",
+    "characters": "嗣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 303,
+    "name": "册",
+    "characters": "册删姗栅珊跚",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 703,
+    "name": "涔_⿰氵⿱山⿱人(？)",
+    "characters": "涔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 383,
+    "name": "叉",
+    "characters": "叉搔杈汊瘙蚤衩钗骚",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 625,
+    "name": "臿",
+    "characters": "插歃锸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 864,
+    "name": "蹅_⿰⿱口(？)⿳木日一",
+    "characters": "蹅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 898,
+    "name": "镲_⿰钅⿱宀⿳⿰？(？)二小",
+    "characters": "镲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 897,
+    "name": "镲_⿰钅⿱宀⿳⿰(？)？二小",
+    "characters": "镲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 819,
+    "name": "茝_⿱艹(？)",
+    "characters": "茝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 849,
+    "name": "谗_⿰讠⿱⿱⺈？(？)",
+    "characters": "谗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 848,
+    "name": "谗_⿰讠⿱⿱⺈(？)？",
+    "characters": "谗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 928,
+    "name": "馋_⿰饣⿱⿱⺈(？)？",
+    "characters": "馋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 557,
+    "name": "巉_⿰山⿱？(？)",
+    "characters": "巉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 556,
+    "name": "巉_⿰山⿱(？)？",
+    "characters": "巉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 900,
+    "name": "镵_⿰钅⿱⿳⺈口⿰匕匕⿱⺈(？)",
+    "characters": "镵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 579,
+    "name": "产",
+    "characters": "彦浐萨谚铲颜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 300,
+    "name": "冁_⿰⿱丷？⿸尸⿱？(？)",
+    "characters": "冁娠宸展振搌晨碾赈辗隈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 299,
+    "name": "冁_⿰⿱丷(？)⿸尸⿱？？",
+    "characters": "冁单啴婵弹惮掸殚瘅禅箪蝉觯郸阐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 921,
+    "name": "韂_⿰⿱廿？⿸(？)⿱八⿳亠二口",
+    "characters": "韂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 920,
+    "name": "韂_⿰⿱廿(？)⿸？⿱八⿳亠二口",
+    "characters": "韂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 805,
+    "name": "镸",
+    "characters": "肆蕻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 101,
+    "name": "厂",
+    "characters": "产仄儋劂励厂厄厅历厉压厌厍厕厘厚厝原厢厣厥厦厨厩厮反呃呖唇喱坜塬娠嫠宸岸崖广循恹愿扼振搋撅斤晨枥楯橛橱沥涯源溽獗疬盾睚砺粝缛罽耨苈苊蓐蕨薅蛎蜃螈褥詹谵赈赝赡蹰蹶轭辰辱遁镢雁雳震靥顾餍魇鳜",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 933,
+    "name": "鬯_⿱(？)匕",
+    "characters": "鬯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 642,
+    "name": "晁_⿱日⿰？(？)",
+    "characters": "晁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 305,
+    "name": "车",
+    "characters": "军匦厍啭堑崭库恽惭挥撵斩晕晖暂椠毂浑涟渐珲琏皲砗翚舆荤莲裈裢裤诨车轧轨轩轪轫转轭轮软轰轱轲轳轴轵轶轷轸轹轺轻轼载轾轿辀辁辂较辄辅辆辇辈辉辊辋辌辍辎辏辐辑辒输辔辕辖辗辘辙辚连郓錾链阵鲢",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 839,
+    "name": "屮",
+    "characters": "蚩",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 366,
+    "name": "臣",
+    "characters": "卧嚚姬宦臣臧藏赜",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 882,
+    "name": "辰_⿸厂⿱二(？)",
+    "characters": "辰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 851,
+    "name": "谶_⿰讠⿹⿻⿰人人戈⿱⿰？(？)一",
+    "characters": "谶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 850,
+    "name": "谶_⿰讠⿹⿻⿰人人戈⿱⿰(？)？一",
+    "characters": "谶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 745,
+    "name": "琤_⿰王⿱⺈(？)",
+    "characters": "琤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 375,
+    "name": "丞",
+    "characters": "卺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 487,
+    "name": "成",
+    "characters": "城宬晟盛诚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 613,
+    "name": "承_⿻⿻了三(？)",
+    "characters": "承",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 57,
+    "name": "乘",
+    "characters": "乘剩嵊",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 439,
+    "name": "嗤_⿰口⿱(？)虫",
+    "characters": "嗤媸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 496,
+    "name": "墀_⿰土⿸尸⿱(？)牛",
+    "characters": "墀樨犀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 404,
+    "name": "尺",
+    "characters": "咫尺尽庹昼浕烬荩赆迟",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 450,
+    "name": "彳",
+    "characters": "嘚屐屣履屦彳彷役彻彼往征徂径待徇很徉徊律徐徒徕得徘徙徜御徨循徭微徵德徼徽惩愆桁珩绗荇蓰薇蘅行衍衔街衙衡衢覆",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 484,
+    "name": "斥",
+    "characters": "坼拆柝诉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 413,
+    "name": "赤",
+    "characters": "哧螫赪",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 815,
+    "name": "舂_⿱(？)臼",
+    "characters": "舂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 440,
+    "name": "虫",
+    "characters": "嗤媸搔浊滍烛独瘙茧萤虫虬虮虱虹虺虻虼虽虾虿蚀蚁蚂蚊蚋蚌蚍蚓蚕蚜蚝蚣蚤蚧蚨蚩蚪蚬蚯蚰蚱蚴蚶蚺蛀蛄蛆蛇蛉蛊蛋蛎蛏蛐蛑蛔蛘蛙蛛蛞蛟蛤蛩蛭蛮蛰蛱蛲蛳蛴蛸蛹蛾蜀蜂蜃蜇蜈蜉蜊蜍蜎蜒蜓蜕蜗蜘蜚蜜蜞蜡蜢蜣蜥蜩蜮蜱蜴蜷蜻蜾蜿蝇蝈蝉蝌蝎蝓蝗蝙蝠蝣蝤蝥蝮蝰蝴蝶蝻蝼蝽蝾螂螃螅螈螋融螗螟螠螣螨螫螬螭螯螳螵螺螽蟀蟆蟊蟋蟑蟒蟛蟠蟥蟪蟮蟹蟾蠃蠊蠋蠓蠕蠖蠡蠢蠲蠹蠼触躅镯闽骚髑鲺",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 208,
+    "name": "俦_⿰亻⿱(？)寸",
+    "characters": "俦寿帱涛焘畴祷铸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 784,
+    "name": "筹_⿱⺮⿱(？)寸",
+    "characters": "筹踌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 11,
+    "name": "丑",
+    "characters": "丑妞忸扭杻狃纽羞衄钮馐",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 223,
+    "name": "出",
+    "characters": "倔出咄屈崛拙掘础祟窟粜绌茁诎饳黜",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 599,
+    "name": "亍",
+    "characters": "愆桁珩绗荇蘅行衍衔街衙衡衢鸻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 307,
+    "name": "豖",
+    "characters": "冢啄涿琢瘃诼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 215,
+    "name": "俶_⿲亻⿱(？)小又",
+    "characters": "俶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 339,
+    "name": "巛",
+    "characters": "剿巡巢拶淄瑙甾粼缁缫躐辎邋邕锱镴鬣鲻",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 176,
+    "name": "川",
+    "characters": "侃圳塃夼州巯慌梳毓氚流琉疏硫荒蔬训谎鎏钏顺驯",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 656,
+    "name": "椽_⿰木⿱(？)豕",
+    "characters": "椽篆缘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 31,
+    "name": "串",
+    "characters": "串患撺漶窜蹿镩",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 653,
+    "name": "刅",
+    "characters": "梁粱",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 422,
+    "name": "垂",
+    "characters": "唾垂捶棰睡锤陲",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 641,
+    "name": "春_⿱(？)日",
+    "characters": "春",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 415,
+    "name": "唇_⿸厂⿱(？)口",
+    "characters": "唇溽缛耨蓐薅蜃褥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 445,
+    "name": "辶",
+    "characters": "嗵垯巡挝挞暹槌涟煺熥燧琏笾篷簉糙缒缝缱腿荙莲蓬蘧裢褪谜谴跶跹边辽达迁迂迄迅过迈迎运近迓返迕还这进远违连迟迢迤迥迦迨迩迪迫迭迮述迷迸迹追退送适逃逄逅逆选逊逋逍透逐逑递途逖逗通逛逝逞速造逡逢逦逭逮逯逵逶逸逻逼逾遁遂遄遇遍遏遐遑遒道遗遘遛遢遣遥遨遭遮遴遵遽避邀邂邃邈邋醚链闼随隧鞑髓鲢",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 861,
+    "name": "跐_⿲⿱口(？)止匕",
+    "characters": "跐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 820,
+    "name": "茨_⿱艹⿰冫⿱(？)人",
+    "characters": "茨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 272,
+    "name": "朿",
+    "characters": "僰刺枣棘策",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 151,
+    "name": "伺_⿰亻⿹？(？)",
+    "characters": "伺蓑衰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 246,
+    "name": "匆",
+    "characters": "偬匆葱",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 199,
+    "name": "促_⿰亻⿱口(？)",
+    "characters": "促捉浞足趸蹩龊",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 871,
+    "name": "蹙_⿱⿵戊尗⿱口(？)",
+    "characters": "蹙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 737,
+    "name": "爨_⿱⿳(？)林大火",
+    "characters": "爨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 120,
+    "name": "寸",
+    "characters": "付侍俦傅冠博厨咐嚼埒埘塮夺守寸对寺寻导寿封射将尉尊峙帱府庤待忖怼恃慰拊持挝挦捋搏撙时村树榭樽橱浔涛溥溽澍焘熨爝爵特狩畴痔礴祷符等筹簿纣缚缛耐耨肘腑膊苻荨莳葑蒋蓐蔚薄薅虢衬褥讨诗谢赙跗踌蹰蹲辱过遵酎酹铸锊锵镈附驸鲋鲟鲥鳉鳚鳟麝",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 626,
+    "name": "搓_⿰扌⿱(？)工",
+    "characters": "搓槎羚羝羞羟羧羯羼翔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 590,
+    "name": "怛_⿰忄⿱日(？)",
+    "characters": "怛担",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 178,
+    "name": "大",
+    "characters": "侉俺倚刳剞匏叁参咽喹嗥噢因垮垯埯埼大夯夸夺夼奁奄奇奈奋奎契奔奕奖套奘奚奠奢奥奭姻嫫寄寞尖尜崎崦幂幕庆庵恩惨慕懊挎挞捺掎掩掺揳摁摸摹攀旖暮椅楔槔樊模毵氤洇淹渗溪漠漪澳烟燠爨爽牵犄犬猗琦瓠畚畸瘆瘼皋碜碶禊篡类糁纂绔绮罨美翱耷胭胯腌膜茵荙莫萘葜蒽蓦蘅蝰蟆衡襻谟貘跨跶蹊轪达铟锛锜锲镁镆闼阉鞑馍驮骑骖鲹鹌鼷",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 180,
+    "name": "歹",
+    "characters": "例冽列咧夙歼殁殂殃殄殆殇殉殊残殍殒殓殖殚殛殡殣殪洌烈薤裂趔餮",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 255,
+    "name": "傣_⿰亻⿱(？)氺",
+    "characters": "傣凑唪奉奏揍棒榛溱辏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 608,
+    "name": "戴_⿹⿻十戈⿱田⿱(？)八",
+    "characters": "戴",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 951,
+    "name": "黛_⿱⿰亻弋⿱(？)灬",
+    "characters": "黛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 36,
+    "name": "丹",
+    "characters": "丹坍彤旃",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 132,
+    "name": "刀",
+    "characters": "份刀分切初券剪劈劭叨召吩坌契寡岔廨彻忉忿怊恝懈扮招挈掰揳昭棻棼楔氛汾沏沼澥照獬玢瘛盆盼砌碶禊窃笤粉纷绍芬苕葜蟹解诏谫貂贫贸超轺迢邂邵酚锲韶颁髫鱽鼢龆",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 181,
+    "name": "刂",
+    "characters": "例侧俐俞倒冽刈刊刎刑划刖列刘则刚创删判刨利别刭刮到刳制刷刹刺刻刽刿剀剁剂剃剅削剌前剐剑剔剕剖剜剞剟剡剥剧剩剪副割剽剿劁劂劐劓厕咧喇喻型嵛帅恻愈愉捯掣揄梨榆氘洌渝湔烈煎犁猁班瑜痢瘌硎窬竖箭罚罽翦腧荆莉蒯蓟蜊蝓裂觎谕谫趔输辨逾钊铡",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 765,
+    "name": "盗_⿱⿰冫⿱(？)人皿",
+    "characters": "盗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 451,
+    "name": "嘚_⿰口⿰彳⿱日(？)",
+    "characters": "嘚得碍锝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 152,
+    "name": "氐",
+    "characters": "低坻底抵柢氐泜砥祗羝胝诋邸骶鸱",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 873,
+    "name": "蹢_⿰⿱口(？)⿵⿳亠丷冂⿱十口",
+    "characters": "蹢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 335,
+    "name": "弟",
+    "characters": "剃娣悌梯涕睇第绨递锑鹈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 575,
+    "name": "弟_⿱丷⿻弓(？)",
+    "characters": "弟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 622,
+    "name": "掂_⿰扌⿸广⿱(？)口",
+    "characters": "掂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 555,
+    "name": "巅_⿱山⿰⿳十(？)八页",
+    "characters": "巅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 764,
+    "name": "癫_⿸疒⿰⿳十(？)八页",
+    "characters": "癫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 293,
+    "name": "典_⿱(？)八",
+    "characters": "典碘腆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 863,
+    "name": "踮_⿰⿱口？⿸广⿱(？)口",
+    "characters": "踮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 218,
+    "name": "电",
+    "characters": "俺埯奄崦庵掩淹渑电绳罨腌蝇阉鹌黾鼋鼍龟",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 597,
+    "name": "惦_⿰忄⿸广⿱(？)口",
+    "characters": "惦",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 679,
+    "name": "殿_⿰⿸尸⿱(？)八⿱几又",
+    "characters": "殿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 763,
+    "name": "癜_⿸疒⿰⿸尸⿱(？)八⿱几又",
+    "characters": "癜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 691,
+    "name": "刁",
+    "characters": "汈",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 486,
+    "name": "垤_⿰土⿱(？)土",
+    "characters": "垤幄握渥窒",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 2,
+    "name": "丁",
+    "characters": "丁予亍仃何倚停剞厅叮可呵咛哥哿啊嗬坷埼奇婀婷宁寄屙岢崎打拧掎旖柠柯椅歌汀河泞漪灯牁犄狞猗玎珂琦町畸疔疴盯绮耵聍舸苛荷菏葶订诃轲酊钉锕锜阿顶骑",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 955,
+    "name": "鼎_⿶(？)目",
+    "characters": "鼎鼐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 23,
+    "name": "丢_⿱？(？)",
+    "characters": "丢充统铥铳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 22,
+    "name": "丢_⿱(？)？",
+    "characters": "丢告梏浩皓盥窖簉糙舆诰造郜酷铥锆靠鹄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 19,
+    "name": "东",
+    "characters": "东冻栋胨陈鸫",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 290,
+    "name": "兜_⿱(？)儿",
+    "characters": "兜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 609,
+    "name": "斗",
+    "characters": "戽抖料斛斜斝斟斡槲科蚪蝌钭魁",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 381,
+    "name": "厾_⿹(？)去",
+    "characters": "厾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 655,
+    "name": "椴_⿲木(？)⿱几又",
+    "characters": "椴段煅缎锻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 878,
+    "name": "蹾_⿲⿱口(？)⿳亠口子攵",
+    "characters": "蹾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 112,
+    "name": "亸_⿰⿳亠口子⿱丷(？)",
+    "characters": "亸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 725,
+    "name": "歺",
+    "characters": "瀣璨粲餐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 233,
+    "name": "儿",
+    "characters": "倪傥儿允元兄充兑兕党兜冠况匹吮四园垸境完寇悦朊棁沅浣烷猊獍玩皖睨祝税竞竟篼统脘脱芫莞蔸蔻藐蜕说谠貌贶远邈铳锐镋镜阅阋阮院霓顽鲩鲵鼋",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 280,
+    "name": "而",
+    "characters": "儒喘嚅孺恧惴懦揣斋湍濡瑞端糯而耍耐臑薷蠕襦踹遄需颛颥鸸",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 171,
+    "name": "耳",
+    "characters": "佴倻取嗫娶弭慑憨揖揶摄撖敢椰楫洱滠珥缉耳耵耶耷耸耻耽耿聂聃聆聊聋职聍聒联聘聚聩聪聱茸葺诹趣蹑辑鄹铒镊闻陬颞饵骤鲰",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 83,
+    "name": "二",
+    "characters": "亏云亓些会佘佞侩信偿儋元冠凛刽剽动哙唁嘌噤嚓园坛垸奈娠嫖完宗宸寇察尉层崇廪恸慰振捺摽擦昙晨朊柰标桧棕檐檩檫款污沄沅浍浣淙漂澹烩烷熨燮狯狺玩琮瓢畲瘭瘵皖瞟瞻礤示祟票祭禀禁穄竺粽纭绘综缥耘脍脘腙腻膘芫芸荟莞萘蒜蔚蔡蔻螵蟾襟言訄訇訾詈詹誉誊誓謇警譬谵贰赈赊赡踪躞辰辱运远郐酝镖镲阮际院震鞫韂顽飘骠鬃魂鲙鲩鳔鳚鼋",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 568,
+    "name": "发",
+    "characters": "废泼袯酦",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 385,
+    "name": "发_⿸(？)又",
+    "characters": "发",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 853,
+    "name": "乏",
+    "characters": "贬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 565,
+    "name": "幡_⿰巾⿳(？)米田",
+    "characters": "幡播潘燔番皤翻蕃藩虱蟠蹯鄱鲺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 502,
+    "name": "墦_⿰土⿳(？)米田",
+    "characters": "墦",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 753,
+    "name": "璠_⿰王⿳(？)米田",
+    "characters": "璠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 388,
+    "name": "反",
+    "characters": "叛坂扳板版畈皈舨贩返钣阪饭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 354,
+    "name": "匚",
+    "characters": "匜匝匠匡匣匦匪匮叵咂哐巨惬柩框榧汇眶砸笸筐箍箧篚诓钷",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 133,
+    "name": "方",
+    "characters": "仿傍嗾坊塄妨彷徼愣房搒放敫敷於施旁旃旄旅旆旋旌旎族旒旖旗昉枋楞榜檄淤滂漩激璇磅簇纺缴耪肪膀膂舫芳蒡蔟蝣螃访谤邀邡钫镑镞阏防鲂鳑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 633,
+    "name": "方_⿱亠(？)",
+    "characters": "方",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 926,
+    "name": "飞",
+    "characters": "飞",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 426,
+    "name": "啡_⿲口？(？)",
+    "characters": "啡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 425,
+    "name": "啡_⿲口(？)？",
+    "characters": "啡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 660,
+    "name": "榧_⿰木⿷匚⿰？(？)",
+    "characters": "榧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 659,
+    "name": "榧_⿰木⿷匚⿰(？)？",
+    "characters": "榧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 786,
+    "name": "篚_⿱⺮⿷匚⿰？(？)",
+    "characters": "篚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 785,
+    "name": "篚_⿱⺮⿷匚⿰(？)？",
+    "characters": "篚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 338,
+    "name": "剕_⿲？(？)刂",
+    "characters": "剕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 337,
+    "name": "剕_⿲(？)？刂",
+    "characters": "剕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 250,
+    "name": "偾_⿰亻⿱⿱十(？)贝",
+    "characters": "偾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 727,
+    "name": "瀵_⿰氵⿳米田⿱(？)八",
+    "characters": "瀵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 30,
+    "name": "丰",
+    "characters": "丰割契害峰帮彗恝慧挈揳梆楔沣烽瘛瞎砉碶禊篷绑缝耒艳葜蓬蚌蜂豁辖逢邦酆锋锲",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 696,
+    "name": "沨_⿰氵⿵(？)乂",
+    "characters": "沨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 217,
+    "name": "俸_⿰亻⿱？(？)",
+    "characters": "俸唪奉峄幸怿悻择捧棒箨绎芈释铎驿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 216,
+    "name": "俸_⿰亻⿱(？)？",
+    "characters": "俸嗪捧椿泰秦腠臻蓁蝽蠢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 424,
+    "name": "缶",
+    "characters": "啕徭掏摇淘瑶窑繇绹缶缸缺罂罄罅罐萄谣遥陶鳐",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 395,
+    "name": "夫",
+    "characters": "呋夫夹扶撵替潜窥肤芙蚨规趺辇鬶麸",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 634,
+    "name": "巿",
+    "characters": "旆沛肺芾霈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 158,
+    "name": "弗",
+    "characters": "佛怫拂氟沸狒绋艴茀费镄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 252,
+    "name": "甫",
+    "characters": "傅匍博哺圃埔捕搏敷晡浦溥牖礴簠簿缚脯膊莆葡蒲薄赙辅逋铺镈黼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 234,
+    "name": "阝",
+    "characters": "倻哪啊啷嘟坠堕娜婀屙帮廊廓挪掷揶梆椭椰榔滁瘾癃祁窿筇绑耶荫萨螂踯邓邗邙邛邝邡邢那邦邪邬邮邯邰邱邳邴邵邶邸邹邺邻邽邾郁郄郅郇郈郊郎郏郐郑郓郗郚郛郜郝郡郢郤郦郧部郫郭郯郴郸都郾郿鄂鄄鄌鄘鄙鄞鄢鄣鄯鄱鄹酃酆铘锕队阡阢阪阮阱防阳阴阵阶阻阼阽阿陀陂附际陆陇陈陉陋陌降限陔陕陛陟陡院除陧陨险陪陬陲陴陵陶陷隅隆隈隋隍随隐隔隗隘隙障隧隰隳骘",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 443,
+    "name": "父",
+    "characters": "嗲斧滏父爷爸爹釜",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 211,
+    "name": "付",
+    "characters": "俯腐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 10,
+    "name": "丐",
+    "characters": "丐钙",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 482,
+    "name": "甘",
+    "characters": "坩媒嵌某柑泔煤甘甙甜疳绀苷蚶谋邯酣钳",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 663,
+    "name": "橄_⿲木(？)攵",
+    "characters": "橄澉觐鄞阚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 325,
+    "name": "干",
+    "characters": "刊奸岸干平幸悍悻捍擀旰旱杆汗焊犴玕矸秆竿罕肝讦赶轩邗酐顸鼾",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 704,
+    "name": "淦_⿰氵⿱(？)？",
+    "characters": "淦",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 707,
+    "name": "港_⿰氵⿱⿱(？)八巳",
+    "characters": "港",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 472,
+    "name": "高",
+    "characters": "嚎",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 811,
+    "name": "膏_⿱⿳亠口⿵(？)口⺼",
+    "characters": "膏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 137,
+    "name": "戈",
+    "characters": "伐侥划哓嘎垡域娆尧峣彧惑戈戎戏戒戕或戗战戛戟戡戢戥截戬戮戳戴找挠晓曦栽桡械浇烧狨畿硗筏绒绕羲荛蕺蛲蜮裁诫谶贼跷载铙阀阈饶馘骁",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 672,
+    "name": "歌_⿰⿱⿹丁口⿹丁口⿱(？)人",
+    "characters": "歌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 934,
+    "name": "鬲_⿳一口⿵冂⿱丷(？)",
+    "characters": "鬲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 411,
+    "name": "艮",
+    "characters": "哏垠垦很恨恳根煺狠痕眼簋腿艮良艰茛裉褪跟退银限龈",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 567,
+    "name": "庚_⿸广(？)",
+    "characters": "庚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 857,
+    "name": "赓_⿸广⿱(？)贝",
+    "characters": "赓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 198,
+    "name": "更",
+    "characters": "便哽埂更梗硬筻粳绠缏鞭鲠",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 228,
+    "name": "工",
+    "characters": "倥功劲唝嗟崆嵯工左巧巩巫差巯式弑径恐扛拭控搓攻杠槎毁氢汞江泾溠滘痉瘥砼硁磋空窍筇筑箜红经缸羟肛胫腔茎茳荭虹蛩讧试豇贡蹉轻轼邛銎陉项颈鸿",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 394,
+    "name": "弓",
+    "characters": "吲塆弓引弗弘弛弟张弥弦弧弩弭弯弱弹强弼彀搦湾溺犟猕疆矧穹粥糨膙芎蚓襁躬镪鬻",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 536,
+    "name": "厷",
+    "characters": "宏竑肱郄闳雄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 185,
+    "name": "供_⿰亻⿱(？)八",
+    "characters": "供共冁哄展巷恭拱搌撒散暴槿横洪潢烘珙瑾璜癀碾磺簧粪芈蟥觐谨辗鄞霰鞴馑馓黄黉龚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 573,
+    "name": "廾",
+    "characters": "弁异弃弄弇弈弊彝戒拚械漭羿莽葬蟒诫",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 605,
+    "name": "贡",
+    "characters": "戆赣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 276,
+    "name": "苟",
+    "characters": "儆擎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 530,
+    "name": "媾_⿰女⿱(？)冉",
+    "characters": "媾篝耩觏遘鞲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 657,
+    "name": "夃",
+    "characters": "楹盈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 505,
+    "name": "谷",
+    "characters": "壑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 658,
+    "name": "榖_⿰⿳士冖禾⿱(？)又",
+    "characters": "榖",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 397,
+    "name": "瓜",
+    "characters": "呱孤弧狐瓜瓞瓠瓢瓣瓤窳胍菰觚",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 713,
+    "name": "冎",
+    "characters": "滑猾蓇馉骨骰骶骷骸骺骼髀髁髂髅髋髌髑髓鹘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 56,
+    "name": "乖",
+    "characters": "乖",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 310,
+    "name": "夬",
+    "characters": "决块夬快抉炔玦筷缺袂觖诀",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 624,
+    "name": "关",
+    "characters": "掷朕联踯送郑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 939,
+    "name": "鳏_⿰⿳⺈田一⿱罒(？)",
+    "characters": "鳏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 598,
+    "name": "毌",
+    "characters": "惯掼贯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 766,
+    "name": "盥_⿱⿲？水(？)皿",
+    "characters": "盥舆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 755,
+    "name": "瓘_⿰王⿳艹⿰口口⿰亻(？)",
+    "characters": "瓘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 283,
+    "name": "光",
+    "characters": "光咣幌恍晃桄耀胱觥辉",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 210,
+    "name": "广",
+    "characters": "俯唐嘛圹塘墉嬷席庀庄庆庇床庋序庐庑库应底庖店庙庚府庞废庠庤庥度座庭庳庵庶康庸庹庼庾廉廊廋廒廓廖廙廛廨廪惦慵慷扩掂搪摩摭旷桩渡溏漉濂瀌瀍犷瑭矿磨礳簏糖糜糠縻纩缠耱脏腐腑膺臁蔗蘑蘼螗蠊裤赃赓踮踱躔辘遮邝鄌鄘醾鏖镀镛镰镳靡魔鳙鹧鹰鹿麂麇麈麋麒麓麝麻麽麾",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 577,
+    "name": "归_⿰(？)彐",
+    "characters": "归",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 901,
+    "name": "龟",
+    "characters": "阄",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 935,
+    "name": "鬶_⿱⿰夫见⿳一口⿵冂(？)",
+    "characters": "鬶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 648,
+    "name": "氿",
+    "characters": "染",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 251,
+    "name": "鬼",
+    "characters": "傀嵬巍愧槐瑰隗鬼魁魂魃魄魅魆魇魈魉魍魏魑魔",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 940,
+    "name": "鳜_⿰⿳⺈田一⿸厂⿰屰⿱(？)人",
+    "characters": "鳜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 27,
+    "name": "丨",
+    "characters": "个修倏候叟吲嗖嫂川巾廋引弗悠搜攸旧溲滫瘦瞍矧筱艘莜蚓螋飕馊齑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 340,
+    "name": "果",
+    "characters": "剿夥巢棵祼稞窠缫蜾裸裹课踝锞颗馃骒髁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 334,
+    "name": "亥",
+    "characters": "刻劾咳垓孩核氦胲该赅阂陔颏骇骸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 98,
+    "name": "亥_⿱亠(？)",
+    "characters": "亥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 602,
+    "name": "憨_⿱⿰⿱(？)耳攵心",
+    "characters": "憨敢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 322,
+    "name": "函_⿶凵(？)",
+    "characters": "函涵菡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 643,
+    "name": "晗_⿰日⿱⿱人(？)口",
+    "characters": "晗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 732,
+    "name": "焓_⿰火⿱⿱人(？)口",
+    "characters": "焓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 541,
+    "name": "寒_⿳宀？(？)",
+    "characters": "寒斗於淤阏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 922,
+    "name": "颔_⿰⿱⿱人(？)口页",
+    "characters": "颔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 927,
+    "name": "号",
+    "characters": "饕鸮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 203,
+    "name": "禾",
+    "characters": "俐倭利和啾嗪委季嵇巍悸愀愁揪曦梨楸榖榛溱潲犁猁琇痢痿盉瞅矮禾秀私秃秆秉秋种科秒秕秘租秣秤秦秧秩秫秭积称秸移秽秾稀稂稃稆程稍税稔稗稚稞稠稣稳稷稻稼稽稿穄穆穑穗穰簃绣羲臻莉莠菌萎萩蓁藜蜊蝌诱诿透逶酥锈锹颓颖香馥馨鬏魏鳅麇黍黎黏",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 964,
+    "name": "龁_⿰⿱止⿶凵人⿱(？)乙",
+    "characters": "龁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 919,
+    "name": "鞨_⿰⿱廿？⿱日(？)",
+    "characters": "鞨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 918,
+    "name": "鞨_⿰⿱廿(？)⿱日？",
+    "characters": "鞨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 504,
+    "name": "壑_⿱⿰⿱(？)谷又土",
+    "characters": "壑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 460,
+    "name": "嘿_⿰口⿱(？)灬",
+    "characters": "嘿墨歉鹣黑黜黝黟黠黢黥黩黯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 824,
+    "name": "葓_⿱艹⿰氵⿱(？)八",
+    "characters": "葓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 830,
+    "name": "蕻_⿱艹⿰镸⿱(？)八",
+    "characters": "蕻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 194,
+    "name": "侯_⿰亻⿱(？)矢",
+    "characters": "侯假喉嘏堠暇猴瘊篌篼糇缑葭蔸遐霞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 886,
+    "name": "后",
+    "characters": "郈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 390,
+    "name": "后_⿸(？)口",
+    "characters": "后",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 225,
+    "name": "候_⿰亻⿰丨(？)",
+    "characters": "候",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 50,
+    "name": "乎",
+    "characters": "乎呼滹烀罅轷",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 420,
+    "name": "虍",
+    "characters": "唬嘘噱墟掳搋摅滤滹琥璩篪罅蘧虎虏虐虑虔虚虞虢褫觑谑遽醵",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 943,
+    "name": "隺",
+    "characters": "鹤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 580,
+    "name": "虎",
+    "characters": "彪饕",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 86,
+    "name": "互",
+    "characters": "互冱",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 230,
+    "name": "户",
+    "characters": "倨偏剧匾启唳妒屏庐戽戾房扁扃扅扇扈扉扊护捩掮摒棨沪炉煸煽牖犏碥篇綮编翩肇肩芦蝙褊谝蹁遍雇驴骗骟鳊",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 803,
+    "name": "耲_⿱耒⿳亠罒(？)",
+    "characters": "耲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 479,
+    "name": "圜_⿴囗⿳罒一(？)",
+    "characters": "圜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 719,
+    "name": "澴_⿰氵⿳罒一(？)",
+    "characters": "澴",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 946,
+    "name": "鹮_⿰⿳罒⿱一口(？)鸟",
+    "characters": "鹮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 317,
+    "name": "皇",
+    "characters": "凰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 361,
+    "name": "卉_⿱十(？)",
+    "characters": "卉奔算",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 432,
+    "name": "喙_⿰口⿱(？)豕",
+    "characters": "喙彖掾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 596,
+    "name": "惠_⿱(？)心",
+    "characters": "惠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 843,
+    "name": "蟪_⿰虫⿱(？)心",
+    "characters": "蟪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 140,
+    "name": "火",
+    "characters": "伙倓剡咴啖啾恢愀愁扊揪棂楸淡灭灯灰灵灶灸灼灾灿炀炅炉炊炎炒炔炕炖炙炜炝炟炫炬炭炮炯炱炳炷炸炻炼炽烀烁烂烃烊烘烙烛烜烟烤烦烧烨烩烫烬烯烷烺烽焊焌焐焓焕焖焙焚焜焯焰焱煅煊煌煜煤煨煲煳煸煺煽熄熔熘熜熠熥熨熵燃燊燎燏燔燠燥燧燮燹爆爝爨狄琰疢痰盔瞅碳秋罽羰耿荧荻菼萩诙谈躞逖郯钬锬锹鬏鳅",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 343,
+    "name": "丌",
+    "characters": "劓擤淠濞畀痹箅鼻鼾齁齉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 321,
+    "name": "击",
+    "characters": "击陆",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 67,
+    "name": "乩_⿰⿱(？)口乚",
+    "characters": "乩占坫帖店战拈桌毡沾点玷砧站粘苫觇贴钻阽鲇麒黏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 758,
+    "name": "畿_⿹⿱(？)戈田",
+    "characters": "畿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 963,
+    "name": "齑_⿱文⿲丿⿱⿰？(？)一丨",
+    "characters": "齑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 962,
+    "name": "齑_⿱文⿲丿⿱⿰(？)？一丨",
+    "characters": "齑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 503,
+    "name": "墼_⿱⿰(？)⿱几又土",
+    "characters": "墼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 793,
+    "name": "羁_⿱罒⿰⿱廿(？)马",
+    "characters": "羁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 165,
+    "name": "亼",
+    "characters": "佥俭剑捡敛检殓潋猃睑硷签脸蔹裣险验龠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 135,
+    "name": "及",
+    "characters": "伋及吸圾岌极汲笈级芨趿靸",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 372,
+    "name": "即_⿰(？)卩",
+    "characters": "即卿厩唧慨既暨概溉鲫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 675,
+    "name": "亟",
+    "characters": "殛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 93,
+    "name": "亟_⿱(？)一",
+    "characters": "亟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 607,
+    "name": "戢_⿹⿻口戈(？)",
+    "characters": "戢蕺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 867,
+    "name": "蹐_⿰⿱口？⿱(？)⺼",
+    "characters": "蹐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 866,
+    "name": "蹐_⿰⿱口(？)⿱？⺼",
+    "characters": "蹐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 96,
+    "name": "几",
+    "characters": "亢仉伉佩冗几凡凤凫凭凯凰凳剁叽吭咒哚唬坑垛墼壳夙嬴巩帆彀微恐抗搋搬朵机杭梵椴殳殴段殷殿毁毂毅沆没沿溦瀛炕煅玑琥疫瘢癜矶矾磐磬秃筑篪繄缎罄羸翳肌股肮臀航般船芟薇虎虢虮蛩褫觳讥设跺躲銎钒钪铅锻闶颃颓风飐飑飒飓飔飕飗飘飙饥馨骰麂",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 316,
+    "name": "己",
+    "characters": "凯剀圮垲妃屺岂己忌恺改杞桤皑纪芑觊记起跽配铠鱾",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 553,
+    "name": "嵴_⿰山⿱(？)⺼",
+    "characters": "嵴瘠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 196,
+    "name": "彐",
+    "characters": "侵刍剥垱埽妇妻寝寻岿帚归当录彗急慧扫挡挦档棂氯浔浸渌灵煞珰瘾皱碌祲禄秉稳筜箓绉绿荨虐裆诌谑趋逯邹铛锓隐隶雏雪驺骎鲟鳕鹐",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 578,
+    "name": "彑",
+    "characters": "彘彝",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 379,
+    "name": "旡",
+    "characters": "厩塈慨既暨概溉",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 239,
+    "name": "偈_⿰亻⿱日(？)",
+    "characters": "偈喝噶揭曷歇渴碣竭羯葛蔼蝎褐谒遏霭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 777,
+    "name": "祭_⿱⿰？(？)⿱二小",
+    "characters": "祭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 494,
+    "name": "塈_⿱⿰(？)旡土",
+    "characters": "塈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 298,
+    "name": "冀_⿱⿰？匕⿱田⿱(？)八",
+    "characters": "冀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 297,
+    "name": "冀_⿱⿰(？)匕⿱田⿱？八",
+    "characters": "冀北燕邶骥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 780,
+    "name": "穄_⿰禾⿳⿰？(？)二小",
+    "characters": "穄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 779,
+    "name": "穄_⿰禾⿳⿰(？)？二小",
+    "characters": "穄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 668,
+    "name": "檵_⿰木⿺⿳⿰纟纟一⿰纟纟(？)",
+    "characters": "檵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 931,
+    "name": "骥_⿰马⿳⿰？匕⿱田⿱(？)八",
+    "characters": "骥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 187,
+    "name": "夹",
+    "characters": "侠峡惬挟浃狭瘗硖箧荚蛱郏铗陕颊",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 357,
+    "name": "甲",
+    "characters": "匣厣呷岬押柙狎甲胛钾闸鸭",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 238,
+    "name": "假_⿰亻⿰(？)⿱？又",
+    "characters": "假嘏暇萋葭遐霞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 606,
+    "name": "戋",
+    "characters": "戋栈残浅溅盏笺线贱践钱饯",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 481,
+    "name": "坚_⿱⿰(？)又土",
+    "characters": "坚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 296,
+    "name": "兼_⿱丷(？)",
+    "characters": "兼嫌廉慊搛缣蒹谦赚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 619,
+    "name": "柬",
+    "characters": "拣斓楝澜炼练襕谏谰镧阑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 865,
+    "name": "蹇_⿳宀？⿱口(？)",
+    "characters": "蹇",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 539,
+    "name": "见",
+    "characters": "宽岘揽搅枧榄现砚窥笕缆舰苋蚬见观规觅视觇览觉觊觋觌觎觏觐觑靓髋鬶",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 690,
+    "name": "建",
+    "characters": "毽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 271,
+    "name": "僭_⿰亻⿱⿰？(？)日",
+    "characters": "僭簪谮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 270,
+    "name": "僭_⿰亻⿱⿰(？)？日",
+    "characters": "僭簪谮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 520,
+    "name": "姜_⿱(？)女",
+    "characters": "姜恙曦淦漾盖禚糕美羔羡羹釜镁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 273,
+    "name": "畺",
+    "characters": "僵疆礓缰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 437,
+    "name": "嗟_⿰口⿸(？)工",
+    "characters": "嗟嵯差瘥着磋蹉馐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 128,
+    "name": "卩",
+    "characters": "仰卯印即却卸卿叩命唧峁御抑报昂昴服柳爷疖聊脚茆茚菔赧迎铆鲫",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 534,
+    "name": "孑_(？)",
+    "characters": "孑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 524,
+    "name": "疌",
+    "characters": "婕捷睫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 743,
+    "name": "玠_⿰王⿱人(？)",
+    "characters": "玠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 333,
+    "name": "巾",
+    "characters": "刷匝吊咂啻啼埽嫦币市布帅帆帏帐帑帔帕帖帘帙帚帛帜帝帡带帧席帮帱帷常帻帼帽幂幄幅幌幔幕幛幞幡幢幪棉滞砸碲箍绵缔膪萜蒂谛蹄铞锦饰",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 117,
+    "name": "今_⿱人(？)",
+    "characters": "今劲吟含埝妗岑巯念捻泾痉矜稔经羟芩茎衾衿谂贪钤陉颈黔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 355,
+    "name": "斤",
+    "characters": "匠厮听哲哳嘶圻堑崭忻惭所折掀撕斥斧斩斫断斯新昕晢晰暂析椠欣沂浙淅渐澌祈簖芹菥蕲薪蜇蜥誓踅近逝錾锨靳颀",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 551,
+    "name": "钅",
+    "characters": "嵚揿衔钆钇针钉钊钋钌钍钎钏钐钒钓钔钕钗钘钙钚钛钝钞钟钠钡钢钣钤钥钦钧钨钩钪钫钬钭钮钯钰钱钲钳钴钵钷钹钺钻钼钽钾钿铀铁铂铃铄铅铆铈铉铊铋铌铍铎铐铑铒铕铗铘铙铚铛铜铝铞铟铠铡铢铣铤铥铧铨铩铪铫铬铭铮铯铰铱铲铳铴铵银铷铸铹铺铻铼铽链铿销锁锂锃锄锅锆锇锈锉锊锋锌锎锏锐锑锒锓锔锕锖锗锘错锚锛锜锝锞锟锡锢锣锤锥锦锧锨锩锪锫锬锭键锯锰锱锲锴锵锶锷锸锹锻锽锾锿镀镁镂镃镄镅镆镇镈镉镊镋镌镍镎镏镐镑镒镓镔镖镗镘镚镛镜镝镞镠镡镢镣镤镥镦镧镨镩镪镫镬镭镯镰镱镲镳镴镵镶",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 491,
+    "name": "堇_⿱(？)？",
+    "characters": "堇嶙桀洚磔磷粼绛膦舛舜舞辚逄遴降鳞麟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 744,
+    "name": "琎_⿰王⿺(？)井",
+    "characters": "琎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 677,
+    "name": "殣_⿰歹⿱？(？)",
+    "characters": "殣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 676,
+    "name": "殣_⿰歹⿱(？)？",
+    "characters": "殣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 88,
+    "name": "井",
+    "characters": "井琎耕肼讲进阱",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 331,
+    "name": "刭_⿰(？)刂",
+    "characters": "刭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 810,
+    "name": "胫_⿰⺼⿱(？)工",
+    "characters": "胫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 184,
+    "name": "冂",
+    "characters": "侗倜偿冈刚南同周啁喃嗝嘀垌塥嫡尚岗峒巾徜恫惆惘惝摘敞桐楠氅洞淌滴炯熵牚献硐碉稠筒纲绸网罔罱翮耥肉胴腩膈苘茼蜩蝻融调谪谳趟蹢躺辋迥酮钢铜镉镝隔雕鬲鬶鬻魍鲷鹝",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 471,
+    "name": "冋",
+    "characters": "嚆嵩扃搞敲槁犒稿篙翯高",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 423,
+    "name": "冏",
+    "characters": "商墒橘潏燏裔谲鹬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 389,
+    "name": "丩",
+    "characters": "叫收纠赳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 60,
+    "name": "九",
+    "characters": "九仇匦宄尻抛旭旮旯杂犰究艽訄轨馗鸠",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 44,
+    "name": "久",
+    "characters": "久柩灸玖疚羑",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 726,
+    "name": "韭",
+    "characters": "瀣",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 232,
+    "name": "臼",
+    "characters": "倪叟嗖嫂廋掐搜桕毁溲滔潟焰猊瘦睨瞍稻臼臾舀舂舄舅艘萏螋裒谄蹈阋阎陷霓韬飕馅馊鲵鼠鼢鼩鼫鼬鼯鼱鼷鼹",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 545,
+    "name": "局_⿵(？)口",
+    "characters": "局锔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 616,
+    "name": "巨",
+    "characters": "拒柜渠炬矩磲苣蕖讵距",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 560,
+    "name": "巨_⿷匚(？)",
+    "characters": "巨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 631,
+    "name": "具",
+    "characters": "攥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 212,
+    "name": "俱_⿰亻⿱(？)八",
+    "characters": "俱具惧犋真缜镇颠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 924,
+    "name": "飓_⿺⿵几乂⿱(？)八",
+    "characters": "飓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 629,
+    "name": "撅_⿰扌⿸厂⿰屰⿱(？)人",
+    "characters": "撅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 543,
+    "name": "亅",
+    "characters": "小",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 535,
+    "name": "孓",
+    "characters": "孓",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 341,
+    "name": "欮",
+    "characters": "劂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 378,
+    "name": "厥_⿸厂⿰屰⿱(？)人",
+    "characters": "厥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 742,
+    "name": "獗_⿰犭⿸厂⿰屰⿱(？)人",
+    "characters": "獗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 828,
+    "name": "蕨_⿱艹⿸厂⿰屰⿱(？)人",
+    "characters": "蕨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 664,
+    "name": "橛_⿰木⿸厂⿰屰⿱(？)人",
+    "characters": "橛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 895,
+    "name": "镢_⿰钅⿸厂⿰屰⿱(？)人",
+    "characters": "镢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 875,
+    "name": "蹶_⿰⿱口？⿸厂⿰屰⿱(？)人",
+    "characters": "蹶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 363,
+    "name": "卡",
+    "characters": "卡咔拤胩",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 327,
+    "name": "开",
+    "characters": "刑型妍岍并开形研硎笄荆趼邢钘锎",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 349,
+    "name": "勘_⿰⿱？⿺(？)八力",
+    "characters": "勘湛葚谌鹡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 822,
+    "name": "莰_⿱艹⿰土⿱(？)人",
+    "characters": "莰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 499,
+    "name": "墈_⿲土⿱？⿺(？)八力",
+    "characters": "墈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 498,
+    "name": "墈_⿲土⿱(？)⿺？八力",
+    "characters": "墈",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 770,
+    "name": "瞰_⿲目(？)攵",
+    "characters": "瞰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 206,
+    "name": "丂",
+    "characters": "俜兮号娉巧拷曦朽枵栲烤窍粤羲考聘铐骋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 907,
+    "name": "靠_⿳？口⿰？(？)",
+    "characters": "靠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 906,
+    "name": "靠_⿳？口⿰(？)？",
+    "characters": "靠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 738,
+    "name": "牁_⿰(？)⿹丁口",
+    "characters": "牁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 284,
+    "name": "克",
+    "characters": "克兢氪",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 772,
+    "name": "硁_⿰石⿱(？)工",
+    "characters": "硁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 68,
+    "name": "口",
+    "characters": "乩乱亨享京亭亮亳亶亸估伽何佝佶侃侗侣促俗保信俣倍倚倜倞倨做停偿傥僖僦儋兄兑党兽况冶凉凛凳别刮剅剐剖剞剧副割加劬劭勋勍匐卟占厨口古句另叨叩只叫召叭叮可台叱史右叵叶号司叹叻叼叽吁吃各吆合吉吊同名后吏吐向吓吕吗君吝吞吟吠吡吣否吧吨吩含听吭吮启吱吲吴吵吸吹吻吼吾呀呃呆呈告呋呐呓呔呕呖呗员呙呛呜呢呤呦周呱呲味呵呶呷呸呻呼命咀咂咄咆咋和咎咏咐咒咔咕咖咙咚咛咝咣咤咦咧咨咩咪咫咬咭咯咱咳咴咸咻咽咿哀品哂哄哆哇哈哉哌响哎哏哐哑哓哔哕哗哙哚哝哞哟哥哦哧哨哩哪哭哮哲哳哺哼哽哿唁唆唇唉唏唐唑唔唛唝唠唢唣唤唧唪唬售唯唱唳唷唼唾唿啁啃啄啉啊啐啕啖啜啡啤啥啦啧啪啬啭啮啰啴啵啶啷啸啻啼啾喀喁喂喃善喇喈喉喊喋喏喑喔喘喙喜喝喟喤喧喱喳喵喷喹喻喽喾嗄嗅嗉嗌嗍嗑嗒嗓嗔嗖嗜嗝嗞嗟嗡嗣嗤嗥嗦嗨嗪嗫嗬嗯嗲嗳嗵嗷嗽嗾嘀嘁嘈嘉嘌嘎嘏嘘嘚嘛嘞嘟嘡嘣嘤嘧嘬嘭嘱嘲嘴嘶嘹嘻嘿噀噌噍噎噔噗噙噜噢噤器噩噪噫噬噱噶噻噼嚄嚅嚆嚎嚏嚓嚚嚣嚯嚷嚼囊囔回固圄圆坫坷垌垢垧埕埙埚域培埼堂堌堡塔塘塥塾墙墩壁壕壤壹够奇如始姑姞娟娱娲婀婷嫡嫦嫱嬉嬖嬗嬴孰客宫害容寄富寤尚就局居屙岢岣岵峒峪崎崞崮嵩嶝帖帜常幅店廓廪弇彧影徊徜怊怙怠怡总恕恪恫恬恰悒悟悦惆惇惊惑惝惦愕感慥憝憩憬憾懿或战戢扈扣抬拈拐拘招括拮拾拿挹捂捃捉捌捐损据掂掊掌掎掠揖搁搞搪搭摘撂撑撷撼擅操擘攘攮故敌敞敦敬敲斝旖昭晌晗晤景晷智晾暾曩朐杏束枯枳枵架枷枸柯栝格桐桔梏梧棁棠椁椅椋椐楫榀榈榕槁樘樯橙橱檀檐檗檠檩欲歌歙殆殒殪毡毫氅河治沼沽沾沿泃洁洄洛洞洳洺活洽浞浥浩浯浴涓涡涢涪涸淌淳渑湉湖溏溶滘滴漪潞澄澡澧澶澹濠瀛瀹灌灏炯炱点炽烙烹焐焓焙煦照煲煳熔熟熵熹燕燥燮牁牚牯牾犄犒狗狷狺猄猗猞猢猿獾玷珂珈珞琚琦琼瑚瑢瑭璐璟璧璪瓘瓤瓿甓甜略畸疴痂痘痞痦痴痼瘩瘸癖登皓盒眙瞎瞠瞪瞻知短砧硌硐碉碚碱磴礅祜祝祠祸禀福禧禳积秸稆程税稠稿穑穰窖窘窝站竞笞笤笥笱笳笸筒答筘筼箴篙簉簦粘糊糖糙絮织绍结给络绢绤绮绳绸绺缄缉缬缮缲缳罐罟群羸翕翮翯耠耥职聒聪胎胡胳胴脱脶腒腭膈膏膛膪膳膻臂臊舌舍舐舒舔舸船苔苕苘苛苟苦苫茄茗茴茹茼荷莒莙莴菇菏菩萜营萼落葆葫葶葺蒟蒿蓉蓓蔷蕺薜薹藁藻蘘虞虽蛄蛔蛞蛤蜈蜎蜕蜗蜘蜩蜮蝇蝠蝴融螗螳蟮蟾蠃衙袁袈袼裎裕裙裳裾褒褓褡襄襞觇觱言訄訇訾詈詹誉誊誓謇警譬诂诃识词诏诒诘话诟语误诰说调谅谆谔谠谪谵谷豁豆豇豉豌豪貂貉贴贶贺贻赂赏赔赡赢超趟足趴趵趸趺趼趾趿跃跄跆跋跌跎跏跐跑跖跗跚跛距跞跟跣跤跨跪跬路跳践跶跷跸跹跺跻跽踅踉踊踌踏踔踝踞踟踢踣踩踪踬踮踯踱踵踶踹踺踽蹀蹁蹂蹄蹅蹇蹈蹉蹊蹋蹐蹑蹒蹓蹙蹜蹢蹦蹩蹬蹭蹯蹰蹲蹴蹶蹼蹽蹾蹿躁躅躇躏躐躔躜躞躺轱轲轵轺辂辌辐辑辔辕辖辜辞辟迢迥迦迨适逅逗逞造逼避邑邕邰邵郚郜郡郢郤郧部郭鄂鄌鄙鄯酃酆酤酩酪酮酲酷醅醇醐醴鐾钴钷钻铅铜铝铞铪铬铭铷铻锃锅锆锐锔锕锜锢锫锯锷锿镉镋镎镐镗镝镦镫镵镶问闾阁阅阈阔阽阿陨陪隔雒雕露霹靠鞫韂韶颉颌颔颚额颢颤颧飐饲饴饷饸饹馕馘驹驾骀骂骆骑骧骷骺骼髂高髫髻鬟鬲鬶鬻鲇鲐鲪鲴鲷鲸鲾鳄鳝鳡鳢鸣鸪鸲鸹鸽鹃鹄鹆鹑鹕鹗鹝鹫鹭鹮鹳黇黏黠黥黾鼋鼍鼩鼯齁齉龆龉龊龛龠",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 435,
+    "name": "喾_⿳(？)牛口",
+    "characters": "喾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 179,
+    "name": "亏",
+    "characters": "侉刳匏圬垮夸愕挎樗瓠绔肟胯腭萼谔跨鄂锷雩颚鳄鹗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 84,
+    "name": "亏_⿱二(？)",
+    "characters": "亏污",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 358,
+    "name": "匮_⿷匚⿱(？)贝",
+    "characters": "匮愦横橐溃潢璜癀磺篑簧缂缱聩蒉蟥谴革靳靴靶靼鞅鞋鞍鞑鞒鞘鞠鞣鞫鞭鞯鞲鞴鳓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 916,
+    "name": "鞡_⿲⿱廿(？)扌立",
+    "characters": "鞡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 549,
+    "name": "来",
+    "characters": "崃徕慭梾涞睐莱赉铼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 651,
+    "name": "兰",
+    "characters": "栏烂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 547,
+    "name": "岚_⿱山⿵(？)乂",
+    "characters": "岚枫疯砜讽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 570,
+    "name": "廊_⿸广⿰(？)阝",
+    "characters": "廊榔螂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 168,
+    "name": "耂",
+    "characters": "佬储哮嗜嘟堵奢姥孝屠拷教暑曙栲栳楮槠橥渚潴烤煮猪睹箸绪署翥老考耄者耆耋著蓍薯褚诸赌赭躇都酵铐铑锗阇鳍",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 52,
+    "name": "乐",
+    "characters": "乐栎泺烁砾跞轹铄",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 77,
+    "name": "了",
+    "characters": "了亨哼子承烹疗辽钌",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 348,
+    "name": "勒_⿰⿱廿(？)力",
+    "characters": "勒",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 789,
+    "name": "耒",
+    "characters": "籍耔耕耖耗耘耙耜耠耢耥耦耧耨耩耪耰耱耲藉藕诔",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 452,
+    "name": "嘞_⿰口⿰⿱廿(？)力",
+    "characters": "嘞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 835,
+    "name": "藜_⿱艹⿳⿰禾？人(？)",
+    "characters": "藜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 834,
+    "name": "藜_⿱艹⿳⿰禾(？)人？",
+    "characters": "藜黎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 954,
+    "name": "黧_⿱⿰？？⿱(？)灬",
+    "characters": "黧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 953,
+    "name": "黧_⿱⿰？(？)⿱？灬",
+    "characters": "黧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 952,
+    "name": "黧_⿱⿰(？)？⿱？灬",
+    "characters": "黧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 204,
+    "name": "里",
+    "characters": "俚僮厘哩喱埋墅娌幢廛悝憧撞曈橦潼瀍狸理疃瞳童缠艟躔里重野量锂霾鲤",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 114,
+    "name": "力",
+    "characters": "仂伤伽别力劝功加务劢劣动助努劫劬劭励劲劳劾势勃勇勉勋勍勐勒勘勚募勤勰历另叻呖呦咖哿唠嘉嘞坜坳墈夯崂幼恸抛拐拗捞掳枥架枷沥涝渤珈甥男疬痂痨瘸穷窈笳笾筋耢肋舅苈茄荔虏蚴袈贺跏边迦铹锄雳雾靿饬驾鳓黝",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 106,
+    "name": "立",
+    "characters": "亲倍僮剖唼啦啻喑噫垃培境妾嫜嶂幛幢彰意愔憧戆拉掊接揞搒撞昱暗曈榇樟橦歆泣涪漳潼焙煜獍獐璋瓿疃瘴癔瞳碚窨竑竖站竞竟章竣童竦竭端笠粒翊翌膪臆艟菩蒟蓓薏蟑谙赔赣踣辛部鄣醅锫镜镱陪障霎靖鞡音韵韶飒黯",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 175,
+    "name": "吏",
+    "characters": "使",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 39,
+    "name": "丽_⿱一⿰(？)？",
+    "characters": "丽俪卵孵逦郦酾骊鲡鹂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 490,
+    "name": "隶",
+    "characters": "埭康慷棣糠逮",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 721,
+    "name": "濂_⿰氵⿸广⿱丷(？)",
+    "characters": "濂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 813,
+    "name": "臁_⿰⺼⿸广⿱丷(？)",
+    "characters": "臁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 896,
+    "name": "镰_⿰钅⿸广⿱丷(？)",
+    "characters": "镰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 844,
+    "name": "蠊_⿰虫⿸广⿱丷(？)",
+    "characters": "蠊",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 429,
+    "name": "良",
+    "characters": "啷嚼娘悢朗浪烺爝爵狼琅稂粮莨蒗踉郎酿锒阆食飧飨餍餐餮饔饕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 24,
+    "name": "两",
+    "characters": "两俩懑满瞒螨蹒辆颟魉",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 105,
+    "name": "亮_⿳亠口(？)",
+    "characters": "亮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 877,
+    "name": "蹽_⿰⿱口？⿳(？)曰小",
+    "characters": "蹽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 876,
+    "name": "蹽_⿰⿱口(？)⿳？曰小",
+    "characters": "蹽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 267,
+    "name": "僚_⿰亻⿳(？)曰小",
+    "characters": "僚嘹寮撩潦燎獠瞭缭镣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 944,
+    "name": "鹩_⿰⿳(？)曰小鸟",
+    "characters": "鹩",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 879,
+    "name": "躐_⿰⿱口？⿳巛？(？)",
+    "characters": "躐邋镴鬣鼠鼢鼩鼬鼯鼱鼷鼹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 717,
+    "name": "林",
+    "characters": "潸爨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 34,
+    "name": "临_⿰？⿱？(?)",
+    "characters": "临漉簏辘麒麓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 33,
+    "name": "临_⿰？⿱(？)?",
+    "characters": "临兰兹嗌夔孳尴嵫惘慈拦揽榄槛溢滋滥煎益监磁箭篮糍缆缢罔翦蓝蠲褴览谥辋鉴镒隘魍鹚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 32,
+    "name": "临_⿰(？)⿱？?",
+    "characters": "临尴悭揽榄槛滥监篮紧缆蓝褴览鉴铿鲣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 752,
+    "name": "璘_⿰王⿱米⿰夕(？)",
+    "characters": "璘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 771,
+    "name": "瞵_⿰目⿱米⿰夕(？)",
+    "characters": "瞵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 149,
+    "name": "伶_⿰亻⿱人(？)",
+    "characters": "伶冷呤囹岭怜拎柃泠玲瓴翎聆苓蛉邻铃零领鸰龄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 796,
+    "name": "羚_⿰？⿱人(？)",
+    "characters": "羚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 124,
+    "name": "令_⿱人(？)",
+    "characters": "令",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 870,
+    "name": "蹓_⿰⿱口？⿱⿰？(？)田",
+    "characters": "蹓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 869,
+    "name": "蹓_⿰⿱口？⿱⿰(？)？田",
+    "characters": "蹓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 868,
+    "name": "蹓_⿰⿱口(？)⿱⿰？？田",
+    "characters": "蹓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 661,
+    "name": "榴_⿰木⿱(？)田",
+    "characters": "榴溜熘留瘤籀遛镏馏骝鹠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 925,
+    "name": "飗_⿰⿵几乂⿱(？)田",
+    "characters": "飗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 288,
+    "name": "六",
+    "characters": "兖冥暝溟瞑蓂螟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 400,
+    "name": "龙",
+    "characters": "咙垄垅宠庞拢昽栊泷珑眬砻笼聋胧茏袭陇龙龚龛",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 485,
+    "name": "卢",
+    "characters": "垆栌泸胪舻轳颅鲈鸬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 365,
+    "name": "卤_⿱⺊(？)",
+    "characters": "卤躐邋镴鬣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 947,
+    "name": "鹿",
+    "characters": "麟",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 715,
+    "name": "潞_⿲氵⿱口(？)⿱夂口",
+    "characters": "潞璐趴趵趺趼趾趿跃跄跆跋跌跎跏跑跖跗跚跛距跞跟跣跤跨跪跬路跳践跶跷跸跹跺跻跽踉踊踌踏踔踝踞踟踢踣踩踪踬踮踯踱踵踶踹踺踽蹀蹁蹂蹄蹈蹉蹊蹋蹑蹒蹦蹬蹭蹯蹰蹲蹴蹶蹼蹿躁躅躇躏躐躔躜躞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 945,
+    "name": "鹭_⿱⿰⿱口(？)⿱夂口鸟",
+    "characters": "鹭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 904,
+    "name": "露_⿱雨⿰⿱口(？)⿱夂口",
+    "characters": "露",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 652,
+    "name": "栾_⿳亠(？)木",
+    "characters": "栾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 373,
+    "name": "卵_⿰(？)？",
+    "characters": "卵孵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 308,
+    "name": "马",
+    "characters": "冯吗妈犸玛码祃笃羁腾蓦蚂闯马驭驮驯驰驱驳驴驵驶驷驸驹驺驻驼驽驾驿骀骁骂骄骅骆骇骈骊骋验骍骎骏骐骑骒骓骖骗骘骙骚骛骜骝骞骟骠骡骢骣骤骥骧",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 522,
+    "name": "毛",
+    "characters": "娓尾撬旄橇毛毡毪毫毯毳毵毹毽氅氆氇氍滗牦眊笔耄耗芼蚝髦麾",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 526,
+    "name": "矛",
+    "characters": "婺懋揉柔橘潏燏猱瞀矛矜糅茅蝥蟊谲蹂鍪鞣骛鹜鹬",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 369,
+    "name": "卯_⿰(？)卩",
+    "characters": "卯卿峁昴柳聊茆铆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 855,
+    "name": "贸_⿱⿰(？)刀贝",
+    "characters": "贸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 846,
+    "name": "袤_⿳亠(？)？",
+    "characters": "袤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 45,
+    "name": "么",
+    "characters": "么仫嬷麽",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 887,
+    "name": "郿_⿰⿸(？)目阝",
+    "characters": "郿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 685,
+    "name": "每",
+    "characters": "毓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 683,
+    "name": "每_⿱(？)母",
+    "characters": "每",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 799,
+    "name": "美",
+    "characters": "羹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 527,
+    "name": "媚_⿰女⿸(？)目",
+    "characters": "媚嵋楣湄猸眉镅鹛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 126,
+    "name": "门",
+    "characters": "们娴悯扪搁斓榈润涧澜焖痫简蔺裥襕谰躏钔锎锏镧门闩闪闭问闯闰闱闲闳间闵闶闷闸闹闺闻闼闽闾闿阀阁阂阃阄阅阆阇阈阉阊阋阌阍阎阏阐阑阒阔阕阖阗阘阙阚鹇",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 909,
+    "name": "靡_⿸广⿱⿰木木⿰？(？)",
+    "characters": "靡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 908,
+    "name": "靡_⿸广⿱⿰木木⿰(？)？",
+    "characters": "靡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 837,
+    "name": "蘼_⿱艹⿸广⿱⿰木木⿰？(？)",
+    "characters": "蘼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 836,
+    "name": "蘼_⿱艹⿸广⿱⿰木木⿰(？)？",
+    "characters": "蘼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 249,
+    "name": "米",
+    "characters": "偻僳咪喽墦奥娄屎屡屦嵝嶓嶙幡彝懊掬搂播擞敉数料断楼洣渊溇潘澳瀵燔燠璘璠璨番瘘皤眯瞵磷窭篓簖米籴类籼籽粉粑粒粕粗粘粜粝粞粟粤粥粪粮粱粲粳粹粼粽精糁糅糇糈糊糌糍糕糖糗糙糜糟糠糨糯糵继缕翻耧脒膦菊蒌蕃薮藩蝼蟋蟠褛谜蹯辚迷遴鄱醚醾镂鞠髅鬻鳞麋麟",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 197,
+    "name": "冖",
+    "characters": "侵停冗写军农冠冢冤冥劳勃受叠唠嗦嗳噎埽壕壳壶壹婷嫒孛学寝崂嵘帚带幂幪彀恽悖懵懿挥捞授搅斝晕晖暝暧朦榖榷橐檬殪毂毫浑浡浸涝渤溟滘滞滢潆濠爱牵獴珲甍痨皲睿瞑瞢瞬礞祲索绶翚耢脖舜艨茔茕荣荤荥荦荧荸莹莺萤营萦葶蒙蓂蓥蓿蔻薨薹蝾螟蠓裈裳觉觳诨豪赍赏辉郓铹锓阌饽骎鲎鹁鹲黉",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 441,
+    "name": "糸",
+    "characters": "嗦彝攥潆",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 146,
+    "name": "宀",
+    "characters": "伫佗倌傧剜割咛咤啶喀喧嘧噻嚓坨垞垸塞夤姹婉婶嫁嫔字宁它宄宅宇守安宋完宏宓宕宗官宙定宛宜宝实宠审客宣室宥宦宪宫宬宰害宴宵家宸容宽宾宿寂寄寅密寇富寐寒寓寝寞察寡寤寥寨寮寰崇惋拧按揎搴摈擦晏暄柁柠案桉棕棺楦榕槟檫殡氨沱泞浣涫淀淙渲溶滓滨演灾烷煊熔牢狞狩琬琮琯瑄瑢畹皖瞎砣碇碗碹稼穴管箢粽纻综绽绾缤缩聍胺脘腕腙腚膑舵苎茓莞菀菅菪萱葖蓉蛇蜜蜿褰謇诧谊豁豌贮赛跎踪蹇蹜辖逭酡铊铵锭镓镔镲陀院靛鞍额馆驼骞髂髋髌鬃鬓鲩鳤鸵鼹",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 695,
+    "name": "丏",
+    "characters": "沔眄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 285,
+    "name": "免_⿱⺈(？)",
+    "characters": "免冕勉娩挽搀晚浼馋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 709,
+    "name": "面",
+    "characters": "湎缅腼面靥",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 59,
+    "name": "乜",
+    "characters": "乜",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 548,
+    "name": "民",
+    "characters": "岷抿民氓泯珉眠缗苠",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 347,
+    "name": "皿",
+    "characters": "勐嗌嗑媪孟尴愠揾楹槛氲温溘溢滥猛瘟皿盂盅盆盈盉益盍盎盏盐监盒盔盖盗盘盛盟盥盦瞌磕篮簋簠缢腽艋蓝蕰蕴蛊蜢螠蠲血褴谥谧辒醢醯锰镒阖隘韫馌鳁",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 615,
+    "name": "末",
+    "characters": "抹末沫秣茉袜靺",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 912,
+    "name": "靺_⿰⿱廿(？)末",
+    "characters": "靺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 687,
+    "name": "牟",
+    "characters": "毪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 193,
+    "name": "母",
+    "characters": "侮嗨姆悔拇敏晦梅每毒海碡繁纛莓蘩诲酶霉鳘",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 682,
+    "name": "母_(？)",
+    "characters": "母",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 138,
+    "name": "木",
+    "characters": "休保傈凇刹剁厢呆咻哚啉喋喳嗓嘛噤噪困垛堞堡娴婪媒嬷孀宋寨嵖嵘床庥弑彩彬悃想憷懋捆探揉揸搡搽摩操攀晰木札朴朵机朽杀杂权杆杈杉杌李杏材村杓杖杜杞束杠条杧杨杪杭杯杰杲杳杵杷杻杼松板极构枇枉枋析枕林枘枚果枝枞枢枥枧枨枪枫枭枯枰枳枵架枷枸柁柃柄柈柏某柑柒染柔柘柙柚柜柝柞柠柢查柩柯柰柱柳柴柽柿栀栅标栈栉栊栋栌栎栏树栒栓栖栗栝栟校栩株栲栳样核根格栽栾桀桁桂桃桄桅框案桉桊桌桎桐桑桓桔桕桡桢档桤桥桦桧桨桩桫桴桶桷梁梃梅梆梏梓梗梢梦梧梨梭梯械梳梵梽梾检棁棂棉棋棍棒棕棚棠棣棨棬森棰棱棵棹棺棻棼椁椅椋植椎椐椑椒椟椠椤椭椰椴椽椿楂楔楗楚楝楞楠楣楦楫楮楯楷楸楹楼榀概榄榆榇榈榉榍榔榕榛榜榧榨榫榭榴榷榻槁槊槌槎槐槔槚槛槜槟槠槭槲槽槿樊樗樘樟模樨横樯樱樵樽樾橄橇橐橘橙橛橡橥橦橱橹橼檀檄檎檐檑檗檠檩檫檬檵沐涤淅淋深渠渣渫湘溧滦漆漤澡焚煤煲燊燥牒猱猹琛琳璪痫相睬碟碴磉磔磨磲礳禁算箱篥糅糜縻绦缃缲耱脎膝臊臬茶荣菘菜菥葆蕖藁藻蘑蘖蘼蜥蝶蝾褒褓襟襻谋谍貅跺踩蹀蹂蹅躁躲郴醾采铩镍闲阃集霖霜靡鞣颡馇髹魔鲦鲽鸺鹇麓麻麽麾",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 235,
+    "name": "目",
+    "characters": "值冒厢嗔埴填媚孀嵋帽循想慎懵攫植楣楯殖氍泪渺湄湘湨滇濉猸瑁癯目盯盱盲直相盹盼盾省眄眇眈眉眊看眍眙眚眠眢眦眨眩眬眭眯眵眶眷眸眺眼着睁睃睇睐睑睚睛睡睢督睥睦睨睫睬睹睽睿瞀瞄瞅瞌瞍瞎瞑瞒瞟瞠瞢瞥瞧瞩瞪瞬瞭瞰瞳瞵瞻瞽瞿矍矗窅箱篡纂缃缈置苜蠼衢遁郿钼镅阒阗霜鹛鼎鼐鼒",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 501,
+    "name": "墓_⿳艹(？)土",
+    "characters": "墓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 414,
+    "name": "哪_⿲口(？)阝",
+    "characters": "哪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 523,
+    "name": "娜_⿲女(？)阝",
+    "characters": "娜挪那",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 43,
+    "name": "乃",
+    "characters": "乃仍奶孕尕扔携槜氖琇秀绣艿莠诱透锈镌隽鼐",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 362,
+    "name": "南_⿱十⿵冂(？)",
+    "characters": "南喃圉楠献罱腩蝻谳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 477,
+    "name": "囊_⿳(？)⿰口口？",
+    "characters": "囊囔攮蠹馕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 961,
+    "name": "齉_⿰⿳自田丌⿳？⿰口口(？)",
+    "characters": "齉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 960,
+    "name": "齉_⿰⿳自田丌⿳(？)⿰口口？",
+    "characters": "齉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 531,
+    "name": "疒",
+    "characters": "嫉疔疖疗疙疚疝疟疠疡疢疣疤疥疫疬疭疮疯疰疱疲疳疴疵疸疹疼疽疾痂痃痄病症痈痉痊痍痒痔痕痘痛痞痢痣痤痦痧痨痪痫痰痱痴痹痼痿瘁瘃瘅瘆瘊瘌瘐瘗瘘瘙瘛瘟瘠瘢瘤瘥瘦瘩瘪瘫瘭瘰瘳瘴瘵瘸瘼瘾瘿癀癃癌癍癔癖癜癞癣癫癯蒺",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 693,
+    "name": "內",
+    "characters": "汭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 301,
+    "name": "内",
+    "characters": "内剐呐呙埚娲枘涡祸窝纳肭脶芮莴蚋蜗衲讷钠锅",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 635,
+    "name": "尼",
+    "characters": "旎铌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 377,
+    "name": "屰",
+    "characters": "厥嗍塑搠撅朔槊橛獗蒴蕨蹶逆镢阙鳜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 566,
+    "name": "年",
+    "characters": "年",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 226,
+    "name": "廿",
+    "characters": "借勒厝嘞席度庶庹廿惜措摭昔渡灞燕猎缂羁腊蔗蜡踱遮醋错镀霸革靰靳靴靶靸靺靼靽靿鞁鞅鞋鞍鞑鞒鞘鞠鞡鞣鞧鞨鞫鞭鞯鞲鞴韂鳓鹊鹧",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 315,
+    "name": "鸟",
+    "characters": "凫岛捣枭茑莺袅鸟鸠鸡鸢鸣鸤鸥鸦鸨鸩鸪鸫鸬鸭鸮鸯鸰鸱鸲鸳鸵鸶鸷鸸鸹鸺鸻鸼鸽鸾鸿鹀鹁鹂鹃鹄鹅鹆鹇鹈鹉鹊鹋鹌鹎鹏鹐鹑鹕鹗鹘鹚鹛鹜鹝鹞鹟鹠鹡鹣鹤鹦鹧鹨鹩鹪鹫鹬鹭鹮鹰鹱鹲鹳",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 130,
+    "name": "牛",
+    "characters": "件侔哞喾墀廨懈樨澥牛牝牟牡牢牦牧物牮牯牲牵特牺牾犀犁犄犊犋犍犏犒犟犨獬眸荦蛑蟹解邂",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 192,
+    "name": "农",
+    "characters": "侬哝浓秾脓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 306,
+    "name": "农_⿻冖(？)",
+    "characters": "农哀婊旅派滚猿磙缳膂蒎蓑衣表衮衰衷袁袤裒裱裹褒辕锿鬟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 160,
+    "name": "女",
+    "characters": "佞倭偻努呶唼喽嘤囡堰女奴奶奸她好妁如妃妄妆妇妈妊妍妒妓妖妗妙妞妣妤妥妨妩妪妫妮妯妲妹妻妾姆姊始姐姑姒姓委姗姘姚姜姝姞姣姥姨姬姹姻姽姿威娃娄娅娆娇娈娉娌娑娓娘娜娟娠娣娥娩娱娲娴娶娼婀婆婉婊婕婚婞婢婧婪婳婴婵婶婷婺婿媒媚媛媪媲媳媵媸媾嫁嫂嫉嫌嫒嫔嫖嫘嫚嫜嫠嫡嫣嫦嫩嫪嫫嫱嬉嬖嬗嬴嬷孀孥孬安屡屦崴嵝巍帑弩怒恕按接揠搂撄擞数晏案桉楼樱氨汝洳溇漤瀛璎痿瘘瘿矮砮窭篓絮绥缕缨耍耧胬胺腰茹荽菇萋萎葳蒌薅薮蝼褛要诿逶郾钕铵铷镂霎鞍馁驽髅魏鹦鼹",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 760,
+    "name": "疟_⿸疒(？)",
+    "characters": "疟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 467,
+    "name": "噢_⿰口⿱(？)大",
+    "characters": "噢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 213,
+    "name": "俳_⿲亻(？)？",
+    "characters": "俳匪婊徘悱悲扉排斐痱绯罪翡腓菲蜚表裱裴诽辈霏非韭鲱",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 741,
+    "name": "牌_⿰片⿱(？)十",
+    "characters": "牌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 408,
+    "name": "哌_⿰口⿸(？)氏",
+    "characters": "哌派篪蒎褫质踬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 511,
+    "name": "爿",
+    "characters": "奘寐寤戕爿",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 434,
+    "name": "喷_⿰口⿱⿱十(？)贝",
+    "characters": "喷",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 718,
+    "name": "澎_⿲氵(？)彡",
+    "characters": "澎甏膨蟛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 581,
+    "name": "彭_⿰⿱士(？)彡",
+    "characters": "彭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 428,
+    "name": "皮",
+    "characters": "啵坡婆帔彼披波玻疲皮皱皲皴破簸菠被诐跛铍陂鞁颇鲏",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 958,
+    "name": "鼙_⿱⿰壴⿱十又⿱(？)十",
+    "characters": "鼙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 314,
+    "name": "疋",
+    "characters": "凝匙啶嚏堤婿定嶷憷提旋是楚淀湜漩璇疍疑碇糈绽缇胥腚蛋踶醍醑锭靛韪题鳀",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 528,
+    "name": "媲_⿰女⿱(？)⿰匕匕",
+    "characters": "媲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 274,
+    "name": "僻_⿲亻(？)辛",
+    "characters": "僻劈噼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 720,
+    "name": "澼_⿲氵(？)辛",
+    "characters": "澼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 242,
+    "name": "偏_⿰亻⿸户(？)",
+    "characters": "偏匾扁煸犏碥篇编翩蝙褊谝蹁遍骗鳊龠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 740,
+    "name": "片",
+    "characters": "片版牌牍牒牖",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 51,
+    "name": "丿",
+    "characters": "乏乒囟孽川币徽必槌氕泛甪眨砭糵系繄繇纛缒胤薛蘖蟋血追阜鲧齑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 762,
+    "name": "品",
+    "characters": "癌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 483,
+    "name": "平",
+    "characters": "坪怦抨枰砰秤苹萍评鲆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 540,
+    "name": "攴",
+    "characters": "寇敲蔻",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 243,
+    "name": "攵",
+    "characters": "做傲儆嗷墩婺嫠嫩孜廒弊微徵徼徽悠憋憝憨撇撒撖撤擎擞收攸改攻放政故效敉敌敏救敕敖教敛敝敞敢散敦敫敬数整敷暾枚棨橄檄檠氅溦潋潵澈澉激煞熬牧獒玫璈畋瞀瞥瞰礅筱綮繁缴聱肇致莜蔹蔽薇薮蘩蝥螫螯警败赘赦蹩蹾辙遨邀鍪鏊镦阚霰馓骛骜鳌鳖鳘鹜",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 464,
+    "name": "噗_⿰口⿱业(？)",
+    "characters": "噗幞濮璞蹼醭镤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 724,
+    "name": "瀑_⿰氵⿳日⿱(？)八水",
+    "characters": "瀑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 646,
+    "name": "曝_⿰日⿳日⿱(？)八水",
+    "characters": "曝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 3,
+    "name": "七",
+    "characters": "七唣柒皂",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 311,
+    "name": "妻",
+    "characters": "凄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 292,
+    "name": "其_⿱(？)八",
+    "characters": "其勘基堪戡撕斟斯期棋欺淇湛澌琪甚祺箕綦萁葚蜞谌骐鲯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 639,
+    "name": "旗_⿰方⿱？⿱(？)八",
+    "characters": "旗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 638,
+    "name": "旗_⿰方⿱(？)⿱？八",
+    "characters": "旗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 829,
+    "name": "蕲_⿱艹⿰⿱丷(？)斤",
+    "characters": "蕲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 61,
+    "name": "乞_⿱(？)乙",
+    "characters": "乞乾仡伤侮右吃嗨嗾圪复履屹恢悔愎敏施旃旄旅旆旋旌旎族旒晦梅殇汔海灰璇疙盔矻簇繁纥腹膂莓蔟蘩虼蝣蝮覆觞讫诙诲迄迤酶镞霉饬饰馥鳆鳘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 589,
+    "name": "气",
+    "characters": "忾气氕氖氘氙氚氛氟氡氢氤氦氧氨氩氪氮氯氰氲汽饩",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 72,
+    "name": "千",
+    "characters": "乱仟刮千啥忏恬憩扦括敌栝歼活湉猞甜纤聒舌舍舐舒舔芊蛞话跹辞迁适重钎阔阡鸹",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 950,
+    "name": "黔_⿰⿱(？)灬⿱人？",
+    "characters": "黔默",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 319,
+    "name": "凵",
+    "characters": "凶凼函凿匈啮婳恼汹涵漓璃画离禽篱缡胸脑菡蓠螭酗魑齿龀龁龃龄龅龆龇龈龉龊龋龌",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 550,
+    "name": "嵌_⿱山⿰甘⿱(？)人",
+    "characters": "嵌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 794,
+    "name": "羌",
+    "characters": "羌蜣",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 814,
+    "name": "戕",
+    "characters": "臧藏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 506,
+    "name": "丬",
+    "characters": "壮奖妆寝将桨浆状蒋装酱锵鳉",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 55,
+    "name": "乔_⿱夭(？)",
+    "characters": "乔亓介价侨侪养剂娇尬岿峤师挢挤桥浉济狮界疥矫筛脐芥荞荠蚧蛳蛴跻轿阶霁鞒骄鲚齐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 773,
+    "name": "硚_⿰石⿱夭(？)",
+    "characters": "硚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 13,
+    "name": "且",
+    "characters": "且俎助县叠咀姐宜徂悬殂沮狙疽祖租粗组苴菹蛆诅谊趄锄阻雎驵龃",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 324,
+    "name": "切_⿰(？)刀",
+    "characters": "切彻沏砌窃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 632,
+    "name": "亲",
+    "characters": "新薪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 107,
+    "name": "亲_⿱立(？)",
+    "characters": "亲榇",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 552,
+    "name": "嵚_⿱山⿰钅⿱(？)人",
+    "characters": "嵚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 748,
+    "name": "琴_⿱⿰王王⿱人(？)",
+    "characters": "琴",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 352,
+    "name": "勤_⿰⿱？(？)力",
+    "characters": "勤堇槿瑾谨馑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 351,
+    "name": "勤_⿰⿱(？)？力",
+    "characters": "勤愤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 818,
+    "name": "茕_⿳艹冖⿹(？)十",
+    "characters": "茕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 15,
+    "name": "丘",
+    "characters": "丘乒乓兵嫔宾岳摈槟殡浜滨缤膑蚯邱镔髌鬓",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 917,
+    "name": "鞧_⿰⿱廿(？)⿱丷酉",
+    "characters": "鞧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 201,
+    "name": "求",
+    "characters": "俅救球裘赇逑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 647,
+    "name": "曲",
+    "characters": "曲澧蛐醴鳢",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 845,
+    "name": "衢_⿲彳⿳⿰目目⿰亻(？)又亍",
+    "characters": "衢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 455,
+    "name": "取",
+    "characters": "嘬撮最蕞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 346,
+    "name": "去",
+    "characters": "劫却厾嗑法溘珐盍瞌砝磕祛罢罴脚袪阖馌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 665,
+    "name": "犭",
+    "characters": "橥漪潴犯犰犴犷犸犹狁狂狃狄狈狉狍狎狐狒狗狙狝狞狠狡狨狩独狭狮狯狰狱狲狳狴狷狸狺狻狼猁猃猄猊猎猕猖猗猛猜猝猞猡猢猥猩猪猫猬猱猴猸猹猾猿獍獐獗獠獬獭獯獴獾荻获莸诳逖逛",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 136,
+    "name": "犬",
+    "characters": "伏厌厣吠哭唳嗅器恹慭戾捩洑湨溴漭然燃状狱献猷獒畎突糗臭茯获莽葖蟒袱谳阒靥飙餍魇默",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 902,
+    "name": "阙_⿵门⿰屰⿱(？)人",
+    "characters": "阙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 302,
+    "name": "冉",
+    "characters": "冉媾篝耩聃苒蚺觏遘鞲髯",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 756,
+    "name": "瓤_⿰⿳亠⿰口口(？)瓜",
+    "characters": "瓤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 476,
+    "name": "嚷_⿰口⿳亠⿰口口(？)",
+    "characters": "嚷囊囔壤攘攮曩禳穰蘘襄镶馕骧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 18,
+    "name": "人",
+    "characters": "丛个人仄今介从仑仓令以价企众会伞伦伧伶似佘余侩俎俗俞偷僇僰冷刽卒厥叙合吟含吹呛呤命咨哈哙啐啥啮喻嗒嗽噙囚囵囹坎坐坠埝塔妗姒姿嫪容寥尬岑岭峪崟嵌嵚嵛巫廖弇徐念怂怆怜恣恰悴愈愉懿戗戮抡拎拟拾拿捻掀揄揿搭搽撅擀擒斜斡於晗枞枪柃桧榆榕橛檎欠次欢欣欤欲欸欺款歃歆歇歉歌歙殄氽沦沧泅泠洽浍浴涂涔淤淬渝溆溶滏漆漱瀚瀹火炊炝烩焓熔狯狳猝猞獗玠玲珍琴瑜瑢璆瓴瓷界畛畲疥疭疮疹痊瘁瘩瘪瘳盒盗盦睿矜砍砼碎禽稔窣窬筌答簌粹纵纶绘给绤缪羚羡翎翕翠翰耠耸聆肷胗脊脍腧膝臾舍舒舱芡芥芩苁苍苓茨茶荃荟荼莰莶萃蓉蓥蓼蔌蕨藜蚧蛉蛤蜍蝓衾衿袗裕褡觎认论诊诠谂谇谕谬谶谷豁贪资赊赍趁趑跄蹶轮软轸辁输途逾邻郐郤酴醉醛醪金鉴銎銮鋆鋈錾鍪鎏鏊鏖鐾鑫钤钦铃铨铪锨镎镠镢闪阏阙队阶除隳零领颌颔食飧飨餍餐餮饔饕饮饸馀骓鲙鳜鸰鸽鹆鹡鹨黍黎黏黔齿龀龁龃龄龅龆龇龈龉龊龋龌龛入全拴栓汆籴",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 113,
+    "name": "亻",
+    "characters": "亿什仁仂仃仅仆仇仉仍仔仕他仗付仙仞仟仡代仨仪仫们仰仲仳仵件价任份仿伉伊伋伍伎伏伐休优伙伛伟传伢伤伥伦伧伪伫伯估伴伶伸伺似伽伾佃但位低住佐佑体何佗佚佛作佝佞佟你佣佤佩佬佯佰佳佴佶佻佼佾使侃侄侈侉例侍侏侑侔侗供依侠侣侥侦侧侨侩侪侬侮侯侵便促俄俅俊俏俐俑俗俘俚俜保俟信俣俦俨俩俪俭修俯俱俳俵俶俸俺俾倌倍倏倒倓倔倘候倚倜倞借倡倥倦倨倩倪倬倭债倻值倾偃假偈偌偎偏偕做停健偬偲偶偷偻偾偿傀傅傈傍傣傥傧储傩催傲傻僇像僖僚僦僧僬僭僮僳僵僻儆儇儋儒儡凭化华咐咻咿哗售唯喉嗬垡堆堠堡壅夜宿岱崔帷府庥恁悠您惟憔截戳拊拖掖推摧擢攉攸晔曜桦椎榫樵洑液淮滫濮濯灌烨焦煲牮猴獾玳璀瓘瘊瘫睢瞧瞿矍碓礁稚符筏筱篌糇维缏缑缩罐罹翟耀腋腑膺臃花苻茌茯荏荷莅莜萑葆蓓蓿蔺蕉蕹藿蘸蠼衢袋袱褒褓讹谁谯貅货贷赁赝跗蹜躏醮铧锥阀附雁靴鞭颧驸骅髹鲋鸺鸻鹪鹰鹳黛",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 131,
+    "name": "壬",
+    "characters": "任凭壬妊庭廷恁挺梃淫珽纴艇荏莛蜓衽赁铤霆霪颋饪",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 122,
+    "name": "刃",
+    "characters": "仞刃忍涩纫轫韧",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 76,
+    "name": "日",
+    "characters": "乾亶但借倡偈储僧僭冒冕冥剔勖匙卓厚厝唱喑喝喧喳嗜嘈嘚嘟嘬嘹噌噜噫噶坦埘埸堤堰堵塌墁境增复奢妲娼婚媪嫚嫜嫫嬗宣寞屠履峋嵖嶂帽幂幌幔幕幛彰影徇得怛恂悍悼惕惜惺愎意愔愠慕慢憎憬戆戟戥戬担指捍捏掉措揎提揞揠揭揸揾摸摹撮撸擀擅斡日旦旧旨早旬旭旮旯旰旱时旷旸旺旻昀昂昃昆昉昊昌明昏易昔昕昙昝星映春昧昨昭是昱昴昵昶昼昽显晁晃晋晌晏晒晓晔晕晖晗晚晞晟晡晢晤晦晨普景晰晴晶晷智晾暂暄暅暇暌暑暖暗暝暧暨暮暴暹暾曈曙曛曜曝曦曩曷曹曼曾替最朝杲杳查栒桌棍棹椿楂楦楮榻槠槽樟模橥橹檀歆歇殉氆氇氲汨沓洵涅涧淏淖混渚渣温渲渴湜湿溟溻漕漠漫漳潜潭潮潴潽澶瀑瀚灏炅炟焊焜焯煊煜煦照煮爆猎猖猩猪猹獍獐珣琨瑁瑄璋璟甑疍疸瘟瘴瘼癔盟睹瞑碍碣碴碹禺稽窨竟章竭笪简箸簟簪糌糟绚绪绰绲缇缗缙缦缯罩署罾羯翥翰者耆胆脂腊腥腹腽膜膻臆艚荀草莫莳菖萌萱著葛蓂蓍蓦蔓蔼蕈蕞蕰蕴薏薯蜡蜴蝎蝮蝽螟螬蟆蟑蠢袒裥裼褐褚覃覆询诣诸谒谙谟谩谭谮谱貘赌赐赠赣赭踏踔踢踶蹅蹋蹭躇辊辒遏遢遭郇都郾鄣酯醋醌醍醒量钽锏锗错锝锟锡镆镘镜镡镥镨镱间阇阊阍阘阳陧隙障隰霭靼鞨韩韪韫音韵韶题颢颤馄馇馍馒香馥馨鲁鲥鲲鲳鳀鳁鳆鳍鳎鳗鹊黯鼹",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 595,
+    "name": "冗",
+    "characters": "悫沉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 466,
+    "name": "禸",
+    "characters": "噙擒檎漓璃禹禺离禽篱缡蓠螭魑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 761,
+    "name": "肉",
+    "characters": "瘸胬脔腐",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 883,
+    "name": "辱_⿱⿸厂⿱二(？)寸",
+    "characters": "辱",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 911,
+    "name": "靸_⿰⿱廿(？)及",
+    "characters": "靸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 716,
+    "name": "潵_⿲氵⿱(？)月攵",
+    "characters": "潵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 359,
+    "name": "卅",
+    "characters": "卅带滞",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 470,
+    "name": "噻_⿰口⿳宀(？)土",
+    "characters": "噻塞寒寨搴褰謇赛蹇骞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 382,
+    "name": "三",
+    "characters": "叁承",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 142,
+    "name": "伞_⿱人(？)",
+    "characters": "伞嗝塥翮膈融镉隔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 26,
+    "name": "丧",
+    "characters": "丧",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 268,
+    "name": "僧_⿰亻⿳丷(？)日",
+    "characters": "僧噌增憎曾甑缯罾赠蹭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 121,
+    "name": "山",
+    "characters": "仙催凯刿剀哕喘嘣嘧垲密山屹屺屿岁岂岈岌岍岐岑岔岖岗岘岙岚岛岢岣岩岫岬岭岱岳岵岷岸岿峁峂峄峋峒峙峡峣峤峥峦峧峨峪峭峰峻崂崃崆崇崎崔崖崛崞崟崤崦崩崭崮崴崽嵇嵊嵋嵌嵎嵖嵘嵚嵛嵝嵩嵫嵬嵯嵴嶂嶓嶙嶝嶷巅巉巍幽微徵徽恺惴捣揣摧桤氙汕涔湍溦灿炭瑞璀疝癌皑碳秽端籼羰翙舢薇觊讪豳踹蹦遄酆铠镚闿颛",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 264,
+    "name": "彡",
+    "characters": "僇参嘭嫪寥廖形彤彦彧彩彪彬彭彰影惨戮掺杉殄毵渗澎珍璆甏畛疹瘆瘳碜穆糁缪胗膨蓼蟛衫袗诊谚谬趁轸醪钐镠须颜餮骖鲹鹨",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 488,
+    "name": "埏_⿰土⿺廴(？)",
+    "characters": "埏延涎筵蜒诞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 431,
+    "name": "善_⿱(？)口",
+    "characters": "善缮膳蟮鄯鳝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 6,
+    "name": "上",
+    "characters": "上叔寂忐椒淑督菽让",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 345,
+    "name": "少",
+    "characters": "劣吵妙娑少抄挲杪桫沙渺炒痧省眇砂秒纱缈耖莎裟钞鲨",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 673,
+    "name": "歙_⿰⿱⿳人一口⿰习习⿱(？)人",
+    "characters": "歙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 150,
+    "name": "申",
+    "characters": "伸呻坤婶审抻申畅砷神绅胂",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 495,
+    "name": "身",
+    "characters": "塮射榭谢身躬躯躲躺麝",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 754,
+    "name": "兟",
+    "characters": "瓒缵臜赞趱躜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 807,
+    "name": "肾_⿱⿰(？)又⺼",
+    "characters": "肾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 360,
+    "name": "升",
+    "characters": "升",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 516,
+    "name": "生",
+    "characters": "姓性惺戥旌星牲猩生甥癃眚窿笙胜腥蕤醒隆",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 775,
+    "name": "声",
+    "characters": "磬罄馨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 507,
+    "name": "声_⿱士(？)",
+    "characters": "声",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 222,
+    "name": "尸",
+    "characters": "倔冁刷卢呢喔嘱坭墀壁妮娓嬖孱尉尸尻尼尾尿屁层屃居屈屉届屋屎屐屑展屙属屠屡屣履屦崛幄怩慰户据掘握搌擘昵椐榍樨檗殿泥涮渥漏潺熨犀琚璧甓癖癜瞩碾窟羼脲腒臀臂蔚薜裾襞譬踞辗辟避鐾锯霹骣鳚鸤龌",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 157,
+    "name": "失",
+    "characters": "佚失帙瓞秩跌轶迭铁",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 75,
+    "name": "十",
+    "characters": "乾什伎估俾倨倬值做偾剧勃十卉华协卑卒卓卖南博古叶吱咕哔哗啐啤喃喷嗔嗥嗦嘀嘏固埠埴堌填奔妓妻姑婢嫜嫡孛居屐岐岵崮嶂巅幛庋庳彰循德忮怙悖悴悼愤慎戆戟截戴技捭据掉摔摘擀支故斗斡早晔朝枝枯栽桦棹植椐椑椟楠楯榫槔樟歧殖毕汁沽浡涸淖淬渎渤湖滇滴漳潭潮瀚烨焯煳牌牍牯犊猝猢献獐率琚瑚璋甫痼瘁瘴癫皋直盾真睥瞽矗碎碑祜稗窣窦章筚簟粹糊索续绰缜罟罩置罱翅翠翰翱肢胡脖脾腒腩臌芰苦茕草荜荸菇萃葫蕈蛄蜱蝴蝻蟀蟑裁裨裾覃觌计诂读谇谪谭谳豉质赍赎赣跸踔踞踬蹢轱载辛辜遁郫鄣酤醉醐针钴铧锛锢锧锯镇镝镡阗阜陴障隼韩颠颦饽骅骷髀鲴鸨鸪鹁鹎鹕黩鼓鼗鼙",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 838,
+    "name": "饣",
+    "characters": "蚀饥饧饨饩饪饫饬饭饮饯饰饱饲饳饴饵饶饷饸饹饺饻饼饽饿馀馁馃馄馅馆馇馈馉馊馋馌馍馏馐馑馒馓馔馕",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 537,
+    "name": "石",
+    "characters": "宕岩拓斫柘橐泵炻石矶矸矻矽矾矿砀码砂砉砌砍砑砒研砖砗砘砚砜砝砟砣砥砧砭砮砰破砷砸砹砺砻砼砾础硁硅硇硌硎硐硒硕硖硗硚硝硪硫硬硭确硷硼碇碉碌碍碎碑碓碗碘碚碛碜碟碡碣碥碧碰碱碲碳碴碶碹碾磁磅磉磊磋磐磔磕磙磨磬磲磴磷磺礁礅礌礓礞礤礳礴耱菪蘑蠹跖鼫",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 959,
+    "name": "鼫_⿰⿱臼(？)石",
+    "characters": "鼫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 930,
+    "name": "史",
+    "characters": "驶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 195,
+    "name": "矢",
+    "characters": "侯俟凝医唉喉嗾埃堠嫉嶷彘挨族智欸涘猴疑疾痴瘊矢矣知矧矩矫矬短矮篌簇糇缑肄蒺蔟蜘踟镞雉",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 433,
+    "name": "豕",
+    "characters": "喙噱嚎壕嫁家幪彖掾朦椽檬溷濠燧燹獴璩礞稼篆缘艨蒙蕤蘧蠓豕豚豢豪豳逐遂遽醵镓隧鹲",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 119,
+    "name": "士",
+    "characters": "仕佶僖吉咭噎士壮声壳壶壹奘姞彀彭志悫懿拮撷桔梽榖款殪毂毐洁痣秸结缬茌薹装觳诘颉髻黠佳侄侍倒倜凌到卦去吐周哇啁啬喔喜喹嘉嘡嘻噻圉土圣在圩圪圬圭圮圯地圳圹场圻圾址坂均坊坌坍坎坏坐坑块坚坛坜坝坞坟坠坡坤坦坨坩坪坫坭坯坳坷坻坼垃垄垅垆型垌垍垒垓垛垞垟垠垡垢垣垤垦垧垩垫垭垮垯垱垲垸埂埃埋城埏埒埔埕埘埙埚埝域埠埭埯埴埸培基埼埽堂堆堉堋堌堍堑堕堙堞堠堡堤堪堰堵塃塄塆塈塌塍塑塔塘塞塥填塬塮塾墀墁境墅墈墉墒墓墙增墟墦墨墩墼壁壅壑壕壤奎娃婞嫱嬉室寺封尘屋峙崖幄庄庤廛待怪怯恃恚悭惆持挂捏捯握摆杜柽桂桎桩棱樘樯洼涅涯渥湮瀍灶熹牡特狴猿甄畦疆痔瘗盐眭睚睦瞠硅碉社祾禧稠穑窒等筠绫绸耋肚脏膛至致臻芏茔莰菱葑蔷蛏蛙蛭蜩蝰螳街袁褂诖诗调赃赤赦赧赫赭走跬躔轾辕逵邽郅郝鄄鋆钍铚铿镗闺陛陧陵雕鞋鲑鲣鲮鲷龌",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 409,
+    "name": "氏",
+    "characters": "哌婚扺昏氏纸舐芪阍",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 776,
+    "name": "礻",
+    "characters": "礼社祀祁祃祆祈祉祎祓祖祗祚祛祜祝神祠祢祥祧祯祲祷祸祺祼祾禄禅禊福禚禤禧禳视",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 14,
+    "name": "世",
+    "characters": "世勚喋堞屉泄渫牒碟绁蝶谍贳蹀鲽",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 649,
+    "name": "市",
+    "characters": "柿铈闹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 81,
+    "name": "事",
+    "characters": "事",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 538,
+    "name": "室_⿱宀⿱(？)土",
+    "characters": "室屋桎龌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 611,
+    "name": "手",
+    "characters": "手拳拿挈挚挛挲掌掣掰搴摩摹撑擎擘攀襻镎",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 421,
+    "name": "售_⿱⿰亻(？)口",
+    "characters": "售唯堆壅崔帷惟憔截戳推摧擢曜椎榫樵淮濯灌焦獾璀瘫睢瞧瞿矍碓礁稚维罐罹翟耀膺臃萑蔺蕉蕹蘸蠼谁谯赝躏醮锥雁颧骓鹪鹰鹳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 41,
+    "name": "扌",
+    "characters": "举势哲哳啦啪垫扎扑扒打扔托扛扣扦执扩扪扫扬扭扮扯扰扳扶批扺扼找技抃抄抉把抑抒抓抔投抖抗折抚抛抟抠抡抢护报抨披抬抱抵抹抻押抽抿拂拃拄担拆拇拈拉拊拌拍拎拐拒拓拔拖拗拘拙拚招拟拢拣拤拥拦拧拨择括拭拮拯拱拴拶拷拼拽拾持挂指按挎挑挖挚挝挞挟挠挡挢挣挤挥挦挨挪挫振挹挺挽捂捃捅捆捉捋捌捍捎捏捐捕捞损捡换捣捧捩捭据捯捶捷捺捻掀掂掇授掉掊掎掏掐排掖掘掠探接控推掩措掬掭掮掳掴掷掸掺掼掾揄揆揉揍揎描提插揖揞揠握揣揩揪揭揳援揶揸揽揾揿搀搁搂搅搋搌搏搐搒搓搔搛搜搞搠搡搦搪搬搭携搽摁摄摅摆摇摈摊摒摔摘摞摧摭摸摺摽撂撄撅撇撑撒撕撖撙撞撤撩撬播撮撰撵撷撸撺撼擀擂擅操擐擒擞擢擤擦攉攒攘攥攫攮晢榉浙热筘筢箍箨籀絷菝蛰蜇誓贽踅逝鞡鸷",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 66,
+    "name": "书",
+    "characters": "书",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 448,
+    "name": "尗",
+    "characters": "嘁戚槭蹙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 221,
+    "name": "倏_⿰亻⿰丨(？)",
+    "characters": "倏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 759,
+    "name": "疏_⿰(？)⿳亠厶川",
+    "characters": "疏蔬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 591,
+    "name": "术",
+    "characters": "怵术沭秫述",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 336,
+    "name": "束",
+    "characters": "剌喇嗽嫩悚懒敕整柬涑漱濑獭瘌癞竦簌籁蔌觫赖辣速",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 628,
+    "name": "摔_⿰扌⿳亠⿻幺(？)十",
+    "characters": "摔率脊",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 842,
+    "name": "蟀_⿰虫⿳亠⿱⿻幺(？)十",
+    "characters": "蟀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 309,
+    "name": "水",
+    "characters": "冰凼尿暴曝水氽汆汞沓泉泵浆瀑爆盥脲腺荥踏颍鳈",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 256,
+    "name": "氺",
+    "characters": "傣剥录氯求泰渌滕漆碌禄箓绿膝藤逯隶黍黎黏",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 427,
+    "name": "氵",
+    "characters": "啵嗨娑婆愆懑挲柒桫梁汀汁汇汈汉汊汐汔汕汗汛汜汝江池污汤汨汩汪汭汰汲汴汶汹汽汾沁沂沃沄沅沆沈沉沌沏沐沔沘沙沚沛沟没沣沤沥沦沧沨沩沪沫沭沮沱河沸油治沼沽沾沿泃泄泅泊泌泐泓泔法泖泗泚泛泜泞泠泡波泣泥注泪泫泮泯泱泳泷泸泺泻泼泽泾洁洄洇洋洌洎洑洒洗洙洚洛洞洣津洧洨洪洫洮洱洲洳洴洵洹洺活洼洽派流浃浅浇浈浉浊测浍济浏浐浑浒浓浔浕浙浚浜浞浠浡浣浥浦浩浪浮浯浴海浸浼涂涅消涉涌涎涑涓涔涕涘涛涝涞涟涠涡涢涣涤润涧涨涩涪涫涮涯液涵涸涿淀淄淅淆淇淋淌淏淑淖淘淙淝淞淠淡淤淦淫淬淮深淳混淹添清渊渌渍渎渐渑渔渗渚渝渠渡渣渤渥温渫渭港渲渴游渺湃湄湉湍湎湔湖湘湛湜湝湟湨湫湮湲湾湿溃溅溆溇溉溏源溘溜溟溠溢溥溦溧溪溯溱溲溴溶溷溺溻溽滁滂滃滇滋滍滏滑滓滔滗滘滚滞滟滠满滢滤滥滦滨滩滪滫滴滹漂漆漉漏漓演漕漠漤漩漪漫漭漯漱漳漶漾潆潇潋潍潏潘潜潞潟潢潦潭潮潲潴潵潸潺潼潽澄澈澉澌澍澎澜澡澥澧澳澴澶澹澼激濂濉濑濒濞濠濡濮濯瀌瀍瀑瀚瀛瀣瀵瀹灌灏灞烫痧磲礴箔簿粱范茫茳荡莎菏菠菹萍落葓蒎蒗蒲蕖蕰薄藩藻衍裟酒鋈鎏铴阔霈霪鲨鸿",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 769,
+    "name": "瞬_⿰目⿳爫冖⿰夕(？)",
+    "characters": "瞬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 85,
+    "name": "厶",
+    "characters": "云会侄侔侩俊俟倒偿允公冶凇到刽动勾去县叁参台吮哙哞唆唉唷喔嗡坛垒埃堉套始层峻巯弁弃弘忪怠怡怯恸悛悬惨抬拚挨捯掺摆撤昙朘松构桧梭梳欸殆毓毵沄沟治流浍浚涘渗滃滚澈炱烩焌熊牟狯狻琉瓮畚畯疏瘆皴眙眸睃矣硫碜磙私竣笞篡糁纭绘羧翁耋耘育胎能脍至致臻芸苔荟菘蓊蔬薹蚣蛑蛭衮讼诒购贻跆轾运迨逡邰郅郐酝酸鎏钩铚颂饴骀骏骖魂鲐鲙鲹鹟黢",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 412,
+    "name": "纟",
+    "characters": "哟橼檵潍纠纡红纣纤纥约级纨纩纪纫纬纭纯纰纱纲纳纴纵纶纷纸纹纺纻纽纾线绀绁绂练组绅细织终绉绊绋绌绍绎经绑绒结绔绕绗绘给绚绛络绝绞统绠绡绢绣绤绥绦继绨绩绪绫续绮绯绰绲绳维绵绶绷绸绹绺绻综绽绾绿缀缁缂缃缄缅缆缇缈缉缌缎缏缑缒缓缔缕编缗缘缙缚缛缜缝缟缠缡缢缣缤缥缦缧缨缩缪缫缬缭缮缯缰缱缲缳缴缵荭药莼蕴辔辫",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 20,
+    "name": "丝_⿱⿰(？)？一",
+    "characters": "丝咝鸶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 380,
+    "name": "厮_⿸厂⿰⿱(？)八斤",
+    "characters": "厮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 459,
+    "name": "嘶_⿰口⿰⿱(？)八斤",
+    "characters": "嘶",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 686,
+    "name": "死",
+    "characters": "毙葬薨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 353,
+    "name": "巳",
+    "characters": "包匏咆圯夔孢导巳巷巽庖异抱撰汜泡港炮熙狍疱祀胞苞袍跑雹飑饱馔鲍龅",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 697,
+    "name": "四",
+    "characters": "泗驷",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 447,
+    "name": "嗽_⿲口束⿱(？)人",
+    "characters": "嗽坎揿欢欣欤欺款歃歇歉漱炊瓷砍肷芡趑软钦锨饮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 430,
+    "name": "肃",
+    "characters": "啸潇箫肃萧",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 825,
+    "name": "蔌_⿱艹⿰束⿱(？)人",
+    "characters": "蔌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 787,
+    "name": "簌_⿱⺮⿰束⿱(？)人",
+    "characters": "簌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 872,
+    "name": "蹜_⿰⿱口(？)⿱宀⿰亻百",
+    "characters": "蹜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 508,
+    "name": "夊",
+    "characters": "夔",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 576,
+    "name": "虽",
+    "characters": "强犟糨膙襁镪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 781,
+    "name": "穗_⿰禾⿱(？)心",
+    "characters": "穗蕙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 610,
+    "name": "所_⿰(？)斤",
+    "characters": "所",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 350,
+    "name": "旲",
+    "characters": "募",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 396,
+    "name": "太",
+    "characters": "呔太态汰肽酞钛",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 623,
+    "name": "探_⿰扌⿱(？)木",
+    "characters": "探",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 774,
+    "name": "碳_⿰石⿱山⿸(？)火",
+    "characters": "碳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 453,
+    "name": "嘡_⿰口⿳(？)口土",
+    "characters": "嘡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 798,
+    "name": "羰_⿰羊⿱山⿸(？)火",
+    "characters": "羰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 888,
+    "name": "鄌_⿰⿸广⿱(？)口阝",
+    "characters": "鄌",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 224,
+    "name": "倘_⿰亻⿱⺌(？)",
+    "characters": "倘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 257,
+    "name": "傥_⿰亻⿳(？)口儿",
+    "characters": "傥党堂嫦常掌撑棠樘瞠膛螳谠镗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 894,
+    "name": "镋_⿰钅⿳(？)口儿",
+    "characters": "镋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 700,
+    "name": "洮_⿲氵？(？)",
+    "characters": "洮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 884,
+    "name": "逃_⿺辶⿰？(？)",
+    "characters": "逃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 957,
+    "name": "鼗_⿱⿰？(？)⿰壴⿱十又",
+    "characters": "鼗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 510,
+    "name": "套_⿱大⿱(？)厶",
+    "characters": "套拜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 734,
+    "name": "熥_⿰火⿺辶⿱(？)用",
+    "characters": "熥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 473,
+    "name": "嚏_⿰口⿳(？)田疋",
+    "characters": "嚏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 207,
+    "name": "天",
+    "characters": "俣关凑吞吴天奏娱忝掭揆揍昊暌淏添癸睽祆腠舔葵虞蚕蜈误辏阕骙",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 949,
+    "name": "黇_⿰⿱？⿱由八⿱(？)口",
+    "characters": "黇",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 948,
+    "name": "黇_⿰⿱(？)⿱由八⿱？口",
+    "characters": "黇",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 102,
+    "name": "田",
+    "characters": "亩佃偎偲儡兽冀副劓勰匐喂喵噜嚏墦备奋婳嫘富崽嶓幅幡廙思惫戴描搐摞撂播撸擂擤果榴橹檑毗氇淄淠渔渭溜漯潘濞瀵煨熘燔猥猫猬璠甥田男甸町画甾畀畈畋界畎畏畔留畚畛畜略畦番畯畲畴畸畹畿疃痹瘤瘰癣皤瞄礌福稣稷箅籀累细缁缌缧翻翼胃腮舅苗葸蓄蓟蕃蕾藓藩蘅蝠螺蟠衡谓谡蹓蹯辎辐逼遛鄱钿锚锱锶镏镥镭隈雷飔飗馏骝骡骥鱼鱽鱾鱿鲀鲁鲂鲃鲅鲆鲇鲈鲉鲊鲋鲌鲍鲎鲏鲐鲑鲔鲙鲚鲛鲜鲞鲟鲠鲡鲢鲣鲤鲥鲦鲧鲨鲩鲪鲫鲬鲭鲮鲯鲰鲱鲲鲳鲴鲵鲷鲸鲹鲺鲻鲼鲽鲾鳀鳁鳂鳃鳄鳅鳆鳇鳈鳉鳊鳌鳍鳎鳏鳐鳑鳓鳔鳕鳖鳗鳘鳙鳚鳜鳝鳞鳟鳡鳢鳤鹋鹠鼍鼻鼾齁齉",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 173,
+    "name": "佻_⿰亻⿰？(？)",
+    "characters": "佻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 172,
+    "name": "佻_⿰亻⿰(？)？",
+    "characters": "佻兆晁洮窕逃鼗",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 782,
+    "name": "窕_⿱穴⿰？(？)",
+    "characters": "窕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 823,
+    "name": "萜_⿱艹⿰巾⿱(？)口",
+    "characters": "萜",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 730,
+    "name": "烃_⿰火(？)",
+    "characters": "烃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 104,
+    "name": "亭_⿳亠口(？)",
+    "characters": "亭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 446,
+    "name": "嗵_⿰口⿺辶⿱(？)用",
+    "characters": "嗵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 94,
+    "name": "亠",
+    "characters": "亡亢交亥亦产亨亩享京亭亮亳亵亶亸伉位佼信倞停僦儋充六凉凛勍卒变吭咬哀哼唁唷商啐嘀噙嚆嚷坑堉塆塾墒墩壅壕壤夜奕姣娈婷嫡嬗孪孰就峦峧崞嵩巯市廓廪弃弈弦弯影恋恼悴惇惊憝憬抗挛掖掠搐搞摔摘撤擅擒攘效敦敲文方景晾暾曩杭校栾梳椁椋槁檀檎檐檩毓毫沆泫洨流液淬淳湾滚滦滴漓澈澶澹濠灏炕炫烹熟熵燮犒狡狺猄猝玄率琉琼璃璟瓤畜疏痃瘁皎眩瞻硫碎磙礅禀禳离禽稿穰窣立篙篱粹绞统缟缡翠翯耲肮育胶脑脔腋膏膻臃航舷茭莅萃葶蒿蓄蓑蓠蔬蕹藁蘘蛟蛮螭蟀蟾衣衮衰衷袤裒裹褒襄言訄訇訾詈詹誉誊誓謇警譬谅谆谇谪谵豪赡跤蹢蹴蹾躞较辌迹郊郭鄙醇醉銮鎏钪铉铰铳锿镐镝镦镶闶雍鞫韂颃颢颤饔饺骧高魑鲛鲸鸾鹑鹫黥",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 71,
+    "name": "头",
+    "characters": "买卖头实椟渎牍犊窦续荬觌读赎黩",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 320,
+    "name": "凸",
+    "characters": "凸",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 286,
+    "name": "兔_⿱⺈(？)",
+    "characters": "兔冤堍菟逸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 666,
+    "name": "彖",
+    "characters": "橼蠡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 393,
+    "name": "屯",
+    "characters": "吨囤屯沌炖盹砘窀纯肫莼钝顿饨鲀",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 812,
+    "name": "臀_⿱⿰⿸尸⿱(？)八⿱几又⺼",
+    "characters": "臀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 401,
+    "name": "乇",
+    "characters": "咤垞姹宅托诧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 164,
+    "name": "瓦",
+    "characters": "佤瓦瓮瓯瓴瓶瓷瓻瓿甄甍甏甑甓",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 493,
+    "name": "塆_⿰土⿳亠(？)弓",
+    "characters": "塆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 35,
+    "name": "丸",
+    "characters": "丸势垫塾孰执挚热熟絷纨芄蛰贽鸷",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 4,
+    "name": "万",
+    "characters": "万劢励厉疠砺粝虿蛎趸迈",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 492,
+    "name": "亡",
+    "characters": "塃妄嬴忘忙惘慌望杧氓瀛盲硭罔羸肓芒茫荒虻蠃谎赢辋邙魍",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 95,
+    "name": "亡_⿱亠(？)",
+    "characters": "亡堪戡斟断甚簖继陋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 356,
+    "name": "王",
+    "characters": "匡呈哐喤噩埕崟弄往徨徵惶斑旺望枉框汪润湟滏煌狂玉王玎玑玕玖玙玚玛玠玡玢玥玦玩玫玮环现玲玳玷玻珀珂珈珉珊珍珏珐珑珙珞珠珣珥珧珩班珰珲珽球琅理琇琉琎琏琐琚琛琢琤琥琦琨琪琫琬琮琯琰琳琴琵琶琼瑀瑁瑄瑕瑗瑙瑚瑛瑜瑞瑟瑢瑭瑰瑶瑾璀璁璃璆璇璈璋璎璐璘璜璞璟璠璨璩璪瓒瓘痊癍皇眶碧程筌筐篁荃蓥蝗裎诓诠诳辁逛逞遑郢酲醛金鉴銎銮鋆鋈錾鍪鎏鏊鏖鐾鑫铨锃锽闰隍顼鳇",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 277,
+    "name": "罒",
+    "characters": "儇啰嚼圜塄墁嫚寰幔德愣慢懵摆擐曙曼椤楞漫澴爝爵猡甍瞢禤箩篾缦缳罗罘罚罟罡罢罨罩罪置罱署罴罹罽罾羁耲萝蔑蔓薨薯蜀蠋蠲詈谩躅逻锣镘镯馒髑鬟鳏鳗鹮",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 583,
+    "name": "往_⿰彳⿱(？)王",
+    "characters": "往",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 241,
+    "name": "偎_⿰亻⿱田(？)",
+    "characters": "偎喂煨猥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 938,
+    "name": "鳂_⿰⿳⺈田一⿱田(？)",
+    "characters": "鳂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 111,
+    "name": "囗",
+    "characters": "亶凛咽啬囚四囝回囟因囡团囤囫园困囱围囵囹固国图囿圃圄圆圈圉圊圜堌墙姻嫱嬗崮帼廪徊恩悃捆掴摁擅樯檀檩氤泅洄洇涠涸溷澶烟熜璁痼禀穑窗胭膻茴茵菌蒽蔷蛔蝈鄙铟锢阃颤骢鲴",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 143,
+    "name": "韦",
+    "characters": "伟围帏涠炜玮祎纬苇袆讳违闱韦韧韨韩韪韫韬",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 371,
+    "name": "厃",
+    "characters": "危姽桅脆诡跪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 367,
+    "name": "卫",
+    "characters": "卫",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 37,
+    "name": "为",
+    "characters": "为伪妫沩",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 398,
+    "name": "未",
+    "characters": "味妹嫠寐昧未来魅",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 757,
+    "name": "畏_⿳田一(？)",
+    "characters": "畏",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 191,
+    "name": "文",
+    "characters": "侪刘剂吝坟悯挤斋斌斐斑斓旻汶济癍紊纹脐荠虔蚊蛴赟跻这闵雯霁鲚齐齑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 200,
+    "name": "我",
+    "characters": "俄哦娥峨我硪莪蛾锇饿鹅",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 48,
+    "name": "乌",
+    "characters": "乌呜坞邬钨",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 469,
+    "name": "巫",
+    "characters": "噬筮觋诬鹀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 514,
+    "name": "无",
+    "characters": "妩庑怃抚无芜",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 684,
+    "name": "毋",
+    "characters": "毐",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 681,
+    "name": "毋_(？)",
+    "characters": "毋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 816,
+    "name": "無",
+    "characters": "舞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 87,
+    "name": "五",
+    "characters": "五伍吾唔圄寤悟捂晤梧浯焐牾痦衙语郚铻鼯龉",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 129,
+    "name": "午",
+    "characters": "仵午忤杵许迕",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 858,
+    "name": "武",
+    "characters": "赟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 188,
+    "name": "兀",
+    "characters": "侥兀哓娆尧峣挠晓杌桡浇烧硗绕荛虺蛲跷铙阢靰饶骁髡",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 326,
+    "name": "勿",
+    "characters": "刎剔勿吻唿囫场埸忽惕惚易物笏芴蜴裼赐踢锡锪",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 405,
+    "name": "戊",
+    "characters": "咸喊嘁威崴感憾戊戌戍成戚撼槭碱箴篾缄茂葳蒇蔑觱蹙鳡",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 910,
+    "name": "靰_⿰⿱廿(？)兀",
+    "characters": "靰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 177,
+    "name": "夕",
+    "characters": "侈刿剜名哆哕啰嗲夕外多够夤夥奖婉宛将岁嶙怨惋扅拶桀桨梦椤歹死汐洺浆爹猡琬璘畹眢眵瞬瞵矽碗磔磷移秽穸箢箩簃粼罗翙腕膦舛舜舞苑茗菀萝蒋蜿豌辚逻遴酩酱铭锣锵飧鳉鳞鸳麟黟",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 406,
+    "name": "西",
+    "characters": "哂堙晒栖槚洒湮溧牺甄硒粞舾茜西鄄",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 253,
+    "name": "覀",
+    "characters": "傈僳剽嘌嫖摽栗漂潭瓢瘭瞟票篥簟粟缥腰膘蕈螵要覃覆谭贾镖镡飘骠鳔",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 790,
+    "name": "昔",
+    "characters": "籍藉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 266,
+    "name": "僖_⿰亻⿳士(？)口",
+    "characters": "僖喜嘉嘻嬉熹禧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 733,
+    "name": "熙_⿱⿰(？)巳灬",
+    "characters": "熙颐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 263,
+    "name": "习",
+    "characters": "僇嗡塌嫪寥廖戮戳扇摺擢曜栩榻歙溻滃濯瀚煽熠璆瘳禤缪羽羿翁翅翊翌翎翔翕翘翙翚翟翠翡翥翦翩翮翯翰翱翳翻翼耀蓊蓼褶诩谬蹋遢醪镠阘骟鳎鹟鹨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 63,
+    "name": "习_⿹(？)冫",
+    "characters": "习伺刁司叼嗣幻成祠笥词饲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 141,
+    "name": "匸",
+    "characters": "伛偃匹区医匾匿呕堰奁妪岖怄慝抠揠枢欧殴沤瓯眍讴躯郾驱鸥",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 750,
+    "name": "瑕_⿲王？⿱(？)又",
+    "characters": "瑕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 749,
+    "name": "瑕_⿲王(？)⿱？又",
+    "characters": "瑕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 7,
+    "name": "下",
+    "characters": "下卞吓忑忭抃斤虾",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 282,
+    "name": "先",
+    "characters": "先冼宪攒洗筅诜跣选酰铣",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 852,
+    "name": "贤_⿱⿰(？)又贝",
+    "characters": "贤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 313,
+    "name": "咸",
+    "characters": "减",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 792,
+    "name": "県",
+    "characters": "纛",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 797,
+    "name": "羡_⿱？⿰冫⿱(？)人",
+    "characters": "羡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 65,
+    "name": "乡",
+    "characters": "乡壅臃芗蕹雍飨饔",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 410,
+    "name": "响_⿰口⿵(？)口",
+    "characters": "响垧晌饷",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 391,
+    "name": "向_⿵(？)口",
+    "characters": "向",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 265,
+    "name": "像_⿰亻⿱⺈(？)",
+    "characters": "像橡象豫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 103,
+    "name": "小",
+    "characters": "京佘你俶倞僚僦凉凛剽勍原叔嗉嘌嘹噤嚓塬奈嫖嫘孙宗寂察寮尉尔尕尖尘尜就崇廪弥影徽您惊愫愿慰憬捺掠摞摽撩擦景晾柰标棕椋椒檩檫款淑淙源漂漯潦灏熨燎狝狲猄猕獠玺琮琼璟瓢畲瘭瘰瘵督瞟瞭礤示祟祢票祭禀禁称穄穆粽系紊素索紧紫累絮絷綦綮縻繁繄繇纂纛综缥缧缭腙膘荪菽萘萦蒜蔚蔡蘩螈螵螺襟谅赊踪蹴蹽辌迩逊镖镣镲际隙雀颢飘骠骡鬃鲧鲸鳔鳚鹩鹫黥",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 698,
+    "name": "写",
+    "characters": "泻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 374,
+    "name": "卸_⿰(？)卩",
+    "characters": "卸御",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 110,
+    "name": "亵_⿳亠？(？)",
+    "characters": "亵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 109,
+    "name": "亵_⿳亠(？)？",
+    "characters": "亵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 832,
+    "name": "薤_⿱艹⿰歹⿱⿰？(？)一",
+    "characters": "薤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 831,
+    "name": "薤_⿱艹⿰歹⿱⿰(？)？一",
+    "characters": "薤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 247,
+    "name": "心",
+    "characters": "偬偲勰吣唿嗯噫埝媳崽德心必忌忍忐忑忒志忘忠念忽忿态怂怎怒思怠急怨总怼恁恋恐恕恙恚恝恣恧恩息恳恶恿悉悠患您悫悬悲惑惚惠惩惫想惹愁愆愈意愚感愿慈慝慧慭慰憋憝憨憩憾懋懑懿戆捻摁摅撼梽沁滤漶焖熄熜璁痣瘛瘾癔稔稳穗窸缌耰聪腮臆芯葱葸蒽蕊蕙薏虑螅蟋蟪谂跽铽锪锶镱闷隐飔骢鳃鳡",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 275,
+    "name": "辛",
+    "characters": "僻劈噼壁嬖孽宰擘梓檗滓澼璧瓣甓癖糵臂莘薛薜蘖襞譬辜辞辟辣辨辩辫避鐾锌霹骍",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 671,
+    "name": "歆_⿰⿱立日⿱(？)人",
+    "characters": "歆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 262,
+    "name": "囟",
+    "characters": "傻瑙硇篦蓖貔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 586,
+    "name": "忄",
+    "characters": "忆忉忏忖忙忡忤忧忪快忭忮忱忸忻忾怀怃怄怅怆怊怍怏怔怕怖怙怛怜怡怦性怩怪怫怯怵怿恂恃恍恒恢恤恨恪恫恬恰恸恹恺恻恼恽悃悄悌悍悒悔悖悚悛悝悟悢悦悭悯悱悴悸悻悼情惆惇惊惋惕惘惚惜惝惟惦惧惨惬惭惮惯惰惴惶惺愀愉愎愔愕愠愣愤愦愧愫慊慌慎慑慢慥慨慵慷憎憔憧憬憷憾懂懈懊懒懦懵暅湉筷罹",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 40,
+    "name": "兴",
+    "characters": "举榉誉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 768,
+    "name": "幸",
+    "characters": "睾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 525,
+    "name": "婞_⿰女⿱土(？)",
+    "characters": "婞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 465,
+    "name": "凶",
+    "characters": "噙擒檎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 209,
+    "name": "修_⿰亻⿰丨(？)",
+    "characters": "修",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 387,
+    "name": "叙_⿰⿱人(？)又",
+    "characters": "叙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 278,
+    "name": "儇_⿰亻⿳罒一(？)",
+    "characters": "儇寰擐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 714,
+    "name": "漩_⿲氵方⿱(？)疋",
+    "characters": "漩",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 227,
+    "name": "穴",
+    "characters": "倥崆帘挖控撺榨究穷穸穹空穿窀突窃窄窅窈窍窑窒窕窖窗窘窜窝窟窠窣窥窦窨窬窭窳窸窿箜腔蹿邃镩",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 862,
+    "name": "踅_⿱⿰扌斤⿱口(？)",
+    "characters": "踅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 593,
+    "name": "血",
+    "characters": "恤洫睾衄衅",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 645,
+    "name": "曛_⿰日⿱(？)灬",
+    "characters": "曛熏獯薰醺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 692,
+    "name": "卂",
+    "characters": "汛讯迅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 562,
+    "name": "巽_⿱⿰巳巳⿱(？)八",
+    "characters": "巽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 463,
+    "name": "噀_⿰口⿱⿰？？⿱(？)八",
+    "characters": "噀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 462,
+    "name": "噀_⿰口⿱⿰？(？)⿱？八",
+    "characters": "噀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 461,
+    "name": "噀_⿰口⿱⿰(？)？⿱？八",
+    "characters": "噀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 28,
+    "name": "丫",
+    "characters": "丫",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 376,
+    "name": "压_⿸厂(？)",
+    "characters": "压",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 144,
+    "name": "牙",
+    "characters": "伢呀岈牙牚玡砑穿芽蚜讶迓邪铘雅鸦",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 90,
+    "name": "亚",
+    "characters": "亚哑垩垭娅恶戬晋氩缙",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 70,
+    "name": "乛",
+    "characters": "买卖椟渎牍犊窦续荬觌读赎黩",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 731,
+    "name": "焉_⿱正⿹(？)灬",
+    "characters": "焉蔫鄢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 533,
+    "name": "嫣_⿰女⿱正(？)",
+    "characters": "嫣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 259,
+    "name": "讠",
+    "characters": "储槠狱罚蔼计订讣认讥讦讧讨让讪讫训议讯记讲讳讴讵讶讷许讹论讼讽设访诀证诂诃评诅识诈诉诊诋诌词诎诏诐译诒诓诔试诖诗诘诙诚诛诜话诞诟诠诡询诣诤该详诧诨诩诫诬语诮误诰诱诲诳说诵请诸诹诺读诼诽课诿谀谁谂调谄谅谆谇谈谊谋谌谍谎谏谐谑谒谓谔谕谖谗谙谚谛谜谝谟谠谡谢谣谤谥谦谧谨谩谪谫谬谭谮谯谰谱谲谳谴谵谶辩雠霭",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 25,
+    "name": "严",
+    "characters": "严俨酽",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 688,
+    "name": "炎",
+    "characters": "毯氮",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 667,
+    "name": "檐_⿰木⿸(？)⿱八⿳亠二口",
+    "characters": "檐澹瞻蟾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 237,
+    "name": "妟",
+    "characters": "偃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 735,
+    "name": "燕_⿱⿱廿⿲？口(？)灬",
+    "characters": "燕",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 419,
+    "name": "央",
+    "characters": "唤央奂怏换映殃泱涣焕瑛痪盎秧英鞅鸯",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 169,
+    "name": "羊",
+    "characters": "佯咩垟庠徉样氧洋烊牂痒癣祥羊群羰羲羸羼藓蛘详鲜",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 612,
+    "name": "昜",
+    "characters": "扬旸杨殇汤炀烫玚畅疡砀肠荡觞铴饧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 127,
+    "name": "仰_⿰亻⿰(？)卩",
+    "characters": "仰抑昂篼蔸迎",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 295,
+    "name": "养_⿱(？)？",
+    "characters": "养",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 294,
+    "name": "幺",
+    "characters": "兹吆呦嗉嗞坳奚嫘孳嵫幺幻幼幽弦徽愫慈拗搐摔摞泫溪滋漯炫玄率畜痃瘰眩磁窈糍系紊素索紧紫累絮絷綦綮縻繁繄繇纂纛缧胤舷萦蓄蘩蚴螺蟀蹊铉镃隰靿骡鲧鹚黝鼷",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 54,
+    "name": "夭",
+    "characters": "乔侨夭妖娇岙峤挢桥沃矫硚笑荞袄跃轿鋈鞒饫骄",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 800,
+    "name": "尧",
+    "characters": "翘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 519,
+    "name": "姚_⿰女⿰？(？)",
+    "characters": "姚挑桃珧眺祧跳铫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 518,
+    "name": "姚_⿰女⿰(？)？",
+    "characters": "姚挑桃珧眺祧跳铫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 585,
+    "name": "徭_⿰彳⿱(？)缶",
+    "characters": "徭摇瑶繇谣遥鳐鹞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 914,
+    "name": "靿_⿲⿱廿(？)幺力",
+    "characters": "靿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 942,
+    "name": "鹞_⿰⿱？(？)鸟",
+    "characters": "鹞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 62,
+    "name": "也",
+    "characters": "也他匜地她弛拖施池迤酏驰",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 17,
+    "name": "业",
+    "characters": "业嘘噗墟壶幞显湿濮璞虚觑蹼邺醭镤黹黻黼",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 621,
+    "name": "曳",
+    "characters": "拽曳",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 236,
+    "name": "页",
+    "characters": "倾嚣巅庼撷滪濒灏烦癫硕缬蓣顶顷顸项顺须顼顽顾顿颀颁颂颃预颅领颇颈颉颊颋颌颍颏颐频颓颔颖颗题颙颚颛颜额颞颟颠颡颢颤颥颦颧",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 509,
+    "name": "夜_⿱亠⿰亻(？)",
+    "characters": "夜掖液腋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 542,
+    "name": "頁",
+    "characters": "寡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 1,
+    "name": "一",
+    "characters": "一三丕丛丝丞丽二亍亘亟亶仁仨伫伾但位佥侄侗俞俪俭倒值儇兰兴兽凳到剅前剑剪副匐厦厨司合同呸命咝咸哈喊喔喧喳喻嗄嗒嗔嗝嗣嘎噎噔噜圜坦坯垌垣域埴塔塥填壹夏夤妲威婳媛嬗子宣寅富寰峒崴嵖嵛嶝幅幪应弇彀彧微徵德恒恫恰惑愈愉感慎憾懿戌或戛拦拯拾拿捡捯揄揎援揸搭撸撼擅擐敛斌旦昼暄暅暖暨朦查桐桓检植楂楦榆橙橱橹檀檬檵歙武歹死殓殖殪氇求洞洹洽渔渝渣渲湔湲溦滇演潋澄澧澴澶瀹灭炟烜烝煊爰狉猃猹獴瑄瑗瑜画畏疍疸痘瘩癃癣登百盒直睑睿瞪矗短硐硷碱碴碹磴礞祠福稣窬窿立笥笪筒答签箴簦纻给缄缓缳置翕翮耋耠胆胚胴脸腧膈膻至致臻舆艨苎苤茼莅莶萱葳蒙蒸蓟蔹薇薤薹藓蚩蛤蛭蜮蝓蝠融蠓袒裣褡觎觱觳词谕谖谫谶豆豇豉豌贮贵赋蹅蹬蹰轾辐输逗逦逼逾道遗遣邳郅郦酆酮酾醴量钽铚铜铪锾镉镎镥镫闩阈阗险隆隈隔靼韭颌颤饲饸馇馈首馗馘骊验鬟鬲鬶鬻鱼鱽鱾鱿鲀鲁鲂鲃鲅鲆鲇鲈鲉鲊鲋鲌鲍鲎鲏鲐鲑鲔鲙鲚鲛鲜鲞鲟鲠鲡鲢鲣鲤鲥鲦鲧鲨鲩鲪鲫鲬鲭鲮鲯鲰鲱鲲鲳鲴鲵鲷鲸鲹鲺鲻鲼鲽鲾鳀鳁鳂鳃鳄鳅鳆鳇鳈鳉鳊鳌鳍鳎鳏鳐鳑鳓鳔鳕鳖鳗鳘鳙鳚鳜鳝鳞鳟鳡鳢鳤鸶鸽鹂鹉鹝鹮鹲鼍齑龛",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 329,
+    "name": "衤",
+    "characters": "初补衩衫衬衲衽衿袂袄袆袍袒袖袗袜袢袪被袯袱袼裆裈裉裎裕裙裢裣裤裥裨裰裱裸裼裾褂褊褐褓褙褚褛褡褥褪褫褴褶襁襕襟襦襻",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 186,
+    "name": "衣",
+    "characters": "依衾袅袈袋袭裁裂装裔裘裟裳裴褰襞铱饻",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 791,
+    "name": "医",
+    "characters": "繄翳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 402,
+    "name": "夷",
+    "characters": "咦夷姨痍胰荑",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 58,
+    "name": "乙",
+    "characters": "乙乞乾亿仡吃呓圪屹忆挖汔疙矻纥艺虱虼讫迄钇鲺龁",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 561,
+    "name": "已",
+    "characters": "已",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 817,
+    "name": "以",
+    "characters": "苡",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 125,
+    "name": "以_⿰(？)人",
+    "characters": "以似姒拟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 637,
+    "name": "旖_⿰方⿱(？)⿱大⿹丁口",
+    "characters": "旖",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 42,
+    "name": "乂",
+    "characters": "乂交伛佼冈凶刈刚刹匈区史呕咬哎唏囟奁妪姣岖岗岚峧崤希弑怄恼抠攀效文晞杀枢枫校樊欧殴汹沤沨洨浠淆漓烯爻爽狡璃瓯瓻疯皎眍砜砹离禽稀篱纲绞缡网肴胶胸脎脑艾茭蓠蛟螭襻讴讽豨赵跤躯较郄郊郗酗钢铩铰风飐飑飒飓飔飕飗飘飙饺驱驳魑鲛鸥",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 46,
+    "name": "义",
+    "characters": "义仪舣蚁议",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 123,
+    "name": "弋",
+    "characters": "代岱弋式弑忒拭斌武牮玳甙腻袋试贰贷赋轼铽鸢鹉黛",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 99,
+    "name": "亦_⿱亠(？)",
+    "characters": "亦奕弈赤赦赧赫赭迹郝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 582,
+    "name": "役_⿰彳⿱(？)又",
+    "characters": "役",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 880,
+    "name": "耴",
+    "characters": "辄",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 847,
+    "name": "译_⿰讠⿱又(？)",
+    "characters": "译",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 680,
+    "name": "豙",
+    "characters": "毅",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 572,
+    "name": "廙_⿸广⿱田⿱(？)八",
+    "characters": "廙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 941,
+    "name": "鹝_⿰⿳一口⿵冂(？)鸟",
+    "characters": "鹝",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 841,
+    "name": "螠_⿰虫⿳(？)八皿",
+    "characters": "螠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 801,
+    "name": "翼_⿳⿰习习田⿱(？)八",
+    "characters": "翼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 604,
+    "name": "懿_⿰⿳士冖⿳一口⿱丷一⿱⿰冫⿱(？)人心",
+    "characters": "懿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 442,
+    "name": "因",
+    "characters": "嗯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 588,
+    "name": "冘",
+    "characters": "忱枕沈眈耽鸩",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 804,
+    "name": "乑",
+    "characters": "聚鄹骤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 69,
+    "name": "乚",
+    "characters": "乩乱乳吼孔扎札甩礼虬轧钆",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 244,
+    "name": "廴",
+    "characters": "健埏庭延廷建挺梃楗涎犍珽筵腱艇莛蜒蜓诞踺铤键霆颋",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 134,
+    "name": "尹",
+    "characters": "伊君咿尹捃窘笋群莙裙郡鲪",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 370,
+    "name": "印_⿰(？)卩",
+    "characters": "印茚",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 809,
+    "name": "胤_⿲丿⿱幺⺼(？)",
+    "characters": "胤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 859,
+    "name": "赢_⿳亡口⿲⺼贝(？)",
+    "characters": "赢",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 529,
+    "name": "媵_⿰月⿱(？)女",
+    "characters": "媵腾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 889,
+    "name": "鄘_⿰⿸广(？)阝",
+    "characters": "鄘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 500,
+    "name": "墉_⿰土⿸广(？)",
+    "characters": "墉庸慵镛鳙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 399,
+    "name": "永",
+    "characters": "咏昶永泳漾脉",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 840,
+    "name": "蛹_⿰虫⿱(？)用",
+    "characters": "蛹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 937,
+    "name": "鲬_⿰⿳⺈田一⿱(？)用",
+    "characters": "鲬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 163,
+    "name": "用",
+    "characters": "佣俑勇嗵嘴廨恿懈拥捅斛桶桷槲涌澥熥獬用甪甫甬甭痈痛确蛹蟹角觖觚觜觞解觥触觫觯觱觳诵踊通邂鲬",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 802,
+    "name": "耰_⿱耒⿳(？)心夂",
+    "characters": "耰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 544,
+    "name": "尢",
+    "characters": "尤尥尬尴",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 139,
+    "name": "尤",
+    "characters": "优僦就嵇忧扰犹疣稽莸蹴鱿鹫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 205,
+    "name": "由",
+    "characters": "俜夤妯娉宙寅届岫庙抽柚油演由笛聘胄舳蚰袖轴迪邮釉铀骋鲉黄黇黉鼬",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 708,
+    "name": "斿",
+    "characters": "游",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 444,
+    "name": "友",
+    "characters": "嗳媛嫒援暖暧湲爰爱瑗缓谖锾",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 384,
+    "name": "友_⿸(？)又",
+    "characters": "友咴戎投殁炭狨绒贼",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 183,
+    "name": "有",
+    "characters": "侑囿堕宥崤有椭洧淆肴贿郁铕随鲔",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 364,
+    "name": "卣_⿱⺊(？)",
+    "characters": "卣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 512,
+    "name": "酉",
+    "characters": "奠尊撙樽猷盦蘸蝤蹲遒遵酉酊酋酌配酎酏酐酒酗酚酝酞酡酢酣酤酥酦酩酪酬酮酯酰酱酲酴酵酶酷酸酹酽酾酿醅醇醉醋醌醍醐醑醒醚醛醢醪醭醮醯醴醵醺醾鞧鳟",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 795,
+    "name": "羑_⿱(？)久",
+    "characters": "羑",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 115,
+    "name": "又",
+    "characters": "仅伎侵俶假傩凤剟劐劝努又友双反发叔取受变叙叟叠叹吱呶啜嗓嗖嗫嘏嚄圣坚墁墼壑奴妓娶嫂嫚孥寂寝对屐岐帑幔庋度廋弩彀役径忮怒怪怼怿悭慑慢戏技投报择掇授搜搡搬摄摊攫支暇曼服权枝柽树桑椒椴榖欢歧殁殳殴段殷殿毁毂毅氢汉没浸淑渡溲滠滩漫瀣煅燮瑕璨疫瘢瘦瘫癜督瞍瞽矍砮磉磐磬祲竖箨粲紧繄绎绶缀缎缦罄翅翳聂聚股肢肾胬臀臌般艘艰芟芰菔菽葭蔓蛏螋蠖蠼衢裰观觳设译诹谩豉贤赧趣踱蹑躞轰轻辍遐邓鄹释铎铿锓锻镀镊镘镬阌陬难霞颞颡飕餐馊馒馨驭驽驿骎骤骰鲣鲰鳗鸡鹱鼓鼗鼙",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 154,
+    "name": "右",
+    "characters": "佑偌匿喏惹慝箬若诺醢锘",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 82,
+    "name": "于",
+    "characters": "于吁圩宇盂盱竽纡芋迂",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 711,
+    "name": "余",
+    "characters": "滁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 156,
+    "name": "余_⿱人(？)",
+    "characters": "余徐斜涂狳荼蜍途酴除馀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 569,
+    "name": "臾",
+    "characters": "庾瘐腴萸谀",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 689,
+    "name": "俞",
+    "characters": "毹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 248,
+    "name": "禺",
+    "characters": "偶喁寓嵎愚耦藕遇隅颙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 9,
+    "name": "与",
+    "characters": "与写屿欤玙",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 497,
+    "name": "予",
+    "characters": "墅妤序抒杼滪纾舒蓣豫野预",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 78,
+    "name": "予_⿱(？)丁",
+    "characters": "予俑凝勇嶷恿捅桶涌甬疑痛诵踊通",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 279,
+    "name": "雨",
+    "characters": "儒嚅嚯孀孺懦擂攉樗檑漏濡灞礌糯臑蕾薷藿蠕襦酃镭雨雩雪雯雳零雷雹雾需霁霄霆震霈霉霍霎霏霓霖霜霞霪霭霰露霸霹霾颥鳕",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 457,
+    "name": "禹",
+    "characters": "嘱属瑀瞩踽龋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 778,
+    "name": "禹_⿻(？)禸",
+    "characters": "禹粤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 417,
+    "name": "肀",
+    "characters": "唐塘搪溏瑭糖螗",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 291,
+    "name": "玉",
+    "characters": "全国宝帼拴掴栓滢玺珏璧莹蝈钰",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 245,
+    "name": "聿",
+    "characters": "健建律楗津犍聿肄肆肇腱踺键",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 881,
+    "name": "育",
+    "characters": "辙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 669,
+    "name": "欲_⿰⿳八人口⿱(？)人",
+    "characters": "欲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 936,
+    "name": "鬻_⿱⿲弓米弓⿳一口⿵冂⿱丷(？)",
+    "characters": "鬻",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 706,
+    "name": "渊_⿰氵⿻(？)米",
+    "characters": "渊",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 89,
+    "name": "曰",
+    "characters": "亘倡倬僚唱垣娼寮恒撩昌暅曰桓汩洹潦烜燎猖獠瞭缭菖蹽镣阊鲳鹩",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 174,
+    "name": "月",
+    "characters": "佾俞倩刖前剪喻嗍嘣嘲圊堉堋塍塑婧媵嬴崩嵛情愈愉揄搠明晴月朋服朐朔朕朗朘望朝期朦棚榆槊氰清渝湔滕滫潮潵潸瀛灞炙煎猜玥瑜甩盟睛硼窬箐箭精绷羸翦胧腈腒腧腾膙臑荫菁菔萌蒯蒴藤蜻蝓螣觎请谕谫蹦输逾钥锖镚阴霸青靓靖静靛髓鲭鹏鼱俏削哨唷啃娟婿宵屑峭嵴悄惰捎捐掮撒撤散朊梢榍消涓淝渭湖滑潲澈然煳熊燃狷猢猬猾瑚瘠硝稍筋筲糈糊绡绢肋肌肓肖肘肚肛肝肟肠股肢肤肥肩肪肫肭肮肯肱育肷肺肼肽肾肿胀胁胂胃胄胆背胍胎胖胗胙胚胛胜胝胞胡胤胥胨胩胪胫胭胯胰胱胲胳胴胶胸胺胼能脂脆脉脊脍脎脏脐脑脒脓脖脘脚脞脬脯脱脲脶脸脾腆腊腋腌腑腓腔腕腙腚腠腥腩腭腮腰腱腴腹腺腻腼腽腿膀膂膈膊膏膑膘膛膜膝膦膨膪膳膺膻臀臁臂臃臆臊臌臜艄葫蓇蛸蜎蝴蠃褙诮谓豚赢蹐逍醐醑销隋隳霄霰鞘馉馓骨骰骶骷骸骺骼髀髁髂髅髋髌髑魈鹃鹕鹘鹡",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 662,
+    "name": "戉",
+    "characters": "樾越钺魆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 728,
+    "name": "瀹_⿰氵⿳人⿱一⿲口口口(？)",
+    "characters": "瀹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 289,
+    "name": "允",
+    "characters": "兖狁",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 564,
+    "name": "帀",
+    "characters": "师浉狮筛蛳",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 407,
+    "name": "哉_⿹(？)口",
+    "characters": "哉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 304,
+    "name": "再",
+    "characters": "再",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": false
+  },
+  {
+    "id": 821,
+    "name": "在",
+    "characters": "茬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 480,
+    "name": "在_⿸(？)土",
+    "characters": "在存竹荐鞯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 739,
+    "name": "牂_⿰(？)羊",
+    "characters": "牂",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 601,
+    "name": "慥_⿰忄⿺？⿱(？)口",
+    "characters": "慥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 600,
+    "name": "慥_⿰忄⿺(？)⿱？口",
+    "characters": "慥",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 699,
+    "name": "泽_⿰氵(？)",
+    "characters": "泽",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 640,
+    "name": "仄",
+    "characters": "昃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 49,
+    "name": "乍",
+    "characters": "乍作咋怍怎拃昨柞榨炸痄砟祚窄笮胙舴蚱诈迮酢阼鲊",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 710,
+    "name": "溠_⿰氵⿸(？)工",
+    "characters": "溠",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 923,
+    "name": "飐_⿺⿵几乂⿱(？)口",
+    "characters": "飐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 145,
+    "name": "长",
+    "characters": "伥帐张怅枨胀苌账长",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 5,
+    "name": "丈",
+    "characters": "丈仗吏杖",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 614,
+    "name": "爪",
+    "characters": "抓爪爬笊",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 73,
+    "name": "爫",
+    "characters": "乳俘受嗳嚼埒奚妥媛嫒孚孵彩捋授援暖暧桴殍浮淫湲溪滔爝爰爱爵瑗睬瞬稃稻绥绶缓脬舀舜荽莩菜虢蜉觅谖踩蹈蹊郛酹采锊锾阌霪韬馁鼷",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 281,
+    "name": "兆_⿰？(？)",
+    "characters": "兆",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 702,
+    "name": "贞",
+    "characters": "浈祯赪",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 903,
+    "name": "震_⿱雨⿸厂⿱二(？)",
+    "characters": "震",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 80,
+    "name": "争_⿱⺈(？)",
+    "characters": "争净峥挣狰睁筝诤铮静",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 21,
+    "name": "氶",
+    "characters": "丞拯烝蒸",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 532,
+    "name": "正",
+    "characters": "嫣征怔惩政整正歪焉症罡蔫证鄢钲",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 47,
+    "name": "之",
+    "characters": "之乏泛眨砭芝",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 368,
+    "name": "卮_⿸(？)㔾",
+    "characters": "卮垢栀诟逅骺",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 161,
+    "name": "夂",
+    "characters": "佟俊傻冬凌务厦各咎咚咯唆唛喀嗄囱图处备复夏客履峂峰峻恪悛惫愎戆搁撂昝晷朘条格梭棱氡洚洛浚涤滫潞烙烽焌熜狻珞璁璐略畯疼癃皴睃硌祾稷窗窿竣篷糌终绛络绦绫绺缝羧耰胳腹菱落蓬蜂蝮螽袼覆谡貉赂赣路辂逄逡逢酪酸铬锋阁降陵隆雒雾露额饹馥骆骏骢骼髂鲦鲮鳆鹭麦麸黢",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 91,
+    "name": "止",
+    "characters": "些企呲啃啮嘴址夔扯斌柴止此步武歧沚泚涉涩疵眦祉紫耻肯芷茈觜訾赋趾跐雌髭鹉齿龀龁龃龄龅龆龇龈龉龊龋龌",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 833,
+    "name": "豸",
+    "characters": "藐豨豸豹豺貂貅貉貊貌貔貘邈霾",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 332,
+    "name": "制_⿰(？)刂",
+    "characters": "制掣鞴",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 650,
+    "name": "栉_⿰木⿱艹(？)",
+    "characters": "栉节蒿藁镐",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 712,
+    "name": "滍_⿰氵⿱(？)虫",
+    "characters": "滍",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 892,
+    "name": "锧_⿰钅⿸(？)⿱十贝",
+    "characters": "锧",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 29,
+    "name": "中",
+    "characters": "中仲冲忠忡盅种肿衷贵遗遣钟馈",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 603,
+    "name": "重",
+    "characters": "懂董踵",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 701,
+    "name": "州",
+    "characters": "洲酬",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 558,
+    "name": "州_⿻川(？)",
+    "characters": "州",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 627,
+    "name": "舟",
+    "characters": "搬瘢盘磐舟舢舣舨航舫般舰舱舳舴舵舶舷舸船舻舾艄艇艋艘艚艟艨辀鸼",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 312,
+    "name": "周",
+    "characters": "凋",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 182,
+    "name": "朱",
+    "characters": "侏姝朱株殊洙珠茱蛛诛邾铢",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 783,
+    "name": "竹_⿰？(？)",
+    "characters": "竹",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 53,
+    "name": "丶",
+    "characters": "乓凡刁勺卞叼哟妁嬴尤尥巩帆广忭恐戍户抃斥杓梵瀛灼犬玉的矾筑篾约羸良芍药菂蔑蛩豹趵酌銎钒钓",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 38,
+    "name": "主",
+    "characters": "主住拄柱注炷疰蛀驻麈",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 456,
+    "name": "壴",
+    "characters": "嘭澍瞽臌鼓鼗鼙",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 12,
+    "name": "专",
+    "characters": "专传啭抟砖转",
+    "isRadical": false,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 630,
+    "name": "撰_⿰扌⿱⿰巳巳⿱(？)八",
+    "characters": "撰",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 929,
+    "name": "馔_⿰饣⿱⿰巳巳⿱(？)八",
+    "characters": "馔",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 260,
+    "name": "隹",
+    "characters": "傩催僬准劁劐噍嚄嚯携摊攫暹榷槜氍滩潍濉犨癯蠖镌镬隼隽难雀雄雅集雇雉雌雍雎雏雒雕雠霍饔鹱",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 323,
+    "name": "丵",
+    "characters": "凿",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 403,
+    "name": "咨_⿱⿰冫⿱(？)人口",
+    "characters": "咨",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 521,
+    "name": "姿_⿱⿰冫⿱(？)人女",
+    "characters": "姿掀欠次祭",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 856,
+    "name": "资_⿱⿰冫⿱(？)人贝",
+    "characters": "资",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 436,
+    "name": "嗞_⿰口⿱(？)⿰幺幺",
+    "characters": "嗞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 893,
+    "name": "镃_⿰钅⿱(？)⿰幺幺",
+    "characters": "镃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 956,
+    "name": "鼒_⿱才⿶(？)目",
+    "characters": "鼒",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 515,
+    "name": "姊_⿰女(？)",
+    "characters": "姊秭笫",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 342,
+    "name": "自",
+    "characters": "劓厦咱嗄嗅嘎垍夏夔媳息憩戛擤洎溴濞熄瘪糗自臬臭螅道镍首馗馘鼻鼾齁齉",
+    "isRadical": true,
+    "isSingleCharacter": true,
+    "isComponent": true
+  },
+  {
+    "id": 592,
+    "name": "恣_⿱⿰冫⿱(？)人心",
+    "characters": "恣",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 74,
+    "name": "子",
+    "characters": "乳享亸仔俘勃勐厚吼哮囝塾墩好孔孕字存孙孚孛孜孝孟孢季孤孥学孩孪孬孰孱孳孵孺孽崞廓悖悸惇憝教敦暾李桴椁殍浡浮淳渤潺熟狲猛礅稃籽耔脖脬艋荐荪荸莩菰蜉蜢蝣谆蹾逊郛郭酵醇锰镦鞯饽骣鹁鹑",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 584,
+    "name": "走",
+    "characters": "徒樾赳赴赵赶起趁趄超越趋趑趔趟趣趱陡",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 860,
+    "name": "走_⿱土(？)",
+    "characters": "走",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 153,
+    "name": "左",
+    "characters": "佐惰隋隳髓",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 559,
+    "name": "左_⿸(？)工",
+    "characters": "左",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 418,
+    "name": "坐",
+    "characters": "唑座挫痤矬脞锉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 162,
+    "name": "⺀",
+    "characters": "佟冬咚图尽峂搀枣氡浕烬疼终荩螽赆",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 678,
+    "name": "㐆",
+    "characters": "殷",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 636,
+    "name": "㐬",
+    "characters": "旒醯",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 229,
+    "name": "龹",
+    "characters": "倦券卷圈塍拳桊棬滕眷绻藤蜷螣誊豢锩鬈鲞",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 885,
+    "name": "㒸",
+    "characters": "邃",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 79,
+    "name": "⺈",
+    "characters": "争你像免兔冕冤净刍勉吹唤嘴噜堍奂娩尔峥廨弥急您懈懒挣挽换掐搀撸斛晚桷槲橡橹氇浼涣渔澥濑焕焰煞狝狰猕獬獭玺琤痪瘾癞癣皱睁确祢称稣稳筝籁绉绝色艳艴菟萏蓟藓蘅蟹衡角觖觚觜觞解觥触觫觯觱觳詹诌诤谄谗谵象豫负赖赡趋迩逸邂邹铮铯镥镵阎陷隐雏静馅馋驺鱼鱽鱾鱿鲀鲁鲂鲃鲅鲆鲇鲈鲉鲊鲋鲌鲍鲎鲏鲐鲑鲔鲙鲚鲛鲜鲞鲟鲠鲡鲢鲣鲤鲥鲦鲧鲨鲩鲪鲫鲬鲭鲮鲯鲰鲱鲲鲳鲴鲵鲷鲸鲹鲺鲻鲼鲽鲾鳀鳁鳂鳃鳄鳅鳆鳇鳈鳉鳊鳌鳍鳎鳏鳐鳑鳓鳔鳕鳖鳗鳘鳙鳚鳜鳝鳞鳟鳡鳢鳤鹐龟",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 458,
+    "name": "龺",
+    "characters": "嘲",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 189,
+    "name": "⺊",
+    "characters": "侦倬卓卢卣卤帧悼掉桢棹淖焯睿绰罩贞踔",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 118,
+    "name": "㔾",
+    "characters": "仓伧倦剜卮危卷卺厄呃呛圈姽婉宛怆怨惋戗扼枪栀桅棬沧炝犯琬畹疮眢碗箢绻脆腕舱苊苍苑范菀蜷蜿诡豌跄跪轭锩顾鬈鸳",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 231,
+    "name": "龶",
+    "characters": "倩债唛啧嗉圊婧帻情愫晴毒氰清渍猜睛碛碡箐箦精素纛绩腈菁蜻请责赜锖青靓靖静靛鲭麦麸鼱",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 202,
+    "name": "⺌",
+    "characters": "俏倘偿削哨唢垱宵尚尝屑峭当徜悄惝挡捎敞档梢榍氅消淌潲牚珰琐硝稍筜筲绡耥肖艄蛸裆裳诮赏趟躺逍铛销锁霄鞘魈",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 166,
+    "name": "⺍",
+    "characters": "佥俭兴剑学应捡搅敛检殓潋猃睑硷签脸莶蔹裣觉险验鲎黉",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 220,
+    "name": "㠯",
+    "characters": "倌孽官棺槌涫琯管糵绾缒缱耜菅薛蘖谴追逭遣阜馆鳤",
+    "isRadical": false,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 587,
+    "name": "⺗",
+    "characters": "忝恭慕掭添舔隳",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 468,
+    "name": "⺮",
+    "characters": "噬攥滗竺竽竿笃笄笆笈笊笋笏笑笔笕笙笛笞笠笤笥符笨笪笫第笮笱笳笸笺笼笾筅筇等筋筌筏筐筑筒答策筘筚筛筜筝筠筢筮筱筲筵筷筹筻筼签简箅箍箐箓箔箕算箜管箢箦箧箨箩箪箫箬箭箱箴箸篁篆篇篌篑篓篙篚篝篡篥篦篪篮篱篷篼篾簃簇簉簋簌簏簖簟簠簦簧簪簸簿籀籁籍纂鳤",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  },
+  {
+    "id": 705,
+    "name": "⺳",
+    "characters": "深琛罕",
+    "isRadical": true,
+    "isSingleCharacter": false,
+    "isComponent": true
+  }
+]
