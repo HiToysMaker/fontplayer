@@ -49,7 +49,7 @@ const symbols_en = [
   },
   {
     name: '"',
-    script_file_name: 'unicode_0x22_".js',
+    script_file_name: 'unicode_0x22.js',
     params: [
       {
         name: 'h1',
@@ -489,7 +489,7 @@ const symbols_en = [
   },
   {
     name: '.',
-    script_file_name: 'unicode_0x2e_..js',
+    script_file_name: 'unicode_0x2e.js',
     params: [
       {
         name: 'r1',
@@ -545,7 +545,7 @@ const symbols_en = [
   },
   {
     name: ':',
-    script_file_name: 'unicode_0x3a_:.js',
+    script_file_name: 'unicode_0x3a.js',
     params: [
       {
         name: 'h1',
@@ -633,7 +633,7 @@ const symbols_en = [
   },
   {
     name: '<',
-    script_file_name: 'unicode_0x3c_<.js',
+    script_file_name: 'unicode_0x3c.js',
     params: [
       {
         name: 'h1',
@@ -697,7 +697,7 @@ const symbols_en = [
   },
   {
     name: '>',
-    script_file_name: 'unicode_0x3e_>.js',
+    script_file_name: 'unicode_0x3e.js',
     params: [
       {
         name: 'h1',
@@ -889,7 +889,7 @@ const symbols_en = [
   },
   {
     name: '|',
-    script_file_name: 'unicode_0x7c_|.js',
+    script_file_name: 'unicode_0x7c.js',
     params: [
       {
         name: 'h1',
@@ -969,7 +969,7 @@ const symbols_en = [
   },
   {
     name: '*',
-    script_file_name: 'unicode_0x2a_*.js',
+    script_file_name: 'unicode_0x2a.js',
     params: [
       {
         name: 'r1',
