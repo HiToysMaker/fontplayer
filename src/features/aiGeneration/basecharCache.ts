@@ -17,7 +17,7 @@ const MEMORY_LIMIT = 500
  * 缓存数据版本: 骨架来源/处理逻辑变更时 +1, 自动清空旧缓存
  * (v1 为模板渲染管线的掩码, 与当前 PNG 管线不兼容)
  */
-const CACHE_VERSION = 2
+const CACHE_VERSION = 5 // v5: 修复坐标变换（基线归一化，字形居中不裁切）
 
 let _db: ReturnType<typeof localforage.createInstance> | null = null
 let _versionChecked = false

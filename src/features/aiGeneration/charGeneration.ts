@@ -81,7 +81,8 @@ async function resolveBasecharMask(ch: string): Promise<Float32Array | null> {
   const cached = await getCachedBasechar(unicode)
   if (cached) return cached
 
-  const url = aiUrl(`basechars/${encodeURIComponent(ch)}.png`)
+  // ?v=3：basechar 按新版默认模板重新生成后，击穿浏览器对旧 PNG 的 HTTP 缓存
+  const url = aiUrl(`basechars/${encodeURIComponent(ch)}.png?v=5`)
   const res = await fetch(url)
   if (!res.ok) return null
   const img = await loadImageFromBlob(await res.blob())

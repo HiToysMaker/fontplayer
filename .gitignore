@@ -72,3 +72,6 @@ public/overlap_wasm_bg.wasm
 
 # 含官网工程路径的本地脚本
 scripts/serve-gzip-preview.mjs
+
+# AI basechar 生成器（本地工具，含真实渲染管线，暂不随仓库发布）
+scripts/generate-basechars.test.mts
