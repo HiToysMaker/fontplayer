@@ -2,6 +2,7 @@ const menus = {
 	zh: {
 		app: '字玩',
     about: '关于',
+    more: '更多',
 		file: {
 			file: '文件',
 			new: '新建工程',
@@ -114,6 +115,7 @@ const menus = {
   en: {
 		app: 'FontPlayer',
     about: 'about',
+    more: 'More',
 		file: {
 			file: 'File',
 			new: 'New File',
