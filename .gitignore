@@ -66,3 +66,6 @@ scripts/serve-gzip-preview.mjs
 
 # AI basechar 生成器（本地工具，含真实渲染管线，暂不随仓库发布）
 scripts/generate-basechars.test.mts
+
+# 包管理器统一为 npm（lockfile 只保留 package-lock.json）
+pnpm-lock.yaml

@@ -8,7 +8,14 @@
 - 四角按 macOS 圆角方规格裁圆角 (824 画布圆角半径 185);
 - 居中放在 1024×1024 透明画布上 (四周 100px 标准边距)。
 
-用法: python3 scripts/build-app-icon.py && npx tauri icon src-tauri/icons/app-icon-1024.png
+用法（两步，缺一不可）:
+  # 1. macOS: 用 100px 边距的 app-icon-1024 生成全套
+  python3 scripts/build-app-icon.py && npx tauri icon src-tauri/icons/app-icon-1024.png
+  # 2. Windows: 必须重新用全幅源生成 icon.ico！
+  #    上一步会把 icon.ico 也缩小一圈（macOS 边距扩散到所有平台），
+  #    Windows 图标要满幅，源用全幅 logo:
+  npx tauri icon --output /tmp/win-icons public/fontPlayer-logo.png
+  cp /tmp/win-icons/icon.ico src-tauri/icons/icon.ico
 """
 
 from PIL import Image, ImageDraw
