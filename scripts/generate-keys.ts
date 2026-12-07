@@ -4,8 +4,13 @@
  *
  * Outputs:
  *   src/core/encryption/publicKey.ts — public key (commit to repo)
- *   src-tauri/resources/.keydata  — obfuscated private key (gitignored)
- *   public/.keydata               — obfuscated private key (gitignored)
+ *   src-tauri/resources/.keydata  — obfuscated private key (commit to repo)
+ *   public/.keydata               — obfuscated private key (commit to repo)
+ *
+ * 注意：密钥对已随仓库分发（加密仅作初级防篡改，需保证任何字玩客户端都能打开
+ * 任何字玩导出的工程）。重跑本脚本会生成新密钥对，导致旧工程无法打开——
+ * 除非有意轮换密钥（需同步更新 publicKey.ts 与两处 .keydata 并通知所有用户），
+ * 否则不要重跑。
  */
 import { generateKeyPairSync, createHash } from 'node:crypto'
 import { writeFileSync, mkdirSync } from 'node:fs'

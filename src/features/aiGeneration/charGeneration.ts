@@ -81,8 +81,11 @@ async function resolveBasecharMask(ch: string): Promise<Float32Array | null> {
   const cached = await getCachedBasechar(unicode)
   if (cached) return cached
 
-  // ?v=3：basechar 按新版默认模板重新生成后，击穿浏览器对旧 PNG 的 HTTP 缓存
-  const url = aiUrl(`basechars/${encodeURIComponent(ch)}.png?v=5`)
+  // 文件名用 Unicode 码点（16 进制大写）：纯 ASCII，规避 Windows 非法文件名字符
+  //（原 <字符>.png 方案中 " * : < > ? \ | 等 ASCII 标点在 Windows 上无法作为文件名）
+  // ?v=6：文件名方案变更后统一刷新
+  const hex = unicode.toString(16).toUpperCase().padStart(4, '0')
+  const url = aiUrl(`basechars/${hex}.png?v=6`)
   const res = await fetch(url)
   if (!res.ok) return null
   const img = await loadImageFromBlob(await res.blob())
