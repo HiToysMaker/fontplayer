@@ -1439,6 +1439,52 @@ async fn extract_skeleton(
         .map_err(|e| format!("skeleton extraction error: {}", e))
 }
 
+/// 窗口尺寸夹紧：初始 1280×800 在 1366×768 等小屏上会超出屏幕（居中后标题栏跑到屏幕外，
+/// 窗口抓不住也拖不回来）。启动时按所在显示器尺寸夹紧初始尺寸，并同步收敛最小尺寸
+/// （避免小屏上窗口因 min 尺寸限制无法缩小到屏幕内），最后居中。
+fn clamp_window_to_monitor(app: &tauri::App) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    let Ok(Some(monitor)) = window.current_monitor() else {
+        return;
+    };
+
+    let scale = monitor.scale_factor();
+    let mon_w = monitor.size().width as f64 / scale;
+    let mon_h = monitor.size().height as f64 / scale;
+
+    // 预留：底部任务栏（约 48）+ 窗口标题栏（约 32），单位逻辑像素
+    let taskbar = 48.0_f64;
+    let titlebar = 32.0_f64;
+    let max_w = mon_w;
+    let max_h = (mon_h - taskbar - titlebar).max(0.0);
+    if max_h < 1.0 {
+        return;
+    }
+
+    let win_scale = window.scale_factor().unwrap_or(scale);
+    let Ok(inner) = window.inner_size() else {
+        return;
+    };
+    let cur_w = inner.width as f64 / win_scale;
+    let cur_h = inner.height as f64 / win_scale;
+
+    // 先收敛最小尺寸，再夹紧当前尺寸（否则当前尺寸会被旧的 1024×640 min 拦住）
+    let min_w = 1024.0_f64.min(max_w);
+    let min_h = 480.0_f64.min(max_h);
+    let _ = window.set_min_size(Some(tauri::LogicalSize::new(min_w, min_h)));
+
+    if cur_w > max_w || cur_h > max_h {
+        let new_w = cur_w.min(max_w);
+        let new_h = cur_h.min(max_h);
+        if let Err(e) = window.set_size(tauri::LogicalSize::new(new_w, new_h)) {
+            append_diag_log(&format!("clamp window size failed: {e:?}"));
+        }
+    }
+    let _ = window.center();
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_log::Builder::new().build())
@@ -1449,6 +1495,9 @@ pub fn run() {
             current: "zh".to_string(),
         }))
         .setup(|app| {
+            // 先夹紧窗口尺寸（在事件循环首帧绘制前执行，避免超出屏幕的窗口闪现）
+            clamp_window_to_monitor(app);
+
             #[cfg(debug_assertions)]
             {
                 let window = app.get_webview_window("main").unwrap();
