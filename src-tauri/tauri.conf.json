@@ -27,6 +27,11 @@
     }
   },
   "bundle": {
+    "windows": {
+      "wix": {
+        "language": "zh-CN"
+      }
+    },
     "macOS": {
       "dmg": {
         "appPosition": {
