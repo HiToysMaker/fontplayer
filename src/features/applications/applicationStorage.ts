@@ -25,6 +25,29 @@ function draftFontKey(fileUUID: string, type: ApplicationType, appKey: string): 
   return `application_draft_font_${fileUUID}_${type}_${appKey}`
 }
 
+/**
+ * 打开工程时调用：清理该工程的全部应用相关缓存（快照/字体副本/编辑草稿）。
+ * 规则：新建工程和打开工程一律不读取缓存——跨会话的未保存应用数据不得复活，
+ * 应用列表只以工程文件内保存的 applications 为准；缓存仅在本次编辑会话内使用。
+ */
+export async function clearProjectApplicationCaches(fileUUID: string): Promise<void> {
+  const prefixes = [
+    `application_file_${fileUUID}`,
+    `application_font_doc_${fileUUID}_`,
+    `application_draft_${fileUUID}_`,
+    `application_draft_font_${fileUUID}_`,
+  ]
+  for (const prefix of prefixes) {
+    try {
+      await indexedDBManager.removeByPrefix(prefix)
+    } catch (err) {
+      if (import.meta.env.DEV) {
+        console.warn('[applications] clear project caches failed:', prefix, err)
+      }
+    }
+  }
+}
+
 function emptyApplications(): IFileApplications {
   return { card: [], logo: [], avatar: [] }
 }

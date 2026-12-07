@@ -185,6 +185,8 @@ export async function buildExportFontBuffer(
     editingCharacter: ICharacterFileLite | null
     onProgress?: (done: number, total: number) => void
     onGenerating?: () => void
+    /** 每个字符重活（脚本执行/轮廓计算）开始前回调，供 UI 显示「正在处理字符「X」」 */
+    onCharStart?: (text: string) => void
     /** 封装期进度（CFF/表组装等）：done/total 为 fontManager 内部计数，调用方按阶段重置展示 */
     onAssembling?: (done: number, total: number) => void
   },
@@ -205,6 +207,8 @@ async function buildExportFontBufferInner(
     editingCharacter: ICharacterFileLite | null
     onProgress?: (done: number, total: number) => void
     onGenerating?: () => void
+    /** 每个字符重活（脚本执行/轮廓计算）开始前回调，供 UI 显示「正在处理字符「X」」 */
+    onCharStart?: (text: string) => void
     /** 封装期进度（CFF/表组装等）：done/total 为 fontManager 内部计数，调用方按阶段重置展示 */
     onAssembling?: (done: number, total: number) => void
   },
@@ -262,9 +266,14 @@ async function buildExportFontBufferInner(
   for (const meta of list) {
     ctx.onProgress?.(idx + 1, totalSteps)
     idx++
+    // 让出主线程：逐字符的脚本执行/轮廓计算是长同步任务，不让步进度条不会重绘。
+    // 注意必须用 setTimeout（宏任务）而非 requestAnimationFrame：应用/排版预览在
+    // 独立窗口中，后台或未聚焦时 rAF 会被浏览器节流到几乎不触发，让步全部失效
+    await new Promise((resolve) => setTimeout(resolve, 0))
 
     if (meta.character.text === '.notdef') continue
 
+    ctx.onCharStart?.(meta.character.text)
     const ch = await loadCharacterLiteForExport(
       file,
       meta.uuid,

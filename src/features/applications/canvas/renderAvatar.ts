@@ -59,11 +59,14 @@ export function composeAvatar(input: AvatarComposeInput): HTMLCanvasElement {
   const contentH = (hasIcon ? Math.max(1, Math.round(iconFontSize)) + gap : 0) + textBlockH
   const startY = Math.max(0, Math.round((size - contentH) / 2))
 
-  if (charCount === 4) {
-    // 2×2 四格
-    const gridTop = startY + (hasIcon ? Math.round(iconFontSize) + gap : 0)
-    const gridBottom = size - startY
-    const cellX = Math.max(1, Math.round(size / 2))
+  if (!hasIcon && charCount === 4) {
+    // 无图标 4 字：2×2 四格，均匀留边距，格子按画布四等分（CJK 字形近似正方形，
+    // 横竖格距一致，排列成整齐的正方形；此前按单行文本剩余空间计算格子，
+    // 导致纵向重叠、横向间距过大）
+    const margin = Math.round(size * 0.1)
+    const gridTop = margin
+    const gridBottom = size - margin
+    const cellX = Math.max(1, Math.round((size - margin * 2) / 2))
     const cellY = Math.max(1, Math.round((gridBottom - gridTop) / 2))
     const fontSize = Math.max(1, Math.round(textFontSize))
     textRenderables.forEach((r, i) => {
@@ -72,12 +75,12 @@ export function composeAvatar(input: AvatarComposeInput): HTMLCanvasElement {
       const col = i % 2
       const row = Math.floor(i / 2)
       // 每格中心
-      const cx = Math.round(col * cellX + (cellX - block.width) / 2)
+      const cx = Math.round(margin + col * cellX + (cellX - block.width) / 2)
       const cy = Math.round(gridTop + row * cellY + (cellY - block.height) / 2)
       ctx.drawImage(block, cx, cy)
     })
   } else {
-    // 单行（1-3 字横向排列）
+    // 单行（有图标时 1-4 字横排在图标下方；无图标时 1-3 字横向排列）
     const fontSize = Math.max(1, Math.round(textFontSize))
     const blocks = textRenderables.map((r) => renderGlyphBlock(r, fs, fontSize, '#000000'))
     const totalW = blocks.reduce((sum, b) => sum + b.width, 0)

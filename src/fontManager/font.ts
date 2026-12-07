@@ -910,8 +910,9 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 		const convertedCharacters = []
 		for (let i = 0; i < characters.length; i++) {
 			loaded.value++
-			if (i % 50 === 0) {
-				await new Promise(resolve => requestAnimationFrame(resolve))
+			if (i % 4 === 0) {
+				// setTimeout 宏任务让步：rAF 在后台/未聚焦窗口被节流，会导致进度冻结
+				await yieldToEventLoop(i + 1, 4)
 			}
 			const char = characters[i]
 			const before = checkGlyphPaths(char, i)
@@ -1156,7 +1157,7 @@ const createFont = async (characters: Array<ICharacter>, options: IOption) => {
 						})
 						processedLayerGlyphs++
 						incrementProgress(undefined, 1)
-						await yieldToEventLoop(processedLayerGlyphs, 50)
+						await yieldToEventLoop(processedLayerGlyphs, 4)
 					}
 				}
 			}

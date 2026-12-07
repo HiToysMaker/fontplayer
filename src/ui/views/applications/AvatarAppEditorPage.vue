@@ -42,7 +42,7 @@
           </n-switch>
         </div>
 
-        <div v-if="hasIcon" class="panel-section">
+        <div class="panel-section">
           <template v-if="useFontIcon">
             <div class="section-label">{{ t('applications.avatarEditor.iconUnicode') }}</div>
             <n-input v-model:value="iconUnicodeInput" size="small" placeholder="0x1000" />
@@ -57,6 +57,14 @@
         <input ref="iconFileInputRef" type="file" accept="image/*,.svg" class="hidden-input" @change="handleIconFileChange" />
 
         <div class="panel-section">
+          <div class="section-label">{{ t('applications.logoEditor.colorMode') }}</div>
+          <n-switch :value="avatarData?.colorMode === 'color'" size="small" @update:value="handleColorModeSwitch">
+            <template #checked>{{ t('applications.logoEditor.color') }}</template>
+            <template #unchecked>{{ t('applications.logoEditor.mono') }}</template>
+          </n-switch>
+        </div>
+
+        <div class="panel-section">
           <div class="section-label">{{ t('applications.avatarEditor.text') }}（1-4）</div>
           <n-input
             v-model:value="avatarData.text"
@@ -69,8 +77,8 @@
 
         <div class="panel-section">
           <ParamNumberField v-model:model-value="avatarData.size" :label="t('applications.avatarEditor.size')" :min="64" :max="4096" />
-          <ParamNumberField v-model:model-value="iconFontSize" :label="t('applications.avatarEditor.iconFontSize')" :min="1" :max="4096" />
-          <ParamNumberField v-model:model-value="textFontSize" :label="t('applications.avatarEditor.textFontSize')" :min="1" :max="4096" />
+          <ParamNumberField v-model:model-value="iconFontSize" :label="t('applications.avatarEditor.iconFontSize')" :min="10" :max="1000" />
+          <ParamNumberField v-model:model-value="textFontSize" :label="t('applications.avatarEditor.textFontSize')" :min="10" :max="200" />
         </div>
 
         <div class="panel-section">
@@ -116,6 +124,7 @@
     <div v-if="building" class="build-overlay">
       <n-spin size="large" />
       <p class="build-text">{{ t('applications.cardEditor.buildingLibrary') }}</p>
+      <p v-if="buildStatusText" class="build-status">{{ buildStatusText }}</p>
       <n-progress type="line" :percentage="progressPercent" :height="6" class="build-progress" />
       <p class="build-count">{{ progressDone }}/{{ progressTotal }}</p>
     </div>
@@ -172,7 +181,7 @@ const message = useMessage()
 const projectStore = useProjectStore()
 
 const createDefaultData = (): IAvatarAppData => ({
-  iconSource: { kind: 'none' },
+  iconSource: { kind: 'fontLibrary', unicode: '' },
   text: '',
   size: DEFAULT_AVATAR_SIZE,
   iconFontSize: Math.round(DEFAULT_AVATAR_SIZE * 0.35),
@@ -197,6 +206,7 @@ const {
   doc,
   initializing,
   building,
+  buildStatusText,
   progressDone,
   progressTotal,
   errorText,
@@ -216,8 +226,6 @@ const previewCanvasRef = ref<HTMLCanvasElement | null>(null)
 const imageFormat = ref<AppImageFormat>('png')
 const webpSupported = supportsWebp()
 const iconFileInputRef = ref<HTMLInputElement | null>(null)
-
-const hasIcon = computed(() => avatarData.value?.iconSource.kind !== 'none')
 
 const previewStyle = computed(() => {
   const c = resultCanvas.value
@@ -258,6 +266,14 @@ const _handleIconModeSwitch = (value: boolean) => {
 }
 const handleIconModeSwitch = createDebouncedHandler(_handleIconModeSwitch, 'AvatarAppEditorPage.iconModeSwitch')
 
+const _handleColorModeSwitch = (value: boolean) => {
+  const data = avatarData.value
+  if (!data) return
+  data.colorMode = value ? 'color' : 'mono'
+  void doGenerate(true)
+}
+const handleColorModeSwitch = createDebouncedHandler(_handleColorModeSwitch, 'AvatarAppEditorPage.colorModeSwitch')
+
 const _handleImportIcon = () => {
   iconFileInputRef.value?.click()
 }
@@ -292,6 +308,7 @@ async function doGenerate(silent = false) {
     return
   }
   const fs = resolveFontSettings(file)
+  const colorMode = data.colorMode === 'color'
   generating.value = true
   try {
     let icon: LogoGlyphRenderable | null = null
@@ -309,7 +326,7 @@ async function doGenerate(silent = false) {
         return
       }
       data.iconSource = { kind: 'fontLibrary', unicode: normalized }
-      icon = await buildLogoGlyphRenderable(char, file, fs, false)
+      icon = await buildLogoGlyphRenderable(char, file, fs, colorMode)
     } else if (data.iconSource.kind === 'external' && data.iconSource.dataUrl) {
       const iconDataUrl = data.iconSource.dataUrl
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -333,7 +350,7 @@ async function doGenerate(silent = false) {
     for (const ch of textChars) {
       const meta = file.characterList.find((m) => m.character.text === ch)
       const char = meta ? await characterDataManager.loadCharacter(file.uuid, meta.uuid) : null
-      const r = await buildLogoGlyphRenderable(char, file, fs, false)
+      const r = await buildLogoGlyphRenderable(char, file, fs, colorMode)
       if (r) byChar.set(ch, r)
     }
     for (const ch of text) {
@@ -377,6 +394,8 @@ watch(
     if (init || !id) return
     const data = avatarData.value
     if (!data) return
+    useFontIcon.value = data.iconSource.kind !== 'external'
+    iconUnicodeInput.value = data.iconSource.kind === 'fontLibrary' ? data.iconSource.unicode : ''
     if (data.text.trim() !== '') {
       void doGenerate(true)
     }
@@ -597,3 +616,9 @@ const handleOpenEditor = createDebouncedHandler(_handleOpenEditor, 'AvatarAppEdi
   opacity: 0.7;
 }
 </style>
+
+.build-status {
+  font-size: 12px;
+  opacity: 0.75;
+  margin: 0;
+}

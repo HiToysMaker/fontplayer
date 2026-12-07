@@ -1,6 +1,7 @@
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
 import { indexedDBManager } from '@/core/storage/IndexedDBManager'
 import { useProjectStore } from '@/stores/project'
+import { withWebBusy } from '@/features/editor/services/webBusy'
 import { useCharacterStore } from '@/stores/character'
 import { buildExportFontBuffer } from '@/features/editor/services/ExportFontService'
 import { buildExportColorFontBuffer } from '@/features/editor/services/ExportColorFontService'
@@ -94,8 +95,10 @@ export async function buildFontLibrary(options: {
   onProgress?: (done: number, total: number) => void
   /** 封装期进度（CFF/表组装等） */
   onAssembling?: (done: number, total: number) => void
+  /** 每个字符重活开始前回调（UI 显示正在处理的字符名） */
+  onCharStart?: (text: string) => void
 }): Promise<FontLibrary> {
-  const { colorFont = false, familySuffix = 'default', onProgress, onAssembling } = options
+  const { colorFont = false, familySuffix = 'default', onProgress, onAssembling, onCharStart } = options
 
   const projectStore = useProjectStore()
   const characterStore = useCharacterStore()
@@ -111,17 +114,21 @@ export async function buildFontLibrary(options: {
     editingCharacter: characterStore.editingCharacter,
     onProgress,
     onAssembling,
+    onCharStart,
   }
 
+  // web 端慢操作反馈：构建字库可能耗时数秒，挂全局加载提示（Tauri 本地无感）
   // 静音构建日志：逐字符脚本执行会刷大量 console.log，且 Tauri webview 输出极慢
   // （与 TypesettingPreviewPage 同款处理）
   const originalLog = console.log
   console.log = () => {}
   let buffer: ArrayBuffer
   try {
-    buffer = colorFont
-      ? await buildExportColorFontBuffer(file, ctx, { removeOverlap: true })
-      : await buildExportFontBuffer(file, ctx, { contourStorage: 'cff', removeOverlap: true })
+    buffer = await withWebBusy(async () => {
+      return colorFont
+        ? await buildExportColorFontBuffer(file, ctx, { removeOverlap: true })
+        : await buildExportFontBuffer(file, ctx, { contourStorage: 'cff', removeOverlap: true })
+    })
   } finally {
     console.log = originalLog
   }

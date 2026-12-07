@@ -20,6 +20,11 @@ const WINDOW_LABELS: Record<ApplicationType, string> = {
   avatar: 'application-avatar',
 }
 
+/** 每个应用类型的窗口当前绑定的工程（单例窗口复用判断用） */
+const windowBoundFile: Partial<Record<ApplicationType, string>> = {}
+/** web 弹窗引用（同工程聚焦复用、切换工程时关闭重建） */
+const webPopupRefs: Partial<Record<ApplicationType, Window>> = {}
+
 const windowOpenFlags: Record<ApplicationType, boolean> = {
   card: false,
   logo: false,
@@ -160,25 +165,42 @@ export async function openApplicationWindow(type: ApplicationType): Promise<void
   // 点开子选项先进入应用列表（添加新应用按钮进入创建/编辑界面）
   const url = `${hashBase}#/applications/${type}?file=${file.uuid}`
 
-  // 先合并快照中的应用数据（保存/删除后关窗重开不丢），再写最新快照
+  // 快照按工程 uuid 隔离：先合并本工程快照（保存/删除后关窗重开不丢），
+  // 再写最新快照（Tauri 也必须写：否则新工程打开的是旧窗口的旧数据）
   await mergeApplicationsFromSnapshot(file.uuid)
+  await writeFileSnapshot(file.uuid)
 
   if (getEnv() === 'web') {
-    await writeFileSnapshot(file.uuid)
+    // 同工程已有弹窗 → 聚焦复用；工程已切换 → 关闭旧弹窗，用新名字开新弹窗
+    //（window.open 同名只会聚焦旧窗口不导航 → 会显示其他工程的应用）
+    const existingPopup = webPopupRefs[type]
+    if (existingPopup && windowBoundFile[type] === file.uuid && !existingPopup.closed) {
+      existingPopup.focus()
+      return
+    }
+    if (existingPopup && !existingPopup.closed) {
+      existingPopup.close()
+    }
+    const popupName = `${label}-${Date.now()}`
     const popup = window.open(
       url,
-      label,
+      popupName,
       `popup,width=1280,height=800,left=${(screen.width - 1280) / 2},top=${(screen.height - 800) / 2}`,
     )
-    popup?.focus()
+    if (popup) {
+      webPopupRefs[type] = popup
+      windowBoundFile[type] = file.uuid
+      popup.focus()
+    }
     return
   }
 
   const { WebviewWindow } = await import('@tauri-apps/api/webviewWindow')
 
-  // 单例：已存在则聚焦（防止主窗口重载后 flag 失真导致重复创建）
+  // 单例窗口：仅当窗口绑定的是当前工程时才聚焦复用；工程已切换（新建/打开
+  // 其他工程）时关闭旧窗口重建——旧窗口数据属于其他工程，直接聚焦会串数据
   const existing = await WebviewWindow.getByLabel(label)
-  if (existing) {
+  if (existing && windowBoundFile[type] === file.uuid) {
     try {
       await existing.unminimize()
       await existing.setFocus()
@@ -188,8 +210,14 @@ export async function openApplicationWindow(type: ApplicationType): Promise<void
     windowOpenFlags[type] = true
     return
   }
-
-  await writeFileSnapshot(file.uuid)
+  if (existing) {
+    try {
+      await existing.close()
+    } catch {
+      /* ignore */
+    }
+    windowOpenFlags[type] = false
+  }
 
   const { i18n } = await import('@/i18n')
   const w = new WebviewWindow(label, {
@@ -200,8 +228,10 @@ export async function openApplicationWindow(type: ApplicationType): Promise<void
     y: (screen.height - 800) / 2,
     title: i18n.global.t(`applications.listPage.title.${type}`),
   })
+  windowBoundFile[type] = file.uuid
   windowOpenFlags[type] = true
   w.once('tauri://destroyed', () => {
     windowOpenFlags[type] = false
+    windowBoundFile[type] = undefined
   })
 }

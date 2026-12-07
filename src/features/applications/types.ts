@@ -199,6 +199,8 @@ export interface IAvatarAppData {
   iconFontSize?: number
   /** 文本字号（默认 size*0.35；旧数据缺失时回退） */
   textFontSize?: number
+  /** 配色模式：黑白（默认）/ 彩色（组件分层填色） */
+  colorMode?: 'mono' | 'color'
 }
 
 // ---------------- 动态模板（布局 + 动画组合模板） ----------------

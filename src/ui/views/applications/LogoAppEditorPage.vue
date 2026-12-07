@@ -165,6 +165,7 @@
           ? t('applications.cardEditor.assemblingLibrary')
           : t('applications.cardEditor.buildingLibrary')
       }}</p>
+      <p v-if="buildStatusText" class="build-status">{{ buildStatusText }}</p>
       <n-progress type="line" :percentage="progressPercent" :height="6" class="build-progress" />
       <p class="build-count">{{ progressDone }}/{{ progressTotal }}</p>
     </div>
@@ -245,6 +246,7 @@ const {
   doc,
   initializing,
   building,
+  buildStatusText,
   progressDone,
   progressTotal,
   buildPhase,
@@ -790,3 +792,9 @@ const handleVideoBack = createDebouncedHandler(_handleVideoBack, 'LogoAppEditorP
   opacity: 0.7;
 }
 </style>
+
+.build-status {
+  font-size: 12px;
+  opacity: 0.75;
+  margin: 0;
+}

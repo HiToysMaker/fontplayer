@@ -50,6 +50,8 @@ export function useAppEditorPage(
   const progressTotal = ref(0)
   /** 构建阶段：characters=逐字符生成, assembling=封装字库数据 */
   const buildPhase = ref<'characters' | 'assembling'>('characters')
+  /** 构建状态文本（正在处理字符「X」/ 正在封装字库…）：图标字符单块可达数秒，百分比不动时给出文字反馈 */
+  const buildStatusText = ref('')
   const errorText = ref('')
   /** 字库每次（重新）构建/注册后 +1，供画布强制重渲染 */
   const libraryVersion = ref(0)
@@ -66,8 +68,13 @@ export function useAppEditorPage(
 
   const onAssembling = (done: number, total: number) => {
     buildPhase.value = 'assembling'
+    buildStatusText.value = t('applications.cardEditor.assemblingLibrary')
     progressDone.value = done
     progressTotal.value = total
+  }
+
+  const onCharStart = (text: string) => {
+    buildStatusText.value = t('applications.cardEditor.processingCharacter', { name: text })
   }
 
   async function registerLibraryForDoc(d: IApplicationDocument) {
@@ -97,6 +104,7 @@ export function useAppEditorPage(
           familySuffix: `${type}-${d.id}`,
           onProgress,
           onAssembling,
+          onCharStart,
         })
         d.fontBuffer = lib.buffer
         d.fontFamily = lib.family
@@ -305,6 +313,7 @@ export function useAppEditorPage(
     doc,
     initializing,
     building,
+    buildStatusText,
     progressDone,
     progressTotal,
     buildPhase,

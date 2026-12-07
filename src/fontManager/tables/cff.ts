@@ -2165,7 +2165,7 @@ const createIndex = async (indexData: Array<any>) => {
 	let data: Array<number> = []
 	for (let i = 0; i < indexData.length; i += 1) {
 		incrementProgress(undefined, 1)
-		await yieldToEventLoop(i + 1, 50)
+		await yieldToEventLoop(i + 1, 8)
 		const type = indexData[i].type
 		const value = indexData[i].value
 		const v = encoder[type as keyof typeof encoder](value)
@@ -2517,7 +2517,7 @@ const create = async(_table: ICffTable) => {
 		charsetsData = charsetsData.concat(encoder.SID(glyphSID) as Array<number>)
 		//charsetsData = charsetsData.concat(encoder.Card16(0) as Array<number>)
 		incrementProgress(undefined, 1)
-		await yieldToEventLoop(i + 1, 50)
+		await yieldToEventLoop(i + 1, 8)
 	}
 	// 创建charstrings数据
 	// create charstrings data
@@ -2583,7 +2583,7 @@ const create = async(_table: ICffTable) => {
 			const ops = glyphToOps(glyph)
 			charStringsIndexRawData.push({ type: 'CharString', value: ops })
 			incrementProgress(undefined, 1)
-			await yieldToEventLoop(i + 1, 50)
+			await yieldToEventLoop(i + 1, 8)
 		}
 	}
 	// 全部 glyph 已收集，安全创建索引

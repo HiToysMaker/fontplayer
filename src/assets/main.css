@@ -43,6 +43,13 @@ div, span {
   -webkit-user-select: none !important;
 }
 
+/* 表单输入必须可选中：上面的全局禁用会级联到 input（user-select 实际可继承），
+   导致输入框无法用鼠标选中文本、Ctrl+A/Backspace 等编辑操作失效 */
+input, textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
 /* ============ 2. 设计 token ============ */
 :root {
   /* 深色表面（墨蓝倾向，非纯灰） */

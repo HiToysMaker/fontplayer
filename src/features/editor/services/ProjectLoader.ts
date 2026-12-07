@@ -15,6 +15,7 @@ import { indexedDBManager, IndexedDBManager } from '@/core/storage/IndexedDBMana
 import { characterDataManager } from '@/core/storage/CharacterDataManager'
 import { CanvasManager } from '@/core/canvas/CanvasManager'
 import { useProjectStore } from '@/stores/project'
+import { clearProjectApplicationCaches } from '@/features/applications/applicationStorage'
 import { i18n } from '@/i18n'
 import { clearTypesettingContentCache } from '@/features/typesettingPreview/typesettingPreviewBridge'
 import { projectMigrator, ProjectMigrator } from './ProjectMigrator'
@@ -133,6 +134,9 @@ export class ProjectLoader {
         this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
       }
     })
+    // 打开工程一律不读应用缓存：清掉本工程的应用快照/字体副本/草稿，
+    // 应用列表只以工程文件内保存的 applications 为准
+    await clearProjectApplicationCaches(fileUuid)
   }
 
   /**
