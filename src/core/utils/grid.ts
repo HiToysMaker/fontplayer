@@ -23,7 +23,7 @@ interface IGridData {
   partY: number
 }
 
-function computeGridCoords(
+export function computeGridCoords(
   point: IPoint,
   initialGrid: IGridItem,
   currentGrid: IGridItem,

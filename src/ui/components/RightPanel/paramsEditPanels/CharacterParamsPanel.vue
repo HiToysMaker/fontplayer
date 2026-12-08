@@ -5,7 +5,7 @@
  */
 
 import { computed } from 'vue'
-import { NForm, NFormItem, NInputNumber, NSelect, NSlider, NDivider } from 'naive-ui'
+import { NForm, NFormItem, NInputNumber, NSelect, NSlider, NDivider, NButton, NTooltip, useMessage, useDialog } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { useCharacterStore } from '@/stores/character'
 import { useProjectStore } from '@/stores/project'
@@ -13,11 +13,15 @@ import { ParameterType, type IParameter } from '@/core/types'
 import { executeCharacterScript, executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { getEditCanvasContext } from '@/features/editor/editCanvas'
 import { getGlobalConstantsMap } from '@/core/script/ParametersMap'
+import { createDebouncedHandler } from '@/utils/debounce-click'
+import { defaultCharacterScriptTemplate } from '@/features/programming/glyphProgrammingUtils'
 import type { ICustomGlyph } from '@/core/types'
 
 const { t } = useI18n()
 const characterStore = useCharacterStore()
 const projectStore = useProjectStore()
+const message = useMessage()
+const dialog = useDialog()
 
 const editingCharacter = computed(() => characterStore.editingCharacter)
 const params = computed<IParameter[]>(() => editingCharacter.value?.parameters || [])
@@ -57,6 +61,49 @@ function rerenderAndExecute() {
 }
 
 const hasParams = computed(() => params.value.length > 0)
+
+/**
+ * 脚本格式化：执行一次字符脚本（固化生成的组件数据）后删除脚本内容、
+ * 仅保留函数基本结构（默认空模板，重新进入编辑时执行无副作用），不格式化组件。
+ * 与字形格式化（展开 glyph 组件为普通组件）不同：组件数据原样保留。
+ */
+const _handleFormatScript = () => {
+  const ch = editingCharacter.value
+  if (!ch || !ch.script) {
+    message.warning(t('panels.paramsPanel.scriptManagement.noScript'))
+    return
+  }
+  dialog.warning({
+    title: t('panels.paramsPanel.scriptManagement.confirmTitle'),
+    content: t('panels.paramsPanel.scriptManagement.confirmContent'),
+    positiveText: t('panels.paramsPanel.scriptManagement.confirmPositive'),
+    negativeText: t('panels.paramsPanel.scriptManagement.confirmNegative'),
+    onPositiveClick: () => {
+      try {
+        executeCharacterScript(ch, ch.uuid)
+      } catch (e) {
+        if (import.meta.env.DEV) {
+          console.error('字符脚本格式化失败:', e)
+        }
+        message.error(t('panels.paramsPanel.scriptManagement.fail'))
+        return
+      }
+      // 固化：删除脚本内容、仅保留函数基本结构（函数名），保留组件数据
+      // （glyph 组件内嵌的 value.script 是字形自身脚本，渲染必需，不能动）
+      ch.script = defaultCharacterScriptTemplate(ch.uuid)
+      ch.glyph_script = undefined
+      ch.previewRef = undefined
+      ch.contourRef = undefined
+      characterStore.updateCharacterListFromEditFile()
+      const file = projectStore.selectedFile
+      if (file) projectStore.markFileUnsaved(file.uuid)
+      message.success(t('panels.paramsPanel.scriptManagement.success'))
+      const ctx = getEditCanvasContext()
+      ctx?.onRender()
+    },
+  })
+}
+const handleFormatScript = createDebouncedHandler(_handleFormatScript, 'CharacterParamsPanel.formatScript')
 </script>
 
 <template>
@@ -107,6 +154,29 @@ const hasParams = computed(() => params.value.length > 0)
     <div v-else class="character-params-empty">
       {{ t('panels.paramsPanel.characterParams.noParams') }}
     </div>
+
+    <!-- 脚本管理：执行一次脚本并删除脚本（固化组件数据），不格式化组件 -->
+    <template v-if="!!editingCharacter?.script">
+      <n-divider style="margin: 14px 0 8px;" />
+      <div class="section-title">{{ t('panels.paramsPanel.scriptManagement.title') }}</div>
+      <n-tooltip trigger="hover" placement="top-start">
+        <template #trigger>
+          <span class="format-script-btn">
+            <n-button
+              block
+              type="primary"
+              ghost
+              size="small"
+              @click="handleFormatScript"
+              @pointerup="handleFormatScript"
+            >
+              {{ t('panels.paramsPanel.scriptManagement.format') }}
+            </n-button>
+          </span>
+        </template>
+        {{ t('panels.paramsPanel.scriptManagement.tooltip') }}
+      </n-tooltip>
+    </template>
   </div>
 </template>
 
@@ -124,5 +194,10 @@ const hasParams = computed(() => params.value.length > 0)
   color: #999;
   text-align: center;
   font-size: 13px;
+}
+.format-script-btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
 }
 </style>

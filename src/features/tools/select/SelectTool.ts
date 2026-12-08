@@ -7,6 +7,8 @@ import { BaseTool } from '../base/BaseTool'
 import type { IToolConfig, SelectControlType } from '../base/types'
 import { useCharacterStore } from '@/stores/character'
 import { useGlyphStore } from '@/stores/glyph'
+import { useCharacterGridEditStore } from '@/stores/characterGridEdit'
+import { computeGridCoords } from '@/core/utils/grid'
 import { distance, rotatePoint, inComponentBound, leftTop, leftBottom, rightTop, rightBottom, angleBetween } from '@/core/utils/math'
 import { mapCanvasX, mapCanvasY, mapCanvasWidth, mapCanvasHeight } from '@/utils/canvas'
 import type { IComponent, IPenComponent, IGlyphComponent, ICustomGlyph, IPolygonComponent, IRectangleComponent, IEllipseComponent } from '@/core/types'
@@ -460,7 +462,9 @@ export class SelectTool extends BaseTool {
       x: this.getCoord(e.offsetX),
       y: this.getCoord(e.offsetY),
     }
-    
+    // 网格布局预览反变换：画布按 currentGrid 渲染，命中测试用真实坐标
+    const hitPoint = this.inverseLayoutTransformPoint(clickPoint, isGlyph)
+
     // 查找点击的组件
     const orderedList = isGlyph 
       ? (glyphStore as any).orderedListWithItemsForCurrentGlyph 
@@ -477,10 +481,10 @@ export class SelectTool extends BaseTool {
       let isInBounds = false
       if (component.type === 'glyph') {
         isInBounds =
-          this.glyphComponentContainsPoint(clickPoint, component, 20) ||
-          inComponentBound(clickPoint, component, 20)
+          this.glyphComponentContainsPoint(hitPoint, component, 20) ||
+          inComponentBound(hitPoint, component, 20)
       } else {
-        isInBounds = inComponentBound(clickPoint, component, 20)
+        isInBounds = inComponentBound(hitPoint, component, 20)
       }
       
       if (isInBounds) {
@@ -497,7 +501,7 @@ export class SelectTool extends BaseTool {
           centerY = (component.y ?? 0) + (component.h ?? 0) / 2
         }
         const dist = Math.sqrt(
-          Math.pow(clickPoint.x - centerX, 2) + Math.pow(clickPoint.y - centerY, 2)
+          Math.pow(hitPoint.x - centerX, 2) + Math.pow(hitPoint.y - centerY, 2)
         )
         candidateComponents.push({ component, distance: dist })
       }
@@ -868,6 +872,23 @@ export class SelectTool extends BaseTool {
     this.overlapPickFingerprint = ''
   }
 
+  /**
+   * 网格布局预览的反变换：把画布（网格变换后）坐标反解回组件真实坐标。
+   * 画布在所有工具下都按 currentGrid 渲染，因此字符模式的命中测试必须先做这步，
+   * 保证「点哪选哪」。九宫格逐格双线性映射交换 initial/current 即为严格逆变换；
+   * 网格编辑目标为 initialGrid 时无预览变换（computeCoords 原样返回），同理跳过。
+   */
+  private inverseLayoutTransformPoint(
+    point: { x: number; y: number },
+    isGlyph: boolean,
+  ): { x: number; y: number } {
+    if (isGlyph) return point
+    const gs = useCharacterStore().editingCharacter?.info?.gridSettings
+    if (!gs?.initialGrid || !gs?.currentGrid) return point
+    if (useCharacterGridEditStore().gridEditTarget === 'initialGrid') return point
+    return computeGridCoords(point, gs.currentGrid, gs.initialGrid)
+  }
+
   private syncDraggerContextAfterSelection(): void {
     const dragger = DraggerManager.get(this.canvas)
     dragger?.syncContextWithStoreSelection?.()
@@ -900,6 +921,10 @@ export class SelectTool extends BaseTool {
       y: this.getCoord(offsetY),
     }
 
+    // 网格布局预览在所有工具下生效（画布按 currentGrid 渲染）：
+    // 命中测试需把点击点从网格变换空间反解回组件真实坐标，保证显示与选择一致
+    const hitPoint = this.inverseLayoutTransformPoint(clickPoint, isGlyph)
+
     const orderedList = isGlyph
       ? (glyphStore as any).orderedListWithItemsForCurrentGlyph
       : (characterStore as any).orderedListWithItemsForCurrentCharacterFile
@@ -920,14 +945,14 @@ export class SelectTool extends BaseTool {
       if (component.type === 'glyph') {
         const isCurrentSelectedGlyph = component.uuid === currentSelectedUUID
         if (isCurrentSelectedGlyph) {
-          isInBounds = this.glyphComponentContainsPoint(clickPoint, component, 20)
+          isInBounds = this.glyphComponentContainsPoint(hitPoint, component, 20)
         } else {
           isInBounds =
-            this.glyphComponentContainsPoint(clickPoint, component, 20) ||
-            inComponentBound(clickPoint, component, 20)
+            this.glyphComponentContainsPoint(hitPoint, component, 20) ||
+            inComponentBound(hitPoint, component, 20)
         }
       } else {
-        isInBounds = inComponentBound(clickPoint, component, 20)
+        isInBounds = inComponentBound(hitPoint, component, 20)
       }
 
       if (isInBounds) {
@@ -949,7 +974,7 @@ export class SelectTool extends BaseTool {
           centerY = (component.y ?? 0) + (component.h ?? 0) / 2
         }
         const dist = Math.sqrt(
-          Math.pow(clickPoint.x - centerX, 2) + Math.pow(clickPoint.y - centerY, 2)
+          Math.pow(hitPoint.x - centerX, 2) + Math.pow(hitPoint.y - centerY, 2)
         )
         candidateComponents.push({ component, distance: dist })
       }
@@ -982,8 +1007,8 @@ export class SelectTool extends BaseTool {
       const sameSpot =
         this.overlapPickCoord !== null &&
         Math.hypot(
-          clickPoint.x - this.overlapPickCoord.x,
-          clickPoint.y - this.overlapPickCoord.y,
+          hitPoint.x - this.overlapPickCoord.x,
+          hitPoint.y - this.overlapPickCoord.y,
         ) < SelectTool.OVERLAP_PICK_COORD_EPS
       const sameFp = fp === this.overlapPickFingerprint
 
@@ -1002,7 +1027,7 @@ export class SelectTool extends BaseTool {
         picked = sorted[0].component
       }
 
-      this.overlapPickCoord = { x: clickPoint.x, y: clickPoint.y }
+      this.overlapPickCoord = { x: hitPoint.x, y: hitPoint.y }
       this.overlapPickFingerprint = fp
 
       if (isGlyph) {

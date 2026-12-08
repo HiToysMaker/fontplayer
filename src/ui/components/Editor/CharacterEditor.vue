@@ -104,6 +104,8 @@ import type { IComponent, ICharacterFileLite, ICharacterSkeleton } from '@/core/
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import { render } from '@/core/canvas/EditorCanvasRenderer'
 import { mapCanvasWidth, mapCanvasHeight, mapCanvasX, mapCanvasY } from '@/utils/canvas'
+import { computeCoords } from '@/core/utils/grid'
+import { polygonToPenPreview, clearPolygonToPenPreview } from '@/features/tools/polygonToPen/polygonToPenPreview'
 import type { IBackground, IGrid } from '@/core/canvas/types'
 import { useEditorPreferenceStore } from '@/stores/editorPreference'
 import { renderJoints, renderRefLines } from '@/core/script/Joint'
@@ -218,6 +220,8 @@ const editorBackground = computed<IBackground>(() => editorPreference.background
 const editorGrid = computed<IGrid>(() => editorPreference.grid)
 
 const layoutTransformGrid = computed(() => {
+  // 网格布局预览在所有工具下生效（画布统一按 currentGrid 渲染），
+  // 选择工具的命中测试通过逆变换（SelectTool.inverseLayoutTransformPoint）保持与显示一致
   const ch = characterStore.editingCharacter
   const gs = ch?.info?.gridSettings
   if (!gs?.initialGrid || !gs?.currentGrid) return undefined
@@ -410,6 +414,90 @@ function removeDragOverlay(): void {
   dragOverlayComp = null
   dragOverlayBoxUPM = null
 }
+
+// ── 多边形→钢笔路径 拟合预览 overlay ──────────────────────────────
+// 预览点为绝对坐标（组件变换已烘焙，与识别图片钢笔组件同约定），
+// 只叠加网格布局变换绘制，保证预览与确认转换后的实际渲染完全一致
+let fitPreviewOverlay: HTMLCanvasElement | null = null
+
+function removeFitPreviewOverlay(): void {
+  if (fitPreviewOverlay) {
+    fitPreviewOverlay.remove()
+    fitPreviewOverlay = null
+  }
+}
+
+function renderFitPreviewOverlay(): void {
+  removeFitPreviewOverlay()
+  const canvas = canvasRef.value
+  if (!canvas || !polygonToPenPreview.active || polygonToPenPreview.points.length < 2) return
+
+  const components = (characterStore as any).orderedListWithItemsForCurrentCharacterFile as IComponent[]
+  const component = components.find((c) => c.uuid === polygonToPenPreview.componentUUID)
+  if (!component || component.type !== 'polygon') {
+    clearPolygonToPenPreview()
+    return
+  }
+
+  // 预览点为绝对坐标（组件变换已烘焙，与识别图片钢笔组件同约定）：
+  // 只需叠加网格布局变换，转换后的钢笔渲染为恒等映射，预览即实际效果
+  let points = polygonToPenPreview.points.map((p) => ({ x: p.x, y: p.y }))
+  if (layoutTransformGrid.value) {
+    points = points.map((p) => computeCoords(layoutTransformGrid.value!, p))
+  }
+
+  const ratio = canvas.clientWidth / canvas.width
+  const view = editingCharacter.value?.view || { translateX: 0, translateY: 0 }
+  const ov = document.createElement('canvas')
+  ov.width = canvas.width
+  ov.height = canvas.height
+  Object.assign(ov.style, {
+    position: 'absolute',
+    pointerEvents: 'none',
+    zIndex: '4',
+    left: `${canvas.offsetLeft + (view.translateX || 0)}px`,
+    top: `${canvas.offsetTop + (view.translateY || 0)}px`,
+    width: `${canvas.width * ratio}px`,
+    height: `${canvas.height * ratio}px`,
+  })
+  canvas.parentElement?.appendChild(ov)
+  fitPreviewOverlay = ov
+
+  const ctx = ov.getContext('2d')
+  if (!ctx) return
+
+  const accent =
+    getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#58a6ff'
+  ctx.strokeStyle = accent
+  ctx.lineWidth = 2
+
+  ctx.beginPath()
+  ctx.moveTo(mapCanvasX(points[0].x), mapCanvasY(points[0].y))
+  for (let i = 1; i < points.length - 2; i += 3) {
+    if (i + 2 < points.length) {
+      ctx.bezierCurveTo(
+        mapCanvasX(points[i].x), mapCanvasY(points[i].y),
+        mapCanvasX(points[i + 1].x), mapCanvasY(points[i + 1].y),
+        mapCanvasX(points[i + 2].x), mapCanvasY(points[i + 2].y),
+      )
+    }
+  }
+  if (polygonToPenPreview.closePath) {
+    ctx.closePath()
+  }
+  ctx.stroke()
+}
+
+// 拟合预览状态变化（进入编辑 / 精度实时调整 / 确认 / 取消）时重绘 overlay
+watch(
+  () => [
+    polygonToPenPreview.active,
+    polygonToPenPreview.componentUUID,
+    polygonToPenPreview.points,
+    polygonToPenPreview.closePath,
+  ],
+  () => renderFitPreviewOverlay(),
+)
 
 // DEV: runRenderCanvasSync 真实绘制开销统计
 let devRenderSyncCount = 0
@@ -850,6 +938,9 @@ function onSkeletonRender() {
 }
 
 onUnmounted(() => {
+  // 清理拟合预览 overlay
+  removeFitPreviewOverlay()
+  clearPolygonToPenPreview()
   // 清理骨架渲染事件监听
   window.removeEventListener('editor-skeleton-render', onSkeletonRender)
   // 清理骨架自由编辑状态，避免退出后再进入时残留状态
