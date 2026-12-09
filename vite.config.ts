@@ -7,8 +7,10 @@ import copyPlugin from 'rollup-plugin-copy'
 import { visualizer } from 'rollup-plugin-visualizer'
 
 /**
- * 删除 rollup 静态分析 onnxruntime-web 死代码 (webgpu jsep 路径) 时多余发出的 jsep wasm (~29MB)。
- * 运行时 (numThreads=1, wasm EP) 不会请求这些文件。
+ * 删除 rollup 静态分析 onnxruntime-web 死代码时多余发出的 wasm 副本：
+ *  - jsep (webgpu) 路径 wasm：运行时 (numThreads=1, wasm EP) 不会请求
+ *  - 带哈希的 threaded wasm：运行时显式指向无哈希副本（modelLoader.setupOrtEnv 的 wasmPaths）
+ * 每份 ~14.5MB。仅保留 copyPlugin 拷入的无哈希 ort-wasm-simd-threaded.wasm / .mjs。
  */
 function cleanupOrtDeadAssets() {
   return {
@@ -16,8 +18,9 @@ function cleanupOrtDeadAssets() {
     writeBundle() {
       const assetsDir = 'dist/assets'
       if (!existsSync(assetsDir)) return
+      const keep = new Set(['ort-wasm-simd-threaded.wasm', 'ort-wasm-simd-threaded.mjs'])
       for (const f of readdirSync(assetsDir)) {
-        if (f.startsWith('ort-wasm-simd-threaded.jsep')) {
+        if (f.startsWith('ort-wasm-simd-threaded') && !keep.has(f)) {
           unlinkSync(`${assetsDir}/${f}`)
         }
       }
@@ -88,7 +91,9 @@ export default defineConfig({
     },
     outDir: 'dist',
     assetsDir: 'assets',
-    emptyOutDir: false,
+    // 构建前清空 dist：false 会导致已从源码删除的文件（旧数据、旧哈希 chunk）永远残留在产物里，
+    // 持续被打进 Tauri 安装包
+    emptyOutDir: true,
     terserOptions: {
       compress: {
         drop_console: false

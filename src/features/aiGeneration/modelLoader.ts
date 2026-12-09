@@ -25,6 +25,11 @@ function aiUrl(path: string): string {
 function setupOrtEnv(): void {
   // 单线程 SIMD (页面未启用 crossOriginIsolated)
   ort.env.wasm.numThreads = 1
+  // 显式指定 wasm 路径为无哈希副本（copyPlugin 从 node_modules 拷入 dist/assets），
+  // 打包时据此删除 rollup 额外发出的带哈希副本（每份 ~14.5MB，见 vite.config.ts cleanupOrtDeadAssets）
+  if (!import.meta.env.DEV) {
+    ort.env.wasm.wasmPaths = { wasm: `${import.meta.env.BASE_URL || '/'}assets/ort-wasm-simd-threaded.wasm` }
+  }
 }
 
 export async function getAiSession(kind: AiModelKind): Promise<ort.InferenceSession> {

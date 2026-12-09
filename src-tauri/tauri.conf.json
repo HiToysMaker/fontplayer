@@ -33,6 +33,7 @@
       }
     },
     "macOS": {
+      "signingIdentity": "{{ env.APPLE_SIGNING_IDENTITY }}",
       "dmg": {
         "appPosition": {
           "x": 180,
