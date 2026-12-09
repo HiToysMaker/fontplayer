@@ -31,7 +31,9 @@ public/templates/private
 
 .vite
 
-docs
+# docs 文档整体不随开源仓库发布，仅发布 images 下的二维码图片
+docs/*
+!docs/images/
 
 .github
 .claude
