@@ -1,21 +1,7 @@
-[![GitHub stars](https://img.shields.io/github/stars/HiToysmaker/fontplayer?style=for-the-badge&color=4A90D9)](https://github.com/HiToysMaker/fontplayer/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/HiToysmaker/fontplayer?style=for-the-badge&color=4A90D9)](https://github.com/HiToysMaker/fontplayer/forks)
+![GitHub stars](https://img.shields.io/github/stars/HiToysmaker/fontplayer?style=for-the-badge?logoWidth=40&labelWidth=100)
+![GitHub forks](https://img.shields.io/github/forks/HiToysmaker/fontplayer?style=for-the-badge?logoWidth=40&labelWidth=100)
 ![Gitee stars](https://gitee.com/toysmaker/fontplayer/badge/star.svg?theme=white)
 ![Gitee forks](https://gitee.com/toysmaker/fontplayer/badge/fork.svg?theme=white)
-
-![GitHub release](https://img.shields.io/github/v/release/HiToysmaker/fontplayer?style=for-the-badge&color=4A90D9)
-![GitHub downloads](https://img.shields.io/github/downloads/HiToysmaker/fontplayer/total?style=for-the-badge&color=4A90D9)
-![GitHub last commit](https://img.shields.io/github/last-commit/HiToysmaker/fontplayer?style=for-the-badge&color=4A90D9)
-
-![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-2-24C8D8?style=for-the-badge&logo=tauri&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-
-[![官网](https://img.shields.io/badge/官网-font--player.com-4A90D9?style=for-the-badge)](https://www.font-player.com)
-[![在线体验](https://img.shields.io/badge/在线体验-online_demo-FF7139?style=for-the-badge)](https://www.font-player.com/online-demo/)
-[![GitHub](https://img.shields.io/badge/GitHub-仓库-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HiToysMaker/fontplayer)
-[![Gitee](https://img.shields.io/badge/Gitee-仓库-C71D23?style=for-the-badge&logo=gitee&logoColor=white)](https://gitee.com/toysmaker/fontplayer)
 
 # 字玩FontPlayer
 一款开源的字体设计工具。
@@ -81,8 +67,9 @@ npx tauri build
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="docs/images/小红书_玩具工匠.jpeg" alt="小红书" width="200"/><br/>小红书</td>
-      <td align="center"><img src="docs/images/微信_玩具工匠.jpeg" alt="微信" width="200"/><br/>微信</td>
+      <td align="center" style="padding: 0 12px;"><img src="docs/images/小红书_玩具工匠.jpeg" alt="小红书" width="200"/><br/>小红书</td>
+      <td width="12"></td>
+      <td align="center" style="padding: 0 12px;"><img src="docs/images/微信_玩具工匠.jpeg" alt="微信" width="200"/><br/>微信</td>
     </tr>
   </table>
 </div>
