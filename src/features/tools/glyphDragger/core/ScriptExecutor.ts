@@ -11,6 +11,41 @@ import type { IDragEvent, IJoint } from './types'
 import { updateSkeletonTransformation } from '@/templates/strokeFnMap'
 import { glyphSkeletonRebind, setSkeletonTransformPreview } from '@/features/glyphSkeletonBind'
 import { releaseStoredBindRuntimeData } from '@/features/skeletonSampling'
+import { paramRestrictEnabled, isRestrictScope, rule1 } from '@/templates/config/restrict'
+import { useProjectStore } from '@/stores/project'
+
+/**
+ * 参数约束开启时，拖拽骨架不得改变命中约束规则的延伸参数：
+ * 脚本回调（onSkeletonDrag/onSkeletonDragEnd）会通过 setParam 改写参数，
+ * 在回调前后对命中规则的参数做快照/恢复。
+ */
+export function snapshotRestrictedParams(glyph: ICustomGlyph): Map<string, number> | null {
+  if (!paramRestrictEnabled.value) return null
+  if (!glyph || !Array.isArray(glyph.parameters)) return null
+  let tag: string | undefined
+  try {
+    tag = useProjectStore().selectedFile?.tag
+  } catch {
+    tag = undefined
+  }
+  if (!isRestrictScope(tag, (glyph as any).style)) return null
+  const rule = rule1.find((r: any) => r.name === glyph.name)
+  if (!rule) return null
+  const snap = new Map<string, number>()
+  for (const rp of rule.params) {
+    const p = (glyph.parameters as any[]).find((x) => x.name === rp.name)
+    if (p && typeof p.value === 'number') snap.set(rp.name, p.value)
+  }
+  return snap.size > 0 ? snap : null
+}
+
+export function restoreRestrictedParams(glyph: ICustomGlyph, snap: Map<string, number> | null): void {
+  if (!snap || !Array.isArray(glyph.parameters)) return
+  for (const [name, value] of snap) {
+    const p = (glyph.parameters as any[]).find((x) => x.name === name)
+    if (p && typeof p.value === 'number') p.value = value
+  }
+}
 
 export class ScriptExecutor {
   /**
@@ -133,7 +168,9 @@ export class ScriptExecutor {
     
     if (glyphInstance.onSkeletonDrag) {
       try {
+        const restrictedSnap = snapshotRestrictedParams(glyphInstance._glyph as ICustomGlyph)
         glyphInstance.onSkeletonDrag(event)
+        restoreRestrictedParams(glyphInstance._glyph as ICustomGlyph, restrictedSnap)
         // glyphSkeleton: 脚本重新生成关节后重新应用 ox/oy 偏移
         const skel = (glyphInstance._glyph as any)?.skeleton
         if (skel?.type === 'glyphSkeleton') {
@@ -202,7 +239,9 @@ export class ScriptExecutor {
     if (glyphInstance.onSkeletonDragEnd) {
       try {
         const paramsBefore = glyphInstance._glyph.parameters?.map((p: any) => ({ name: p.name, value: p.value })) || []
+        const restrictedSnap = snapshotRestrictedParams(glyphInstance._glyph as ICustomGlyph)
         glyphInstance.onSkeletonDragEnd(event)
+        restoreRestrictedParams(glyphInstance._glyph as ICustomGlyph, restrictedSnap)
         // glyphSkeleton: 脚本重新生成关节后重新应用 ox/oy 偏移
         const skel = (glyphInstance._glyph as any)?.skeleton
         if (skel?.type === 'glyphSkeleton') {

@@ -61,7 +61,7 @@ import { ensureAsciiGlyphsLoaded, introduceAsciiGlyphComponentForCharacter, type
 
 /** 带此 tag 的工程在加载完成后会为字符列表补全部件分解数据（高级编辑「脚本」Tab 亦仅在此 tag 下显示）。
  *  常量定义在 templates/config/restrict.ts（约束规则共享配置），此处仅转发保持既有导入路径。 */
-import { DEFAULT_TEMPLATE_PROJECT_TAG } from '@/templates/config/restrict'
+import { DEFAULT_TEMPLATE_PROJECT_TAG, applyRestrictOverrideToComponentTree } from '@/templates/config/restrict'
 export { DEFAULT_TEMPLATE_PROJECT_TAG }
 
 /** 带此 tag 的工程加载完成后同样补全部件分解数据，用于 AI 功能测试场景 */
@@ -71,7 +71,7 @@ export const AI_FEATURE_TEST_TAG = 'AI功能测试'
 const DECOMPOSITION_TAGS = new Set([DEFAULT_TEMPLATE_PROJECT_TAG, AI_FEATURE_TEST_TAG])
 
 /** 临时代码：打开 .fp 时对此 tag 同步 `public/templates/private/v1` 笔画脚本（与 loadProject 内 replaceGlyphScript 注释块同类，后续可整段注释） */
-const TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG = '字玩实验黑体'
+// const TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG = '字玩实验黑体'
 
 export interface LoadProgress {
   loaded: number
@@ -254,15 +254,15 @@ export class ProjectLoader {
       }
       const projectTag = typeof data.file?.tag === 'string' ? data.file.tag : undefined
 
-      // MARK 临时脚本
-      // 对齐 legacy：将 字玩标准黑体_组件_v3.json 中全部笔画字形并入工程（须在 processGlyphs 之前）
-      if (projectTag === DEFAULT_TEMPLATE_PROJECT_TAG) {
-        try {
-          data.stroke_glyphs = await mergeProjectStrokeGlyphsWithTemplatePack(data.stroke_glyphs || [])
-        } catch (e) {
-          console.error('[ProjectLoader] merge template stroke_glyphs failed', e)
-        }
-      }
+      // MARK 临时脚本（已注释）
+      // // 对齐 legacy：将 字玩标准黑体_组件_v3.json 中全部笔画字形并入工程（须在 processGlyphs 之前）
+      // if (projectTag === DEFAULT_TEMPLATE_PROJECT_TAG) {
+      //   try {
+      //     data.stroke_glyphs = await mergeProjectStrokeGlyphsWithTemplatePack(data.stroke_glyphs || [])
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] merge template stroke_glyphs failed', e)
+      //   }
+      // }
 
       store.loadingTotal = this.calculateTotal(data)
       store.loadingProgress = 0
@@ -506,130 +506,130 @@ export class ProjectLoader {
       const projectTag = typeof data.file?.tag === 'string' ? data.file.tag : undefined
 
       // MARK: 临时代码 — 实验黑体 .fp：将风格为"字玩实验黑体"的笔画字形脚本替换为 public/templates/private/v1 同名 .js
-      // 仅 dev 模式生效；后续需整段移除
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
-        this.updateProgress(0, '同步笔画模板脚本 (private/v1)…')
-        try {
-          // 先去重：清除多次打开累积的重复 options
-          dedupAllParameterOptions(data)
-          // 先将各字形列表中的历史风格标签（测试笔画模板 / 字玩方圆黑体）重命名为"字玩实验黑体"
-          renameTestStrokeTemplateToShiYan(data.stroke_glyphs as ICustomGlyph[])
-          renameTestStrokeTemplateToShiYan(data.glyphs as ICustomGlyph[] | undefined)
-          renameTestStrokeTemplateToShiYan(data.radical_glyphs as ICustomGlyph[] | undefined)
-          renameTestStrokeTemplateToShiYan(data.comp_glyphs as ICustomGlyph[] | undefined)
-          const shiYanGlyphs = (data.stroke_glyphs as ICustomGlyph[]).filter(
-            (g) => g.style === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG,
-          )
-          if (shiYanGlyphs.length) {
-            await replaceGlyphScript_private_v1(shiYanGlyphs)
-            expandShiYanGlyphEnumOptionsForGlyphs(shiYanGlyphs)
-          }
-        } catch (e) {
-          console.error('[ProjectLoader] replaceGlyphScript_private/v1 failed', e)
-        }
-        await this.yieldToMainThread()
-      }
+      // 仅 dev 模式生效；后续需整段移除（已整段注释）
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
+      //   this.updateProgress(0, '同步笔画模板脚本 (private/v1)…')
+      //   try {
+      //     // 先去重：清除多次打开累积的重复 options
+      //     dedupAllParameterOptions(data)
+      //     // 先将各字形列表中的历史风格标签（测试笔画模板 / 字玩方圆黑体）重命名为"字玩实验黑体"
+      //     renameTestStrokeTemplateToShiYan(data.stroke_glyphs as ICustomGlyph[])
+      //     renameTestStrokeTemplateToShiYan(data.glyphs as ICustomGlyph[] | undefined)
+      //     renameTestStrokeTemplateToShiYan(data.radical_glyphs as ICustomGlyph[] | undefined)
+      //     renameTestStrokeTemplateToShiYan(data.comp_glyphs as ICustomGlyph[] | undefined)
+      //     const shiYanGlyphs = (data.stroke_glyphs as ICustomGlyph[]).filter(
+      //       (g) => g.style === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG,
+      //     )
+      //     if (shiYanGlyphs.length) {
+      //       await replaceGlyphScript_private_v1(shiYanGlyphs)
+      //       expandShiYanGlyphEnumOptionsForGlyphs(shiYanGlyphs)
+      //     }
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] replaceGlyphScript_private/v1 failed', e)
+      //   }
+      //   await this.yieldToMainThread()
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — 补全缺失的"字玩实验黑体"笔画字形
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
-        this.updateProgress(0, '补全缺失的实验黑体笔画…')
-        try {
-          data.stroke_glyphs = await addMissingShiYanStrokes(
-            data.stroke_glyphs as ICustomGlyph[] | undefined,
-            (msg) => this.updateProgress(0, msg),
-          )
-        } catch (e) {
-          console.error('[ProjectLoader] addMissingShiYanStrokes failed', e)
-        }
-        await this.yieldToMainThread()
-      }
+      // MARK: 临时代码 — 补全缺失的"字玩实验黑体"笔画字形（已整段注释）
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
+      //   this.updateProgress(0, '补全缺失的实验黑体笔画…')
+      //   try {
+      //     data.stroke_glyphs = await addMissingShiYanStrokes(
+      //       data.stroke_glyphs as ICustomGlyph[] | undefined,
+      //       (msg) => this.updateProgress(0, msg),
+      //     )
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] addMissingShiYanStrokes failed', e)
+      //   }
+      //   await this.yieldToMainThread()
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — 将 stroke_glyphs 参数同步为最新笔画规则（补全缺失参数 + 合并最新 Enum options）
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
-        try {
-          syncShiYanGlyphParamsToLatest_private_v1(data.stroke_glyphs as ICustomGlyph[])
-        } catch (e) {
-          console.error('[ProjectLoader] syncShiYanGlyphParamsToLatest failed', e)
-        }
-      }
+      // MARK: 临时代码 — 将 stroke_glyphs 参数同步为最新笔画规则（补全缺失参数 + 合并最新 Enum options）（已整段注释）
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
+      //   try {
+      //     syncShiYanGlyphParamsToLatest_private_v1(data.stroke_glyphs as ICustomGlyph[])
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] syncShiYanGlyphParamsToLatest failed', e)
+      //   }
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — "横折弯钩"：迁移为新脚本对应的参数设置（脚本已由 replaceGlyphScript_private/v1 同步）
+      // MARK: 临时代码 — "横折弯钩"：迁移为新脚本对应的参数设置（脚本已由 replaceGlyphScript_private/v1 同步）（已整段注释）
       // 仅 dev 模式、tag 为字玩实验黑体 时生效；后续需整段移除
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
-        try {
-          migrateHengZheWanGouParamsInGlyphDefinitions_private_v1(data.stroke_glyphs as ICustomGlyph[])
-        } catch (e) {
-          console.error('[ProjectLoader] migrateHengZheWanGouParamsInGlyphDefinitions failed', e)
-        }
-      }
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
+      //   try {
+      //     migrateHengZheWanGouParamsInGlyphDefinitions_private_v1(data.stroke_glyphs as ICustomGlyph[])
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] migrateHengZheWanGouParamsInGlyphDefinitions failed', e)
+      //   }
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — 将风格为"字玩标准黑体"的 stroke_glyphs 脚本替换为 public/templates/templates2/${name}.js
+      // MARK: 临时代码 — 将风格为"字玩标准黑体"的 stroke_glyphs 脚本替换为 public/templates/templates2/${name}.js（已整段注释）
       // 仅 dev 模式生效；后续需整段移除
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
-        this.updateProgress(0, '同步笔画模板脚本 (templates2)…')
-        try {
-          const heitiGlyphs = (data.stroke_glyphs as ICustomGlyph[]).filter(
-            (g) => g.style === '字玩标准黑体',
-          )
-          if (heitiGlyphs.length) {
-            await replaceGlyphScript_templates2(heitiGlyphs)
-          }
-        } catch (e) {
-          console.error('[ProjectLoader] replaceGlyphScript_templates2 failed', e)
-        }
-        await this.yieldToMainThread()
-      }
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
+      //   this.updateProgress(0, '同步笔画模板脚本 (templates2)…')
+      //   try {
+      //     const heitiGlyphs = (data.stroke_glyphs as ICustomGlyph[]).filter(
+      //       (g) => g.style === '字玩标准黑体',
+      //     )
+      //     if (heitiGlyphs.length) {
+      //       await replaceGlyphScript_templates2(heitiGlyphs)
+      //     }
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] replaceGlyphScript_templates2 failed', e)
+      //   }
+      //   await this.yieldToMainThread()
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — 为"字玩实验黑体"的"点"字形按 importTemplateTest 设定补全参数
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
-        try {
-          addDianGlyphParams_private_v1(data.stroke_glyphs as ICustomGlyph[] | undefined)
-          fixDaoZhiJiaoPieJianTouOptionValue_private_v1(data.stroke_glyphs as ICustomGlyph[] | undefined)
-        } catch (e) {
-          console.error('[ProjectLoader] addDianGlyphParams/fixDaoZhiJiaoPie failed', e)
-        }
-      }
+      // MARK: 临时代码 — 为"字玩实验黑体"的"点"字形按 importTemplateTest 设定补全参数（已整段注释）
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
+      //   try {
+      //     addDianGlyphParams_private_v1(data.stroke_glyphs as ICustomGlyph[] | undefined)
+      //     fixDaoZhiJiaoPieJianTouOptionValue_private_v1(data.stroke_glyphs as ICustomGlyph[] | undefined)
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] addDianGlyphParams/fixDaoZhiJiaoPie failed', e)
+      //   }
+      // }
       // END 临时代码
 
-      // MARK: 临时代码 — ASCII 字形：加载全部字母/数字/符号字形（默认参数），并为工程内 ASCII 字符引入对应组件
+      // MARK: 临时代码 — ASCII 字形：加载全部字母/数字/符号字形（默认参数），并为工程内 ASCII 字符引入对应组件（已整段注释）
       // 仅 dev 模式、tag 为字玩实验黑体 时生效；后续需整段移除
       let asciiGlyphLookup: AsciiGlyphLookup | undefined
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
-        this.updateProgress(0, '加载 ASCII 字形组件…')
-        try {
-          const res = await ensureAsciiGlyphsLoaded(data.glyphs as ICustomGlyph[] | undefined)
-          data.glyphs = res.glyphs
-          asciiGlyphLookup = res.lookup
-        } catch (e) {
-          console.error('[ProjectLoader] ensureAsciiGlyphsLoaded failed', e)
-        }
-        await this.yieldToMainThread()
-      }
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG) {
+      //   this.updateProgress(0, '加载 ASCII 字形组件…')
+      //   try {
+      //     const res = await ensureAsciiGlyphsLoaded(data.glyphs as ICustomGlyph[] | undefined)
+      //     data.glyphs = res.glyphs
+      //     asciiGlyphLookup = res.lookup
+      //   } catch (e) {
+      //     console.error('[ProjectLoader] ensureAsciiGlyphsLoaded failed', e)
+      //   }
+      //   await this.yieldToMainThread()
+      // }
       // END 临时代码
 
       await this.processGlyphs(data)
 
-      // MARK: 临时代码 — AI 功能测试：放宽字形定义的 Number 参数（在字符处理之前，确保实例也继承放宽后的值）
-      if (import.meta.env.DEV && projectTag === AI_FEATURE_TEST_TAG) {
-        widenAiTestNumberParamBoundsInGlyphDefinitions(data.stroke_glyphs as ICustomGlyph[] | undefined)
-        widenAiTestNumberParamBoundsInGlyphDefinitions(data.glyphs as ICustomGlyph[] | undefined)
-        widenAiTestNumberParamBoundsInGlyphDefinitions(data.radical_glyphs as ICustomGlyph[] | undefined)
-        widenAiTestNumberParamBoundsInGlyphDefinitions(data.comp_glyphs as ICustomGlyph[] | undefined)
-      }
+      // MARK: 临时代码 — AI 功能测试：放宽字形定义的 Number 参数（在字符处理之前，确保实例也继承放宽后的值）（已整段注释）
+      // if (import.meta.env.DEV && projectTag === AI_FEATURE_TEST_TAG) {
+      //   widenAiTestNumberParamBoundsInGlyphDefinitions(data.stroke_glyphs as ICustomGlyph[] | undefined)
+      //   widenAiTestNumberParamBoundsInGlyphDefinitions(data.glyphs as ICustomGlyph[] | undefined)
+      //   widenAiTestNumberParamBoundsInGlyphDefinitions(data.radical_glyphs as ICustomGlyph[] | undefined)
+      //   widenAiTestNumberParamBoundsInGlyphDefinitions(data.comp_glyphs as ICustomGlyph[] | undefined)
+      // }
       // END 临时代码
 
       const decoded = decodedFp as unknown as DecodedFpz
 
-      // MARK: 临时代码 — 构建 stroke_glyphs name→uuid 映射，供字符组件脚本引用（优先带脚本的定义）
+      // MARK: 临时代码 — 构建 stroke_glyphs name→uuid 映射，供字符组件脚本引用（优先带脚本的定义）（已整段注释）
       let strokeGlyphNameToUuid: Map<string, string> | undefined
-      if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
-        strokeGlyphNameToUuid = buildStrokeGlyphNameToUuid(data.stroke_glyphs as ICustomGlyph[])
-      }
+      // if (import.meta.env.DEV && projectTag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG && data.stroke_glyphs?.length) {
+      //   strokeGlyphNameToUuid = buildStrokeGlyphNameToUuid(data.stroke_glyphs as ICustomGlyph[])
+      // }
       // END 临时代码
 
       await this.processCharactersFromFpz(
@@ -705,25 +705,24 @@ export class ProjectLoader {
     strokeGlyphNameToUuid?: Map<string, string>,
     asciiGlyphLookup?: AsciiGlyphLookup,
   ): Promise<void> {
-    const shiYanWiden =
-      typeof file?.tag === 'string' && file.tag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG
-    // MARK: 临时代码 — AI 功能测试：放宽 Number 参数范围 >20 的为 -1000~1000
-    const aiWiden =
-      import.meta.env.DEV && typeof file?.tag === 'string' && file.tag === AI_FEATURE_TEST_TAG
-    if (aiWiden && import.meta.env.DEV) {
-      if (import.meta.env.DEV) { console.log('[aiWiden] processCharactersFromFpz: AI功能测试 tag 检测到，将放宽 Number 参数范围') }
-    }
+    // 临时代码已注释：原为实验黑体 tag 判断（TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG）
+    const shiYanWiden = false
+    // MARK: 临时代码 — AI 功能测试：放宽 Number 参数范围 >20 的为 -1000~1000（已整段注释）
+    const aiWiden = false
+    // if (import.meta.env.DEV && typeof file?.tag === 'string' && file.tag === AI_FEATURE_TEST_TAG) {
+    //   if (import.meta.env.DEV) { console.log('[aiWiden] processCharactersFromFpz: AI功能测试 tag 检测到，将放宽 Number 参数范围') }
+    // }
     // END 临时代码
     const fontSettings = file.fontSettings
     const fileUUID = file.uuid
     const total = decoded.toc.length
     const metadataList: ICharacterFileMetadata[] = []
 
-    if (strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0 && import.meta.env.DEV) {
-      if (import.meta.env.DEV) { console.log('[ProjectLoader] 同步字符列表中字形组件脚本引用 (private/v1)…') }
-      // 加载中途 store 尚未就绪，注册字形库以解析 script_reference（供笔画组合合并执行脚本用）
-      setGlyphScriptLookupExtras(glyphLibrary)
-    }
+    // 临时代码已注释：注册字形库解析 script_reference（供笔画组合合并执行脚本用）
+    // if (strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0 && import.meta.env.DEV) {
+    //   if (import.meta.env.DEV) { console.log('[ProjectLoader] 同步字符列表中字形组件脚本引用 (private/v1)…') }
+    //   setGlyphScriptLookupExtras(glyphLibrary)
+    // }
 
     for (let i = 0; i < total; i++) {
       const character = await decompressCharacterAt(decoded, i)
@@ -736,10 +735,10 @@ export class ProjectLoader {
         asciiGlyphLookup,
       )
 
-      // MARK: 临时代码 — 将字符组件树中所有字形组件的内联脚本清除，改为引用 stroke_glyphs 中对应脚本
-      if (strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0 && import.meta.env.DEV) {
-        replaceCharacterComponentsGlyphScriptRefs_private_v1(characterLite.components, strokeGlyphNameToUuid)
-      }
+      // MARK: 临时代码 — 将字符组件树中所有字形组件的内联脚本清除，改为引用 stroke_glyphs 中对应脚本（已整段注释）
+      // if (strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0 && import.meta.env.DEV) {
+      //   replaceCharacterComponentsGlyphScriptRefs_private_v1(characterLite.components, strokeGlyphNameToUuid)
+      // }
       // END 临时代码
 
       // MARK: 临时代码 — 笔画组合替换（直角捺+横→平捺 等 6 条规则），仅 .fp + 字玩实验黑体 tag
@@ -752,22 +751,22 @@ export class ProjectLoader {
       // }
       // END 临时代码
 
-      // 临时诊断：第一个字符写入 IDB 前确认参数值
-      if (aiWiden && i === 0 && import.meta.env.DEV) {
-        for (const comp of characterLite.components) {
-          if (comp.type !== 'glyph') continue
-          const gv = comp.value as any
-          const params = Array.isArray(gv?.parameters)
-            ? gv.parameters
-            : gv?.parameters?.parameters
-          if (!Array.isArray(params)) continue
-          for (const p of params) {
-            if (p.type === 0 || p.type === 'Number' || p.type === 'number') {
-              if (import.meta.env.DEV) { console.log(`[aiWiden] 写入IDB前确认 — 字符「${characterLite.character?.text}」参数 "${p.name}": min=${p.min} max=${p.max}`) }
-            }
-          }
-        }
-      }
+      // 临时诊断：第一个字符写入 IDB 前确认参数值（已整段注释）
+      // if (aiWiden && i === 0 && import.meta.env.DEV) {
+      //   for (const comp of characterLite.components) {
+      //     if (comp.type !== 'glyph') continue
+      //     const gv = comp.value as any
+      //     const params = Array.isArray(gv?.parameters)
+      //       ? gv.parameters
+      //       : gv?.parameters?.parameters
+      //     if (!Array.isArray(params)) continue
+      //     for (const p of params) {
+      //       if (p.type === 0 || p.type === 'Number' || p.type === 'number') {
+      //         if (import.meta.env.DEV) { console.log(`[aiWiden] 写入IDB前确认 — 字符「${characterLite.character?.text}」参数 "${p.name}": min=${p.min} max=${p.max}`) }
+      //       }
+      //     }
+      //   }
+      // }
 
       const key = `character_${fileUUID}_${characterLite.uuid}`
       await indexedDBManager.set(key, characterLite)
@@ -793,10 +792,10 @@ export class ProjectLoader {
     this.updateProgress(total, progressMsg || '存储字符数据到IndexedDB...')
     file.characterList = metadataList
 
-    // MARK: 临时代码 — 释放 script_reference 解析用字形库
-    if (import.meta.env.DEV && strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0) {
-      setGlyphScriptLookupExtras(null)
-    }
+    // MARK: 临时代码 — 释放 script_reference 解析用字形库（已整段注释）
+    // if (import.meta.env.DEV && strokeGlyphNameToUuid && strokeGlyphNameToUuid.size > 0) {
+    //   setGlyphScriptLookupExtras(null)
+    // }
     // END 临时代码
   }
 
@@ -956,8 +955,8 @@ export class ProjectLoader {
    * 将完整字符数据存储到IndexedDB，只保留元数据在内存中
    */
   private async processCharacters(file: any, glyphLibrary: ICustomGlyph[] = []): Promise<void> {
-    const shiYanWiden =
-      typeof file?.tag === 'string' && file.tag === TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG
+    // 临时代码已注释：原为实验黑体 tag 判断（TEMP_FP_SHIYAN_CUSTOM1_SCRIPT_TAG）
+    const shiYanWiden = false
     const characters = file.characterList || []
     const fontSettings = file.fontSettings
     const fileUUID = file.uuid
@@ -1038,39 +1037,43 @@ export class ProjectLoader {
         hydrateGlyphComponentEnumOptionsFromLibrary(components, glyphLibrary)
       }
     }
-    if (shiYanWidenParams) {
-      // MARK: 临时代码 — 先重命名历史风格标签（测试笔画模板 / 字玩方圆黑体 → 字玩实验黑体），
-      // 必须放在 sync / 横折弯钩迁移 / expand 之前，否则旧标签组件会被这些按风格过滤的步骤跳过
-      if (import.meta.env.DEV) {
-        renameShiYanStyleInCharacterComponents(components)
-      }
-      // END 临时代码
-      // MARK: 临时代码 — 将字符组件参数同步为最新笔画规则；
-      // 必须在 widen 之前执行，保证新增参数的 min/max 也会被正常放宽
-      if (import.meta.env.DEV) {
-        syncShiYanCharacterComponentParamsToLatest_private_v1(components)
-        // MARK: 临时代码 — "横折弯钩"：迁移为新脚本对应的参数设置（与 stroke_glyphs 侧一致）
-        migrateHengZheWanGouParamsInCharacterComponents_private_v1(components)
-        // END 临时代码
-      }
-      // END 临时代码
-      widenShiYanGlyphNumberParamBoundsInCharacterComponents(components)
-      // MARK: 临时代码 — 参数去重 + 扩展 Enum 参数 options
-      if (import.meta.env.DEV) {
-        dedupCharacterComponentOptions(components)
-        expandShiYanGlyphEnumOptionsInCharacterComponents(components)
-      }
-      // END 临时代码
+    if (hasComponents) {
+      // 字符组件内嵌字形数据的延伸参数同样应用 restrict 规则
+      // （仅约束模板风格字形：min/max 覆盖 + 约束默认值烤入，幂等），
+      // 与渲染层 getRestrictRuleMinMax 的覆盖及 stroke_glyphs 侧的导入迁移保持一致
+      applyRestrictOverrideToComponentTree(components)
     }
-    // MARK: 临时代码 — ASCII 字符：引入一个使用默认参数的对应 ASCII 字形组件（去重后追加）
-    if (import.meta.env.DEV && asciiGlyphLookup) {
-      introduceAsciiGlyphComponentForCharacter(components, character?.character?.text, asciiGlyphLookup)
-    }
+    // MARK: 临时代码 — 实验黑体字符组件参数处理（已整段注释）：
+    // 历史风格标签重命名 / 参数同步最新笔画规则 / 横折弯钩迁移 / Number 范围放宽 / 参数去重 + Enum options 扩展
+    // if (shiYanWidenParams) {
+    //   // 先重命名历史风格标签（测试笔画模板 / 字玩方圆黑体 → 字玩实验黑体），
+    //   // 必须放在 sync / 横折弯钩迁移 / expand 之前，否则旧标签组件会被这些按风格过滤的步骤跳过
+    //   if (import.meta.env.DEV) {
+    //     renameShiYanStyleInCharacterComponents(components)
+    //   }
+    //   // 将字符组件参数同步为最新笔画规则；
+    //   // 必须在 widen 之前执行，保证新增参数的 min/max 也会被正常放宽
+    //   if (import.meta.env.DEV) {
+    //     syncShiYanCharacterComponentParamsToLatest_private_v1(components)
+    //     // "横折弯钩"：迁移为新脚本对应的参数设置（与 stroke_glyphs 侧一致）
+    //     migrateHengZheWanGouParamsInCharacterComponents_private_v1(components)
+    //   }
+    //   widenShiYanGlyphNumberParamBoundsInCharacterComponents(components)
+    //   // 参数去重 + 扩展 Enum 参数 options
+    //   if (import.meta.env.DEV) {
+    //     dedupCharacterComponentOptions(components)
+    //     expandShiYanGlyphEnumOptionsInCharacterComponents(components)
+    //   }
+    // }
+    // MARK: 临时代码 — ASCII 字符：引入一个使用默认参数的对应 ASCII 字形组件（去重后追加）（已整段注释）
+    // if (import.meta.env.DEV && asciiGlyphLookup) {
+    //   introduceAsciiGlyphComponentForCharacter(components, character?.character?.text, asciiGlyphLookup)
+    // }
     // END 临时代码
-    // MARK: 临时代码 — AI 功能测试：放宽 Number 参数范围
-    if (aiWidenParams) {
-      widenAiTestNumberParamBoundsInCharacterComponents(components)
-    }
+    // MARK: 临时代码 — AI 功能测试：放宽 Number 参数范围（已整段注释）
+    // if (aiWidenParams) {
+    //   widenAiTestNumberParamBoundsInCharacterComponents(components)
+    // }
     // END 临时代码
 
     const characterLite: ICharacterFileLite = {

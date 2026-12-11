@@ -4,7 +4,7 @@
  * 支持字符和字形两种编辑模式
  */
 
-import { ref, computed, watch, nextTick, onMounted, onErrorCaptured } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted, onErrorCaptured } from 'vue'
 import { storeToRefs } from 'pinia'
 import {
   NInputNumber,
@@ -37,7 +37,7 @@ import { instanceManager } from '@/core/instance/InstanceManager'
 import { CustomGlyph } from '@/core/instance/CustomGlyph'
 import { glyphSkeletonBind, glyphSkeletonRebind } from '@/features/glyphSkeletonBind'
 import { releaseStoredBindRuntimeData } from '@/features/skeletonSampling'
-import { rule1, getRestrictRuleMinMax, isRestrictScope } from '@/templates/config/restrict'
+import { rule1, getRestrictRuleMinMax, getRestrictLockedRange, isRestrictScope, paramRestrictEnabled } from '@/templates/config/restrict'
 import { confirmComponentRemovalImpact } from '@/features/animation/animationIntegrity'
 import { orderedListWithItemsForGlyph } from '@/core/utils/glyph'
 import { PenSelectTool } from '@/features/tools/select/PenSelectTool'
@@ -67,9 +67,12 @@ const message = useMessage()
 const { selectedComponent, selectedComponentUUID, selectedComponents, modifyComponent, editStatus } = useComponentEditor()
 
 // ---- 参数约束（字玩默认模板 + 模板菜单导入的标准黑体/标准宋体笔画） ----
-const paramRestrictEnabled = ref(true)
-// 存储被修改参数的原始 value/min/max，取消约束时恢复
-const restrictOriginalValues = new Map<string, { value: number; min: number; max: number }>()
+// 约束开启：命中 restrict 规则的延伸参数锁定（输入禁用 + 有效范围 min=max=锁定值，
+// 骨架拖拽按 getParamRange 夹取关键点位置保持不动），值回到约束默认；
+// 约束关闭：可在规则范围（±150，始终覆盖原始数据）内自由调整。
+// paramRestrictEnabled 为共享状态（templates/config/restrict），骨架拖拽参数更新同样受其约束
+// 锁定前数值（按参数对象引用存储，锁定期间随 modifyComponent 深拷贝同步刷新引用）
+const restrictOriginalValues = new Map<string, { compUuid: string; paramName: string; param: IParameter; value: number }>()
 
 function getGlyphNameForRestrict(): string {
   if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') return ''
@@ -86,19 +89,43 @@ const restrictScopeActive = computed(() =>
   isRestrictScope(projectStore.selectedFile?.tag, getGlyphStyleForRestrict()),
 )
 
+/** 选中字形是否命中至少一条约束规则（无命中参数时不显示开关） */
+const hasRestrictRuleParams = computed(() => {
+  const glyphName = getGlyphNameForRestrict()
+  if (!glyphName) return false
+  return rule1.some((r: any) => r.name === glyphName)
+})
+
 function getRestrictedMinMax(paramName: string): { min?: number; max?: number } | null {
   const glyphName = getGlyphNameForRestrict()
   if (!glyphName) return null
-  // 约束作用域内笔画延伸参数始终使用规则 min/max（与开关状态无关）；
-  // 开关只控制数值约束（应用/恢复 value），见 setParamRestrict。
-  return getRestrictRuleMinMax(
-    projectStore.selectedFile?.tag,
-    getGlyphStyleForRestrict(),
-    glyphName,
-    paramName,
-  )
+  const tag = projectStore.selectedFile?.tag
+  const style = getGlyphStyleForRestrict()
+  const param = glyphParameters.value.find((p) => p.name === paramName)
+  // 开关开启：命中规则的延伸参数返回锁定范围（min=max=锁定值）；
+  // 开关关闭：约束作用域内始终使用规则 min/max（±150 覆盖原始数据）。
+  const locked = getRestrictLockedRange(tag, style, glyphName, paramName, param)
+  if (locked) return locked
+  return getRestrictRuleMinMax(tag, style, glyphName, paramName)
 }
 
+/** 开关开启时，命中规则的 Number 延伸参数处于锁定状态（输入禁用） */
+function isRestrictLocked(parameter: IParameter): boolean {
+  if (!paramRestrictEnabled.value) return false
+  if (parameter.type !== ParameterType.Number) return false
+  return getRestrictedMinMax(parameter.name) !== null
+}
+
+/** 约束默认值：规则默认优先，其次模板导入时烤入的字形默认值 */
+function getRestrictDefaultValue(ruleParam: any, parameter: IParameter): number | undefined {
+  const ruleDefault = ruleParam?.default
+  if (ruleDefault !== undefined) return ruleDefault
+  const baked = (parameter as any).default
+  if (baked !== undefined) return baked
+  return undefined
+}
+
+/** 开启约束：记录锁定前数值，并把命中规则的延伸参数值回到约束默认 */
 function applyRestrictToParameters() {
   if (!restrictScopeActive.value) return
   const glyphName = getGlyphNameForRestrict()
@@ -107,34 +134,23 @@ function applyRestrictToParameters() {
   if (!rule) return
   for (const rp of rule.params) {
     for (const param of glyphParameters.value) {
-      if (param.name === rp.name && param.type === ParameterType.Number) {
-        // 保存原始值（仅首次）
-        if (!restrictOriginalValues.has(param.uuid)) {
-          restrictOriginalValues.set(param.uuid, {
-            value: param.value as number,
-            min: param.min ?? 0,
-            max: param.max ?? 1000,
-          })
-        }
-        // 应用约束
-        param.min = rp.min
-        param.max = rp.max
-        if ((rp as any).default !== undefined) param.value = (rp as any).default
-        else if ((param.value as number) < rp.min) param.value = rp.min
-        else if ((param.value as number) > rp.max) param.value = rp.max
-      }
+      if (param.name !== rp.name || param.type !== ParameterType.Number) continue
+      restrictOriginalValues.set(param.uuid, {
+        compUuid: selectedComponent.value!.uuid,
+        paramName: param.name,
+        param,
+        value: param.value as number,
+      })
+      const def = getRestrictDefaultValue(rp, param)
+      if (def !== undefined) param.value = def
     }
   }
 }
 
+/** 关闭约束：恢复锁定前的数值（按参数对象引用写回，与当前选中状态无关） */
 function restoreRestrictParameters() {
-  for (const param of glyphParameters.value) {
-    const orig = restrictOriginalValues.get(param.uuid)
-    if (orig) {
-      param.value = orig.value
-      param.min = orig.min
-      param.max = orig.max
-    }
+  for (const { param, value } of restrictOriginalValues.values()) {
+    param.value = value
   }
   restrictOriginalValues.clear()
 }
@@ -149,13 +165,17 @@ function setParamRestrict(enabled: boolean) {
   getEditCanvasContext()?.onRender()
 }
 
-// 切换组件时清空存储的原始值
+// 切换组件：恢复上一个组件的锁定前数值；新组件默认开启约束（仅锁定输入，不重置数值）。
+// 无选中组件（如字形定义编辑页）时关闭约束，保证定义编辑页的骨架拖拽始终可倾斜
 watch(() => selectedComponent.value?.uuid, () => {
-  if (paramRestrictEnabled.value) {
-    restoreRestrictParameters()
-    paramRestrictEnabled.value = false
-  }
-  restrictOriginalValues.clear()
+  restoreRestrictParameters()
+  paramRestrictEnabled.value = !!selectedComponent.value && restrictScopeActive.value
+})
+
+// 面板卸载（取消选择 / 切换页面）：关闭约束共享状态，避免字形定义编辑页的骨架拖拽被锁定
+onUnmounted(() => {
+  restoreRestrictParameters()
+  paramRestrictEnabled.value = false
 })
 
 const showSetAsModal = ref(false)
@@ -1104,6 +1124,18 @@ const glyphParameters = computed(() => {
   return glyphValue.parameters as IParameter[]
 })
 
+// modifyComponent 会深拷贝 value 并替换参数对象，锁定期间同步刷新 Map 中的参数引用，
+// 保证取消约束 / 切换组件时能把锁定前数值写回 store 中的最新数据
+watch(glyphParameters, (params) => {
+  const currentUuid = selectedComponent.value?.uuid
+  if (!currentUuid) return
+  for (const entry of restrictOriginalValues.values()) {
+    if (entry.compUuid !== currentUuid) continue
+    const fresh = params.find((p) => p.name === entry.paramName)
+    if (fresh) entry.param = fresh
+  }
+})
+
 // 获取字形组件的可变参数
 const glyphVariables = computed(() => {
   if (!selectedComponent.value || selectedComponent.value.type !== 'glyph') {
@@ -1298,6 +1330,11 @@ const handleChangeParameter = async (parameter: IParameter, value: number | stri
   // 锁定保护: 锁定的字形组件不可通过参数改变样式 (字符/字形编辑界面共用此面板)
   if ((selectedComponent.value as any)?.lock) {
     warnLockedThrottled()
+    return
+  }
+
+  // 参数约束开启时，命中规则的延伸参数处于锁定状态，忽略修改
+  if (isRestrictLocked(parameter)) {
     return
   }
 
@@ -1795,9 +1832,9 @@ const handleFormatGlyphComponent = () => {
             ({{ t('panels.paramsPanel.glyphParamsPanel.skeletonRefGlyph') }}: {{ (selectedComponent.value as any)?.skeleton?.referenceGlyphData?.name || '—' }})
           </span>
         </div>
-        <!-- 参数约束开关（字玩标准黑体） -->
+        <!-- 参数约束开关（默认模板工程 / 标准黑体与标准宋体模板笔画） -->
         <n-form label-placement="left" label-width="80px">
-          <n-form-item v-if="restrictScopeActive" label="参数约束">
+          <n-form-item v-if="restrictScopeActive && hasRestrictRuleParams" :label="t('panels.paramsPanel.params.paramRestrict')">
             <n-switch :value="paramRestrictEnabled" @update:value="setParamRestrict" />
           </n-form-item>
           <n-form-item
@@ -1814,7 +1851,7 @@ const handleFormatGlyphComponent = () => {
                     :step="(getRestrictedMinMax(parameter.name)?.max ?? parameter.max) && (getRestrictedMinMax(parameter.name)?.max ?? parameter.max) <= 10 ? 0.01 : 1"
                     :min="getRestrictedMinMax(parameter.name)?.min ?? parameter.min"
                     :max="getRestrictedMinMax(parameter.name)?.max ?? parameter.max"
-                    :disabled="skeletonFreeEditMode"
+                    :disabled="skeletonFreeEditMode || isRestrictLocked(parameter)"
                     :precision="precisionFromParamMax(getRestrictedMinMax(parameter.name)?.max ?? parameter.max)"
                     @update:value="(v) => handleChangeParameter(parameter, v ?? 0)"
                     @blur="() => handleChangeParameter(parameter, displayGlyphNumberParamValue(parameter))"
@@ -1825,7 +1862,7 @@ const handleFormatGlyphComponent = () => {
                     :step="(getRestrictedMinMax(parameter.name)?.max ?? parameter.max) && (getRestrictedMinMax(parameter.name)?.max ?? parameter.max) <= 10 ? 0.01 : 1"
                     :min="getRestrictedMinMax(parameter.name)?.min ?? parameter.min ?? 0"
                     :max="getRestrictedMinMax(parameter.name)?.max ?? parameter.max ?? 100"
-                    :disabled="skeletonFreeEditMode"
+                    :disabled="skeletonFreeEditMode || isRestrictLocked(parameter)"
                     :precision="precisionFromParamMax(getRestrictedMinMax(parameter.name)?.max ?? parameter.max)"
                     @update:value="(v) => handleChangeParameter(parameter, v)"
                     style="width: 100%; margin-top: 8px;"
