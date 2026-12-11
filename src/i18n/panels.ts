@@ -80,6 +80,7 @@ const panels = {
 			},
 			params: {
 				title: '参数',
+				paramRestrict: '参数约束',
 				globalConstantNote: '全局常量',
 				localVariableNote: '局部变量',
 				globalParamUpdateProgress: '正在刷新引用全局变量的字形…',
@@ -601,6 +602,7 @@ const panels = {
 			},
 			params: {
 				title: 'Parameters',
+				paramRestrict: 'Parameter Constraint',
 				globalConstantNote: 'Global constant',
 				localVariableNote: 'Local variable',
 				globalParamUpdateProgress: 'Refreshing glyphs that use this global variable…',

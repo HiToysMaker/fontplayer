@@ -630,6 +630,8 @@ export interface IParameter {
   name: string
   type: ParameterType
   value: number | string
+  /** 约束默认值（模板导入时由 restrict 规则烤入的原始默认值；开启「参数约束」时值回到此默认） */
+  default?: number
   ratio?: string
   ratioed?: boolean
   min?: number

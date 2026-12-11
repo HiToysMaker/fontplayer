@@ -1,3 +1,5 @@
+import { ref } from 'vue'
+
 const rule1 = [
   {
     name: '横',
@@ -314,6 +316,13 @@ export const DEFAULT_TEMPLATE_PROJECT_TAG = '字玩默认模板工程'
 /** 模板菜单导入的模板笔画风格：这些风格的字形同样使用本规则约束（与工程 tag 无关） */
 export const RESTRICT_TEMPLATE_STYLES = ['字玩标准黑体', '字玩标准宋体']
 
+/**
+ * 「参数约束」开关状态（GlyphEditPanel 的开关与骨架拖拽参数更新共用）：
+ * 开启时约束作用域内命中规则的延伸参数被锁定——面板输入禁用，
+ * 拖拽骨架也不得改写（见 glyphDragger/core/ScriptExecutor）。
+ */
+export const paramRestrictEnabled = ref(true)
+
 /** 判断字形是否处于约束作用域（默认模板工程，或约束模板风格的字形） */
 export function isRestrictScope(projectTag: string | undefined, glyphStyle: string | undefined): boolean {
   if (projectTag === DEFAULT_TEMPLATE_PROJECT_TAG) return true
@@ -341,7 +350,34 @@ export function getRestrictRuleMinMax(
 }
 
 /**
- * 将字形数据中命中规则的延伸参数 min/max 修正为规则值。
+ * 约束开关开启时，命中规则的延伸参数返回锁定范围（min = max = 锁定值）。
+ * 骨架拖拽按 getParamRange 夹取关键点位置时保持不动（不倾斜），
+ * 面板输入同样按锁定范围渲染；开关关闭时返回 null（使用规则 min/max ±150）。
+ * 锁定值：参数烤入的默认值 ?? 规则 default ?? 参数当前值。
+ */
+export function getRestrictLockedRange(
+  projectTag: string | undefined,
+  glyphStyle: string | undefined,
+  glyphName: string,
+  paramName: string,
+  param: { value?: number | string; default?: number } | undefined,
+): { min: number; max: number } | null {
+  if (!paramRestrictEnabled.value) return null
+  if (!isRestrictScope(projectTag, glyphStyle)) return null
+  const ruleParam = rule1.find((r: any) => r.name === glyphName)?.params?.find(
+    (p: any) => p.name === paramName,
+  )
+  if (!ruleParam) return null
+  let locked: number | undefined = param?.default
+  if (locked === undefined) locked = (ruleParam as any)?.default
+  if (locked === undefined && typeof param?.value === 'number') locked = param.value
+  if (locked === undefined) locked = ruleParam.min ?? 0
+  return { min: locked, max: locked }
+}
+
+/**
+ * 将字形数据中命中规则的延伸参数 min/max 修正为规则值，并把当前值烤入为约束默认值
+ * （导入时 value 即数据默认值；开启「参数约束」时值回到此默认）。
  * 用于导入时数据迁移（默认模板导入 / 模板菜单导入的标准黑体与标准宋体笔画）。
  */
 export function applyRestrictRuleMinMaxToGlyph(glyph: any): void {
@@ -353,6 +389,25 @@ export function applyRestrictRuleMinMaxToGlyph(glyph: any): void {
     if (!p) continue
     p.min = rp.min
     p.max = rp.max
+    // 烤入约束默认值：仅首次（已保存的默认值不被后续编辑覆盖）
+    if (p.default === undefined) p.default = p.value
+  }
+}
+
+/**
+ * 对组件树中命中约束模板风格（字玩标准黑体/字玩标准宋体）的字形组件，
+ * 递归应用 restrict 规则（min/max 覆盖 + 默认值烤入）。
+ * 用于默认模板 .fpz 导入时，字符组件内嵌字形数据的迁移。
+ */
+export function applyRestrictOverrideToComponentTree(components: any[] | undefined): void {
+  if (!Array.isArray(components)) return
+  for (const comp of components) {
+    if (!comp || comp.type !== 'glyph' || !comp.value) continue
+    const value = comp.value as any
+    if (value.style && RESTRICT_TEMPLATE_STYLES.includes(value.style)) {
+      applyRestrictRuleMinMaxToGlyph(value)
+    }
+    applyRestrictOverrideToComponentTree(value.components)
   }
 }
 

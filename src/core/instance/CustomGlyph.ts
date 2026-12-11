@@ -13,7 +13,7 @@ import { interpolateGlyphOutline, getPreviewDisplayUUIDs } from '@/features/vari
 import { instanceManager, type IInstance } from './InstanceManager'
 import { orderedListWithItemsForGlyph } from '../utils/glyph'
 import { useProjectStore } from '@/stores/project'
-import { getRestrictRuleMinMax } from '@/templates/config/restrict'
+import { getRestrictRuleMinMax, getRestrictLockedRange } from '@/templates/config/restrict'
 import { getGlobalConstantsMap } from '../script/ParametersMap'
 import { renderCanvas } from '../canvas/EditorCanvasRenderer'
 import { fontRenderStyle } from '../script/globals'
@@ -977,14 +977,17 @@ export class CustomGlyph implements IInstance {
     // 命中规则的延伸参数范围与参数面板一致——脚本侧骨架拖拽倾斜
     // (onSkeletonDrag 内 range 夹取) 依赖 getParamRange，需同步使用规则 min/max，
     // 否则数据中烤死的 0/0 会让拖拽倾斜永远被夹回 0。
+    // 约束开关开启时返回锁定范围（min=max=锁定值），拖拽关键点位置保持不动。
     try {
       const projectStore = useProjectStore()
-      const restrict = getRestrictRuleMinMax(
-        projectStore.selectedFile?.tag,
-        (this._glyph as any)?.style,
-        (this._glyph as any)?.name,
-        name,
-      )
+      const tag = projectStore.selectedFile?.tag
+      const style = (this._glyph as any)?.style
+      const glyphName = (this._glyph as any)?.name
+      const locked = getRestrictLockedRange(tag, style, glyphName, name, param)
+      if (locked) {
+        return locked
+      }
+      const restrict = getRestrictRuleMinMax(tag, style, glyphName, name)
       if (restrict) {
         return { min: restrict.min ?? 0, max: restrict.max ?? 1000 }
       }
