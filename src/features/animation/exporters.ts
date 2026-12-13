@@ -75,7 +75,7 @@ export async function exportAnimationClip(opts: ExportClipOptions): Promise<Blob
     if (!ctx2) throw new Error('canvas 2d unavailable')
     // 渲染模式：剪辑自身设置，缺省跟随全局预览模式
     const style = clip.renderStyle ?? (fontRenderStyle.value as 'contour' | 'black' | 'color')
-    // 彩色模式 → 彩色 GIF（216 色立方调色板量化）；轮廓/黑白 → 灰度 GIF
+    // 彩色模式 → 彩色 GIF（逐帧局部调色板，按帧实际颜色精确取色）；轮廓/黑白 → 灰度 GIF
     const colorGif = style === 'color'
     const writer = createGifWriter(renderSize, renderSize, 100 / fps, true, colorGif)
     for (let frame = 0; frame < totalFrames; frame++) {

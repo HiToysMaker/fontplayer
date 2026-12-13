@@ -2397,7 +2397,7 @@ const handleFormatGlyphComponent = () => {
   box-sizing: border-box;
 }
 
-.fill-color-row :deep(.params-fill-color-wrap .n-color-picker-trigger__value) {
+.fill-color-row :deep(.params-fill-color-wrap .n-color-picker__value) {
   display: none !important;
 }
 
