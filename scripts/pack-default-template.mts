@@ -36,6 +36,9 @@ function gzipChunk(buf: Buffer): Buffer {
 function buildFpz(project: Record<string, unknown>): Buffer {
   const list = ((project.file as Record<string, unknown>)?.characterList as unknown[]) || []
   const headerProject = buildFpzHeaderProject(project)
+  // buildFpzHeaderProject 固定输出 glyphs: []（.fp 保存路径共用该函数，字形走尾部 bundle），
+  // .fpz 无 bundle，字形库必须打进 header（字符组件按 script_reference 引用字形库）
+  headerProject.glyphs = (project.glyphs as unknown[]) ?? []
   const headerWrap = {
     fpzVersion: FPZ_VERSION,
     characterCount: list.length,

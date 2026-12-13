@@ -11,7 +11,7 @@
  *   提取全部组件轮廓后立即释放全部临时实例，不缓存任何轮廓/SDF
  */
 
-import type { IAnimationClip, ICharacterFileLite, IComponent, ICustomGlyph, IGlyphComponent } from '@/core/types'
+import type { IAnimationClip, IAnimationKeyframe, ICharacterFileLite, IComponent, ICustomGlyph, IGlyphComponent } from '@/core/types'
 import type { IContour } from '@/core/font/types'
 import { PathType } from '@/core/font/types'
 import { ContourConverter } from '@/core/font/converter'
@@ -61,8 +61,18 @@ import {
   withKeyframeConstantsMap,
   type SdfMetrics,
 } from './render'
+import { interpolateKeyframes } from './vectorRender'
 
 const round2 = (v: number) => Math.round(v * 100) / 100
+
+type Shape = { c: boolean; v: number[][]; i: number[][]; o: number[][] }
+
+/**
+ * 沿闭合三次贝塞尔路径按弧长均匀重采样为 n 个顶点（v/i/o）。
+ * 关键帧间同一形状槽位的顶点数不一致时，Lottie 路径关键帧无法一一对应插值，
+ * 原逻辑会退化为「静态形状 + 透明度交叉淡化」（阴影错位的根因）。
+ * 这里按弧长统一顶点数后即可正常形变插值；切向手柄按 1/3 弧长规则近似。
+ */
 
 function contourToShapePoints(contour: IContour, metrics: SdfMetrics) {
   const n = contour.length
@@ -109,49 +119,6 @@ function contourToShapePoints(contour: IContour, metrics: SdfMetrics) {
 }
 
 /** 组透明度关键帧（帧号；与相邻关键帧交叉淡化） */
-function opacityKeyframes(
-  index: number,
-  keyframes: Array<{ id: string; time: number; hidden: boolean }>,
-  firstTime: number,
-  fps: number,
-): Array<{ t: number; s: number[] }> {
-  const kf = keyframes[index]
-  const f = (t: number) => Math.round((t - firstTime) * fps)
-  const fk = f(kf.time)
-  if (kf.hidden) return [{ t: fk, s: [0] }]
-  // 单关键帧片段：无前后关键帧可交叉淡化，恒显即可
-  if (keyframes.length === 1) return [{ t: fk, s: [100] }]
-  if (index === keyframes.length - 1) {
-    const prev = keyframes[index - 1]
-    const fPrev = f(prev.time)
-    const midPrev = Math.round((fPrev + fk) / 2)
-    return [
-      { t: fPrev, s: [0] },
-      { t: midPrev, s: [100] },
-      { t: fk, s: [100] },
-    ]
-  }
-
-  const next = keyframes[index + 1]
-  const fNext = f(next.time)
-  const mid = Math.round((fk + fNext) / 2)
-  if (index === 0) {
-    return [
-      { t: fk, s: [100] },
-      { t: mid, s: [100] },
-      { t: fNext, s: [0] },
-    ]
-  }
-  const prev = keyframes[index - 1]
-  const fPrev = f(prev.time)
-  const midPrev = Math.round((fPrev + fk) / 2)
-  return [
-    { t: fPrev, s: [0] },
-    { t: midPrev, s: [100] },
-    { t: mid, s: [100] },
-    { t: fNext, s: [0] },
-  ]
-}
 
 export interface LottieExportOptions {
   clip: IAnimationClip
@@ -201,13 +168,16 @@ export function buildLottieJson(opts: LottieExportOptions): string {
   // 每关键帧的叶子出现顺序（用于确定最终图层 z 序）
   const kfKeyOrders: string[][] = []
 
-  for (let k = 0; k < kfs.length; k++) {
-    const kf = kfs[k]
-    // 每个关键帧一次烘焙克隆（rekey 隔离 + 常量注入），结束即释放
+  /** 烘焙一次（克隆 + 关键帧参数 + 脚本执行）并展平叶子，返回叶子列表与形状 */
+  function bakeOnce(kfLike: { params?: Record<string, unknown>; charParams?: Record<string, unknown>; hidden?: boolean; constants?: Record<string, number> }): {
+    leaves: Map<string, FlatLeaf>
+    shapes: Map<string, Shape[] | null>
+    order: string[]
+  } {
     const session = createBakeClone(char)
     try {
-      applyKeyframeParamsToCharacter(session.clone, kf, undefined, session.uuidMap)
-      const hasCharAnim = kf.charParams && Object.keys(kf.charParams).length > 0
+      applyKeyframeParamsToCharacter(session.clone, kfLike as IAnimationKeyframe, undefined, session.uuidMap)
+      const hasCharAnim = kfLike.charParams && Object.keys(kfLike.charParams).length > 0
       session.runCharacterScript(hasCharAnim)
       // 执行字形脚本：生成子组件与颜色（脚本型字形的轮廓/颜色在运行时才有）
       executeAllGlyphScriptsOnClone(session.clone)
@@ -215,8 +185,8 @@ export function buildLottieJson(opts: LottieExportOptions): string {
       // 从克隆展平叶子组件（脚本生成的子组件按名字对齐各关键帧）
       const leaves = new Map<string, FlatLeaf>()
       const nameCount = new Map<string, number>()
-      const kfKeyOrder: string[] = []
-      const seenInKf = new Set<string>()
+      const order: string[] = []
+      const seen = new Set<string>()
       const flattenClone = (components: IComponent[], parentFill?: string, ox = 0, oy = 0, scope = '') => {
         for (const top of components) {
           if (top.type === 'glyph') {
@@ -269,10 +239,9 @@ export function buildLottieJson(opts: LottieExportOptions): string {
             parentFill ||
             '#000'
           leaves.set(key, { key, comp: top, fill, ox, oy })
-          if (!leafFills.has(key)) leafFills.set(key, fill)
-          if (!seenInKf.has(key)) {
-            seenInKf.add(key)
-            kfKeyOrder.push(key)
+          if (!seen.has(key)) {
+            seen.add(key)
+            order.push(key)
           }
         }
       }
@@ -280,27 +249,41 @@ export function buildLottieJson(opts: LottieExportOptions): string {
       // 而非 components 原始数组顺序。
       // hiddenComponents（按原始 uuid）同样生效：被隐藏组件的叶子不进入本帧展平，
       // 形状缺失 → 交叉淡化组在其出现帧淡入（与编辑管线 vectorRender 语义对齐）。
-      flattenClone(visibleComponentsForBake(session, kf))
-      kfKeyOrders.push(kfKeyOrder)
+      flattenClone(visibleComponentsForBake(session, kfLike as IAnimationKeyframe))
 
+      const shapes = new Map<string, Shape[] | null>()
       for (const [key, leaf] of leaves) {
         // 整字符隐藏 → 无形状
-        if (kf.hidden) {
-          shapeMap.set(`${key}|${k}`, null)
+        if (kfLike.hidden) {
+          shapes.set(key, null)
           continue
         }
-        const contours = withKeyframeConstantsMap(kf.constants, () =>
+        const contours = withKeyframeConstantsMap(kfLike.constants, () =>
           ContourConverter.componentsToContoursEditing([leaf.comp], { x: leaf.ox, y: leaf.oy }),
         )
-        const shapes: Array<{ c: boolean; v: number[][]; i: number[][]; o: number[][] }> = []
+        const list: Shape[] = []
         for (const contour of contours) {
           const shape = contourToShapePoints(contour, metrics)
-          if (shape) shapes.push(shape)
+          if (shape) list.push(shape)
         }
-        shapeMap.set(`${key}|${k}`, shapes.length > 0 ? shapes : null)
+        shapes.set(key, list.length > 0 ? list : null)
       }
+      return { leaves, shapes, order }
     } finally {
       session.release()
+    }
+  }
+
+  for (let k = 0; k < kfs.length; k++) {
+    const kf = kfs[k]
+    // 每个关键帧一次烘焙克隆（rekey 隔离 + 常量注入），结束即释放
+    const baked = bakeOnce(kf)
+    for (const [key, leaf] of baked.leaves) {
+      if (!leafFills.has(key)) leafFills.set(key, leaf.fill)
+    }
+    kfKeyOrders.push(baked.order)
+    for (const [key, shapes] of baked.shapes) {
+      shapeMap.set(`${key}|${k}`, shapes)
     }
     done++
     onProgress?.(done, totalWork)
@@ -324,40 +307,99 @@ export function buildLottieJson(opts: LottieExportOptions): string {
     }
   }
 
-  // 组装图层：连续关键帧轮廓顶点数一一匹配 → 单个形变组（路径关键帧插值）；
-  // 顶点数变化（拓扑变化）→ 交叉淡化回退；样式按轮廓/黑白/彩色填充或描边
-  type Shape = { c: boolean; v: number[][]; i: number[][]; o: number[][] }
+  // —— 顶点数不一致的相邻关键帧：按参数插值细采样（与动效逐帧渲染同语义）。
+  // 插值采样点之间拓扑一致 → 正常形变；拓扑变化只发生在相邻采样点之间，
+  // 用极短交叉淡化过渡，视觉与动效一致，且不会出现形状变形。 ——
+  const sampleShapesByKey = new Map<string, Array<{ time: number; shapes: Shape[] | null }>>()
+
+  const SAMPLING_STEP_FRAMES = 3
+  for (let k = 0; k < kfs.length - 1; k++) {
+    const kfA = kfs[k]
+    const kfB = kfs[k + 1]
+    if (kfA.hidden || kfB.hidden) continue
+    // 任一图层在两关键帧间顶点数不一致 → 细化采样
+    let need = false
+    for (const key of leafOrder) {
+      const a = shapeMap.get(`${key}|${k}`) ?? null
+      const b = shapeMap.get(`${key}|${k + 1}`) ?? null
+      if (a && b && a.length === b.length && a.some((sa, si) => sa.v.length !== b[si].v.length)) {
+        need = true
+        break
+      }
+    }
+    if (!need) continue
+
+    const dur = Math.max(0.001, kfB.time - kfA.time)
+    const n = Math.max(2, Math.ceil((dur * fps) / SAMPLING_STEP_FRAMES))
+    for (let s = 1; s < n; s++) {
+      const t = s / n
+      const time = kfA.time + dur * t
+      // 与动效逐帧渲染同一条插值路径（关键帧增量 + 当前值补全 + 枚举就近端）
+      const synKf = interpolateKeyframes(char, kfA, kfB, t)
+      const baked = bakeOnce({
+        hidden: false,
+        params: synKf.params,
+        charParams: synKf.charParams,
+        constants: synKf.constants,
+      })
+      for (const key of leafOrder) {
+        let arr = sampleShapesByKey.get(key)
+        if (!arr) {
+          arr = []
+          sampleShapesByKey.set(key, arr)
+        }
+        arr.push({ time, shapes: baked.shapes.get(key) ?? null })
+      }
+      done++
+      onProgress?.(done, totalWork)
+    }
+  }
+  if (done > 0) {
+    onProgress?.(totalWork, totalWork)
+  }
+
+  // 组装图层：时间线（关键帧 + 插值采样）上，连续「形状个数与顶点数一致」的条目
+  // → 单个形变组（路径关键帧插值）；拓扑变化 → 相邻条目的短交叉淡化。
+  // 样式按轮廓/黑白/彩色填充或描边
   const layers: unknown[] = []
   for (const key of leafOrder) {
     const layerName = key
     // 叶子填充色（首帧展平时记录；支持透明色 rgba/8 位 hex）
     const [fr, fg, fb, fa] = parseColorToRgba(leafFills.get(key) ?? '#000')
-    const shapeAt = (k: number): Shape[] | null => shapeMap.get(`${key}|${k}`) ?? null
 
-    // 连续形变段
+    // 每层时间线（按时间排序）
+    const tl: Array<{ time: number; shapes: Shape[] | null }> = []
+    const extras = sampleShapesByKey.get(key) ?? []
+    let ei = 0
+    for (let k = 0; k < kfs.length; k++) {
+      const t = kfs[k].time
+      while (ei < extras.length && extras[ei].time < t) {
+        tl.push(extras[ei])
+        ei++
+      }
+      tl.push({ time: t, shapes: shapeMap.get(`${key}|${k}`) ?? null })
+    }
+    while (ei < extras.length) {
+      tl.push(extras[ei])
+      ei++
+    }
+
+    // 连续形变段：形状个数与顶点数一致
+    const matches = (a: Shape[] | null, b: Shape[] | null) =>
+      !!a && !!b && a.length === b.length && a.every((sa, si) => sa.v.length === b[si].v.length)
     const runs: Array<{ start: number; end: number }> = []
     let runStart = -1
-    let runShapes: Shape[] | null = null
-    const shapesMatch = (a: Shape[] | null, b: Shape[] | null) =>
-      !!a && !!b && a.length === b.length && a.every((sa, i) => sa.v.length === b[i].v.length)
-    for (let k = 0; k < kfs.length; k++) {
-      const shapes = shapeAt(k)
+    for (let i = 0; i < tl.length; i++) {
+      const shapes = tl[i].shapes
       if (runStart < 0) {
-        if (shapes) {
-          runStart = k
-          runShapes = shapes
-        }
+        if (shapes) runStart = i
         continue
       }
-      if (shapesMatch(runShapes, shapes)) {
-        runShapes = shapes
-        continue
-      }
-      runs.push({ start: runStart, end: k - 1 })
-      runStart = shapes ? k : -1
-      runShapes = shapes
+      if (matches(tl[runStart].shapes, shapes)) continue
+      runs.push({ start: runStart, end: i - 1 })
+      runStart = shapes ? i : -1
     }
-    if (runStart >= 0) runs.push({ start: runStart, end: kfs.length - 1 })
+    if (runStart >= 0) runs.push({ start: runStart, end: tl.length - 1 })
 
     const groups: unknown[] = []
     const baseTr = {
@@ -376,31 +418,53 @@ export function buildLottieJson(opts: LottieExportOptions): string {
           { ty: 'st', c: { a: 0, k: [0, 0, 0, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 10 }, lc: 2, lj: 2 }
         : { ty: 'fl', c: { a: 0, k: [fr / 255, fg / 255, fb / 255, fa / 255] }, o: { a: 0, k: 100 }, r: 1 }
 
+    const frameOf = (t: number) => Math.round((t - firstTime) * fps)
+
+    /** 交叉淡化组透明度包络：从上一条目时间淡入、到下一条目时间淡出（首尾除外） */
+    const fadeEnvelope = (i: number): Array<{ t: number; s: number[] }> => {
+      const frames: Array<{ t: number; s: number[] }> = []
+      if (i > 0) {
+        const fPrev = frameOf(tl[i - 1].time)
+        const fSelf = frameOf(tl[i].time)
+        frames.push({ t: fPrev, s: [0] }, { t: Math.round((fPrev + fSelf) / 2), s: [100] })
+      } else {
+        frames.push({ t: frameOf(tl[i].time), s: [100] })
+      }
+      if (i < tl.length - 1) {
+        const fSelf = frameOf(tl[i].time)
+        const fNext = frameOf(tl[i + 1].time)
+        frames.push({ t: Math.round((fSelf + fNext) / 2), s: [100] }, { t: fNext, s: [0] })
+      } else {
+        frames.push({ t: frameOf(tl[i].time), s: [100] })
+      }
+      return frames
+    }
+
     for (const run of runs) {
       if (run.start === run.end) {
-        // 单关键帧：交叉淡化组（与相邻段淡入淡出）
-        const k = run.start
-        const shapes = shapeAt(k)
+        // 单条目：交叉淡化组（拓扑变化处的短过渡）
+        const i = run.start
+        const shapes = tl[i].shapes
         if (!shapes || shapes.length === 0) continue
         const items: unknown[] = shapes.map((sh) => ({ ty: 'sh', ks: { a: 0, k: sh } }))
         items.push(styleItem())
         items.push(baseTr)
         groups.push({
           ty: 'gr',
-          nm: `${layerName}#${k}`,
-          o: { a: 1, k: opacityKeyframes(k, kfs, firstTime, fps) },
+          nm: `${layerName}#${i}`,
+          o: { a: 1, k: fadeEnvelope(i) },
           it: items,
         })
         continue
       }
-      // 形变组：路径关键帧线性插值（顶点数匹配）
+      // 形变组：路径关键帧线性插值（条目间顶点数一致）
       const items: unknown[] = []
-      const firstShapes = shapeAt(run.start)!
+      const firstShapes = tl[run.start].shapes!
       for (let si = 0; si < firstShapes.length; si++) {
         const pathKf: unknown[] = []
-        for (let k = run.start; k <= run.end; k++) {
-          const shapes = shapeAt(k)!
-          pathKf.push({ t: Math.round((kfs[k].time - firstTime) * fps), s: [shapes[si]] })
+        for (let i = run.start; i <= run.end; i++) {
+          const shapes = tl[i].shapes!
+          pathKf.push({ t: frameOf(tl[i].time), s: [shapes[si]] })
         }
         items.push({ ty: 'sh', ks: { a: 1, k: pathKf } })
       }
@@ -408,20 +472,19 @@ export function buildLottieJson(opts: LottieExportOptions): string {
       items.push(baseTr)
       // 组透明度包络：从上一关键帧中点淡入、到下一关键帧中点淡出（仅边界交叉淡化）
       const frames: Array<{ t: number; s: number[] }> = []
-      const f = (t: number) => Math.round((t - firstTime) * fps)
       if (run.start > 0) {
-        const fPrev = f(kfs[run.start - 1].time)
-        const fFirst = f(kfs[run.start].time)
+        const fPrev = frameOf(tl[run.start - 1].time)
+        const fFirst = frameOf(tl[run.start].time)
         frames.push({ t: fPrev, s: [0] }, { t: Math.round((fPrev + fFirst) / 2), s: [100] })
       } else {
-        frames.push({ t: f(kfs[run.start].time), s: [100] })
+        frames.push({ t: frameOf(tl[run.start].time), s: [100] })
       }
-      if (run.end < kfs.length - 1) {
-        const fLast = f(kfs[run.end].time)
-        const fNext = f(kfs[run.end + 1].time)
+      if (run.end < tl.length - 1) {
+        const fLast = frameOf(tl[run.end].time)
+        const fNext = frameOf(tl[run.end + 1].time)
         frames.push({ t: Math.round((fLast + fNext) / 2), s: [100] }, { t: fNext, s: [0] })
       } else {
-        frames.push({ t: f(kfs[run.end].time), s: [100] })
+        frames.push({ t: frameOf(tl[run.end].time), s: [100] })
       }
       groups.push({
         ty: 'gr',

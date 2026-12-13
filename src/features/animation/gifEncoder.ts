@@ -78,6 +78,7 @@ export interface GifFrameWriter {
 }
 
 // 6×6×6 RGB 立方调色板（216 色），每通道 6 级：0/51/102/153/204/255
+// 仅作为全局调色板占位（背景索引等）；彩色帧使用逐帧局部调色板，颜色不受立方量化影响
 const CUBE_LEVELS = [0, 51, 102, 153, 204, 255]
 const CUBE_PALETTE: number[] = []
 for (let r = 0; r < 6; r++) {
@@ -90,12 +91,76 @@ for (let r = 0; r < 6; r++) {
 // 216 色之后的 40 个槽位补 0（像素量化钳制在 0-215，不引用尾部）
 while (CUBE_PALETTE.length < 256 * 3) CUBE_PALETTE.push(0)
 
-/** RGBA → 最近立方色索引 */
-function rgbaToCubeIndex(r: number, g: number, b: number): number {
-  const rl = Math.min(5, Math.max(0, Math.round(r / 51)))
-  const gl = Math.min(5, Math.max(0, Math.round(g / 51)))
-  const bl = Math.min(5, Math.max(0, Math.round(b / 51)))
-  return rl * 36 + gl * 6 + bl
+function rgbKey(r: number, g: number, b: number): number {
+  return ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff)
+}
+
+/**
+ * 由一帧 RGBA 的实际颜色构建局部调色板：
+ * - 不同颜色 ≤256：全部保留，颜色完全无损；
+ * - 超过 256：按出现频次保留前 256，其余颜色最近距离映射（平涂区域颜色仍精确）。
+ * 返回调色板（补齐到 2 的幂）、颜色→索引映射、LZW 最小码长。
+ */
+export function buildFramePalette(
+  rgba: Uint8Array,
+  w: number,
+  h: number,
+): { palette: Uint8Array; indexByKey: Map<number, number>; minCodeSize: number } {
+  const counts = new Map<number, number>()
+  for (let p = 0; p < w * h; p++) {
+    const i = p * 4
+    const key = rgbKey(rgba[i], rgba[i + 1], rgba[i + 2])
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+
+  const entries = [...counts.entries()]
+    .map(([key, count]) => ({ key, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 256)
+
+  let size = 2
+  while (size < entries.length) size <<= 1
+  const palette = new Uint8Array(size * 3)
+  const indexByKey = new Map<number, number>()
+  entries.forEach((e, idx) => {
+    palette[idx * 3] = (e.key >> 16) & 0xff
+    palette[idx * 3 + 1] = (e.key >> 8) & 0xff
+    palette[idx * 3 + 2] = e.key & 0xff
+    indexByKey.set(e.key, idx)
+  })
+  // 其余槽位补黑（不会被精确索引引用；最近距离映射时参与候选）
+  const minCodeSize = Math.max(2, Math.log2(size))
+  return { palette, indexByKey, minCodeSize }
+}
+
+/** 最近距离取调色板索引（带缓存，仅超 256 色时被调用） */
+export function nearestPaletteIndex(
+  r: number,
+  g: number,
+  b: number,
+  palette: Uint8Array,
+  indexByKey: Map<number, number>,
+  nearestCache: Map<number, number>,
+): number {
+  const key = rgbKey(r, g, b)
+  const exact = indexByKey.get(key)
+  if (exact !== undefined) return exact
+  const cached = nearestCache.get(key)
+  if (cached !== undefined) return cached
+  let best = 0
+  let bestDist = Infinity
+  for (let i = 0; i < palette.length; i += 3) {
+    const dr = r - palette[i]
+    const dg = g - palette[i + 1]
+    const db = b - palette[i + 2]
+    const d = dr * dr + dg * dg + db * db
+    if (d < bestDist) {
+      bestDist = d
+      best = i / 3
+    }
+  }
+  nearestCache.set(key, best)
+  return best
 }
 
 /**
@@ -146,32 +211,53 @@ export function createGifWriter(
 
   const writeFrame = (data: Uint8Array) => {
     if (finished) return
-    // 彩色模式：RGBA → 调色板索引
-    const indices = color
-      ? (() => {
-          const out = new Uint8Array(width * height)
-          for (let p = 0; p < out.length; p++) {
-            out[p] = rgbaToCubeIndex(data[p * 4], data[p * 4 + 1], data[p * 4 + 2])
-          }
-          return out
-        })()
-      : data
+    // 彩色模式：按帧实际颜色构建局部调色板（平涂颜色完全无损），RGBA → 索引
+    let localPalette: Uint8Array | null = null
+    let minCodeSize = 8
+    let indices: Uint8Array
+    if (color) {
+      const { palette, indexByKey, minCodeSize: mcs } = buildFramePalette(data, width, height)
+      localPalette = palette
+      minCodeSize = mcs
+      const out = new Uint8Array(width * height)
+      const nearestCache = new Map<number, number>()
+      for (let p = 0; p < out.length; p++) {
+        out[p] = nearestPaletteIndex(
+          data[p * 4],
+          data[p * 4 + 1],
+          data[p * 4 + 2],
+          palette,
+          indexByKey,
+          nearestCache,
+        )
+      }
+      indices = out
+    } else {
+      indices = data
+    }
     const frame: number[] = []
     // 图形控制扩展（无透明，延迟）
     frame.push(0x21, 0xf9, 0x04, 0x00)
     le16(frame, Math.max(1, Math.round(delayCs)))
     frame.push(0x00, 0x00)
-    // 图像描述符（局部色表关闭，使用全局调色板）
+    // 图像描述符（彩色模式使用局部色表：颜色逐帧精确；灰度使用全局调色板）
     frame.push(0x2c)
     le16(frame, 0)
     le16(frame, 0)
     le16(frame, width)
     le16(frame, height)
-    frame.push(0x00)
+    if (localPalette) {
+      // packed 字段的 size 位：实际表大小（≥2 色，log2≥1）；LZW 最小码长另有 ≥2 的钳制
+      const sizeBits = Math.max(1, Math.round(Math.log2(localPalette.length / 3)))
+      frame.push(0x80 | (sizeBits - 1))
+      for (const v of localPalette) frame.push(v)
+    } else {
+      frame.push(0x00)
+    }
     // LZW 最小码长（GIF 规范：图像数据第一字节，必须存在）
-    frame.push(8)
+    frame.push(minCodeSize)
     // LZW 数据（子块，每块最大 255 字节）
-    const compressed = lzwCompress(indices, 8)
+    const compressed = lzwCompress(indices, minCodeSize)
     let pos = 0
     while (pos < compressed.length) {
       const len = Math.min(255, compressed.length - pos)
