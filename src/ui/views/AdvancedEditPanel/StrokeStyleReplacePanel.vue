@@ -120,13 +120,13 @@ function handleClearWholeReplaceStyle() {
     <div class="advanced-edit-params-panel">
       <div class="left">
         <div class="sample-characters-section">
-          <h3>样例字符</h3>
+          <h3>{{ t('panels.globalAdvancedEdit.sampleChars') }}</h3>
           <n-input
             v-model:value="advancedEdit.sampleCharacters"
             type="textarea"
             :rows="4"
             :disabled="!advancedEdit.isEditingSample"
-            placeholder="请输入最多20个字符，每个字符不能重复"
+            :placeholder="t('panels.globalAdvancedEdit.samplePlaceholder')"
             :maxlength="20"
             show-count
           />
@@ -136,7 +136,7 @@ function handleClearWholeReplaceStyle() {
             class="sample-edit-btn"
             @click="handleToggleEditSample"
           >
-            {{ advancedEdit.isEditingSample ? '确认' : '编辑预览样例字符' }}
+            {{ advancedEdit.isEditingSample ? t('panels.globalAdvancedEdit.confirm') : t('panels.globalAdvancedEdit.editSampleChars') }}
           </n-button>
         </div>
         <div class="update-section">
@@ -145,11 +145,11 @@ function handleClearWholeReplaceStyle() {
             size="large"
             block
             :disabled="!hasPendingChanges"
-            :title="!hasPendingChanges ? '请先选择风格或设置笔画替换' : ''"
+            :title="!hasPendingChanges ? t('panels.globalAdvancedEdit.selectStyleFirst') : ''"
             @click="handleApplyMerged"
             @pointerup="handleApplyMerged"
           >
-            一键更新全部字库
+            {{ t('panels.globalAdvancedEdit.applyAll') }}
           </n-button>
         </div>
       </div>
@@ -178,7 +178,7 @@ function handleClearWholeReplaceStyle() {
       </div>
       <div class="right">
         <n-scrollbar style="max-height: 100%">
-          <div class="title">整体替换</div>
+          <div class="title">{{ t('panels.globalAdvancedEdit.wholeReplace') }}</div>
           <div class="whole-replace-section">
             <n-button
               type="primary"
@@ -186,17 +186,17 @@ function handleClearWholeReplaceStyle() {
               @click="handleOpenWholeReplace"
               @pointerup="handleOpenWholeReplace"
             >
-              一键替换所有笔画
+              {{ t('panels.globalAdvancedEdit.replaceAllStrokes') }}
             </n-button>
             <div v-if="advancedEdit.wholeReplaceStyle" class="whole-replace-pending">
               <span class="whole-replace-pending-text">
-                已选风格：{{ advancedEdit.wholeReplaceStyle }}（一键更新时应用到全部字符）
+                {{ t('panels.globalAdvancedEdit.selectedStyle', { style: advancedEdit.wholeReplaceStyle }) }}
               </span>
-              <span class="whole-replace-clear" @click="handleClearWholeReplaceStyle">清除</span>
+              <span class="whole-replace-clear" @click="handleClearWholeReplaceStyle">{{ t('panels.globalAdvancedEdit.clear') }}</span>
             </div>
           </div>
 
-          <div class="title">笔画列表</div>
+          <div class="title">{{ t('panels.globalAdvancedEdit.strokeList') }}</div>
           <div class="stroke-list">
             <div
               v-for="stroke in advancedEdit.strokeList"
@@ -218,7 +218,7 @@ function handleClearWholeReplaceStyle() {
                 <div class="stroke-style">{{ stroke.style }}</div>
                 <div class="replacement-setting-btn">
                   <n-button size="small" type="primary" @click.stop="handleSetReplacementStroke(stroke)">
-                    {{ stroke.replaced ? '修改替换笔画' : '设置替换笔画' }}
+                    {{ stroke.replaced ? t('panels.globalAdvancedEdit.modifyReplacement') : t('panels.globalAdvancedEdit.setReplacement') }}
                   </n-button>
                 </div>
               </div>

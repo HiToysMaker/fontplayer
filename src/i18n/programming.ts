@@ -45,6 +45,7 @@ const programming = {
 		'new-parameter': 'New Parameter',
 		joint: 'Joint',
 		refline: 'Ref Line',
+		constant: 'Constant',
 		constants: 'const',
 		number: 'number',
 		ring: 'RingController',

@@ -3,6 +3,9 @@ import { onMounted, ref } from 'vue'
 import { NEmpty } from 'naive-ui'
 import { useAdvancedEditStore } from '@/stores/advancedEdit'
 import CharacterZoomPreview from './CharacterZoomPreview.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const advancedEdit = useAdvancedEditStore()
 const zoomedIndex = ref<number | null>(null)
@@ -16,7 +19,7 @@ onMounted(() => {
   <div class="wrap">
     <div class="condition-filter-panel">
       <div class="left">
-        <n-empty description="待开发" />
+        <n-empty :description="t('panels.globalAdvancedEdit.underDevelopment')" />
       </div>
       <div class="main">
         <CharacterZoomPreview
@@ -42,7 +45,7 @@ onMounted(() => {
         </div>
       </div>
       <div class="right">
-        <n-empty description="待开发" />
+        <n-empty :description="t('panels.globalAdvancedEdit.underDevelopment')" />
       </div>
     </div>
   </div>

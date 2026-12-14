@@ -12,9 +12,19 @@ import ConditionFilterPanel from './ConditionFilterPanel.vue'
 import ScriptsPanel from './ScriptsPanel.vue'
 import StrokeStyleReplacePanel from './StrokeStyleReplacePanel.vue'
 import ShiYanStylePanel from './ShiYanStylePanel.vue'
+import { useI18n } from 'vue-i18n'
+import { markToListNavigation } from '@/utils/listNavGuard'
+
+const { t, locale } = useI18n()
 
 const advancedEdit = useAdvancedEditStore()
 const projectStore = useProjectStore()
+
+// 返回列表后进入语言切换防误触窗口（与编辑页工具栏返回按钮一致）
+const handleExitToList = () => {
+  markToListNavigation()
+  advancedEdit.exitToList()
+}
 
 const showScriptTab = computed(
   () => projectStore.selectedFile?.tag === DEFAULT_TEMPLATE_PROJECT_TAG || projectStore.selectedFile?.tag === AI_FEATURE_TEST_TAG,
@@ -66,7 +76,7 @@ onUnmounted(() => {
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          全局变量
+          {{ t('panels.globalAdvancedEdit.globalVariables') }}
         </n-button>
         <n-button
           size="small"
@@ -76,7 +86,7 @@ onUnmounted(() => {
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          笔画风格替换
+          {{ t('panels.globalAdvancedEdit.strokeStyleReplace') }}
         </n-button>
         <!-- 条件筛选待开发，先隐藏入口（PanelType 与面板组件保留，开发完成后再放开） -->
         <n-button
@@ -88,7 +98,7 @@ onUnmounted(() => {
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          条件筛选
+          {{ t('panels.globalAdvancedEdit.conditionFilter') }}
         </n-button>
         <n-button
           v-if="showShiYanTab"
@@ -99,7 +109,7 @@ onUnmounted(() => {
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          字玩实验黑体专属设计通道
+          {{ t('panels.globalAdvancedEdit.shiYanStyleDesign') }}
         </n-button>
         <n-button
           v-if="showScriptTab"
@@ -110,12 +120,12 @@ onUnmounted(() => {
           <template #icon>
             <font-awesome-icon :icon="['fas', 'wrench']" />
           </template>
-          脚本
+          {{ t('panels.globalAdvancedEdit.script') }}
         </n-button>
       </div>
-      <div class="to-list" @pointerdown="advancedEdit.exitToList">
+      <div class="to-list" :class="{ 'to-list-en': locale === 'en' }" @pointerdown="handleExitToList">
         <font-awesome-icon class="to-list-icon" :icon="['fas', 'table-cells']" />
-        <span class="to-list-label">字符列表</span>
+        <span class="to-list-label">{{ t('panels.toolBar.characterList') }}</span>
       </div>
     </header>
     <main class="advanced-edit-panel-main">
@@ -162,6 +172,16 @@ onUnmounted(() => {
 }
 .to-list:hover {
   background-color: var(--primary-4);
+}
+
+/* 英文文案较长：按内容放宽宽度、不换行；中文保持固定 100px */
+.to-list.to-list-en {
+  flex: 0 0 auto;
+  padding: 0 16px;
+}
+
+.to-list.to-list-en .to-list-label {
+  white-space: nowrap;
 }
 .to-list-icon {
   flex: 0 0 32px;
