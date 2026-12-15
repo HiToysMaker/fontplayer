@@ -14,6 +14,9 @@ import { useAdvancedEditStore } from '@/stores/advancedEdit'
 import { ParameterType } from '@/core/types'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import CharacterZoomPreview from './CharacterZoomPreview.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const advancedEdit = useAdvancedEditStore()
 const { constants, sampleCharactersList } = storeToRefs(advancedEdit)
@@ -65,13 +68,13 @@ watch(
     <div class="global-params-panel">
       <div class="left">
         <div class="sample-characters-section">
-          <h3>样例字符</h3>
+          <h3>{{ t('panels.globalAdvancedEdit.sampleChars') }}</h3>
           <n-input
             v-model:value="advancedEdit.sampleCharacters"
             type="textarea"
             :rows="4"
             :disabled="!advancedEdit.isEditingSample"
-            placeholder="请输入最多20个字符，每个字符不能重复"
+            :placeholder="t('panels.globalAdvancedEdit.samplePlaceholder')"
             :maxlength="20"
             show-count
           />
@@ -81,7 +84,7 @@ watch(
             class="sample-edit-btn"
             @click="handleToggleEditSample"
           >
-            {{ advancedEdit.isEditingSample ? '确认' : '编辑预览样例字符' }}
+            {{ advancedEdit.isEditingSample ? t('panels.globalAdvancedEdit.confirm') : t('panels.globalAdvancedEdit.editSampleChars') }}
           </n-button>
         </div>
         <div class="update-section">
@@ -92,7 +95,7 @@ watch(
             @click="handleApplyConstants"
             @pointerup="handleApplyConstants"
           >
-            一键更新全部字库
+            {{ t('panels.globalAdvancedEdit.applyAll') }}
           </n-button>
         </div>
       </div>
@@ -122,7 +125,7 @@ watch(
       <div class="right">
         <n-scrollbar style="max-height: 100%">
           <div class="parameters-wrap">
-            <div class="title">全局变量</div>
+            <div class="title">{{ t('panels.globalAdvancedEdit.globalVariables') }}</div>
             <div class="parameters-form">
               <n-form-item
                 v-for="parameter in advancedEdit.constants"

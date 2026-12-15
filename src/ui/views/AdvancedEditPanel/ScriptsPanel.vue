@@ -28,6 +28,9 @@ import { componentsScriptsArr } from '@/features/advancedEdit/scripts/components
 import { defaultGridItem } from '@/stores/character'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import type { ICharacterFileLite } from '@/core/types'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const advancedEdit = useAdvancedEditStore()
 const projectStore = useProjectStore()
@@ -52,8 +55,8 @@ function dispatchForceListRefresh(eventName: string): Promise<void> {
 
 const activeType = ref<'global' | 'components'>('global')
 const activeTypeOptions = [
-  { value: 'global', label: '全局脚本' },
-  { value: 'components', label: '部件脚本' },
+  { value: 'global', label: t('panels.globalAdvancedEdit.globalScripts') },
+  { value: 'components', label: t('panels.globalAdvancedEdit.componentScripts') },
 ]
 
 const activeScript = ref('')
@@ -134,7 +137,7 @@ function characterHasDecompositionScriptData(ch: ICharacterFileLite): boolean {
 function guardDecomposition(): boolean {
   const list = advancedEdit.sampleCharactersList
   if (!list.length) {
-    message.warning('样例字符列表为空：请在「样例字符」中加入当前工程内存在的字')
+    message.warning(t('panels.globalAdvancedEdit.sampleCharsEmpty'))
     return false
   }
   const bad = list.find((ch) => !characterHasDecompositionScriptData(ch))
@@ -148,7 +151,7 @@ function guardDecomposition(): boolean {
       console.warn(`[decomposition] guardDecomposition: 字符「${text}」缺少数据 — matches: ${hasMatches ? `array[${matchesLen}]` : typeof matchesVal}, decomposition: ${decompVal === undefined ? 'undefined' : decompVal === null ? 'null' : `string(${(decompVal as string).slice(0, 30)}...)`}`)
     }
     message.warning(
-      `样例「${bad.character?.text ?? bad.uuid}」缺少可用的 decomposition / matches（未写入或仅旧工程无此数据）。若为默认模板工程，请确认打开时已成功加载部件字典并完成分解写入。`,
+      t('panels.globalAdvancedEdit.decompositionMissing', { name: bad.character?.text ?? bad.uuid }),
     )
     return false
   }
@@ -271,7 +274,7 @@ async function applyScriptToEntireProject() {
   }
   const file = projectStore.selectedFile
   if (!file || !activeScript.value) {
-    message.warning('请先选择脚本')
+    message.warning(t('panels.globalAdvancedEdit.selectScriptFirst'))
     return
   }
 
@@ -280,7 +283,7 @@ async function applyScriptToEntireProject() {
   let lastYield = performance.now()
 
   projectStore.loading = true
-  projectStore.loadingMessage = '正在加载全部字符…'
+  projectStore.loadingMessage = t('panels.globalAdvancedEdit.loadingAllChars')
   projectStore.loadingProgress = 0
   projectStore.loadingTotal = Math.max(1, loadCount)
 
@@ -315,13 +318,13 @@ async function applyScriptToEntireProject() {
     }
 
     if (needsDecomposition(activeScript.value) && currents.length === 0) {
-      message.warning('没有可供处理的字符：全部缺少 decomposition / matches 数据')
+      message.warning(t('panels.globalAdvancedEdit.noProcessableChars'))
       return
     }
 
     projectStore.loadingTotal = Math.max(1, loadCount + currents.length)
     projectStore.loadingProgress = loadCount
-    projectStore.loadingMessage = '正在应用脚本…'
+    projectStore.loadingMessage = t('panels.globalAdvancedEdit.applyingScript')
 
     const params = parameters.value
     if (activeScript.value === 'width_strokes_contrast') {
@@ -340,7 +343,7 @@ async function applyScriptToEntireProject() {
       componentsScriptsArr.find((s) => s.id === activeScript.value)?.update(origins, currents, params)
     }
 
-    projectStore.loadingMessage = '正在写回全部字符…'
+    projectStore.loadingMessage = t('panels.globalAdvancedEdit.writingBack')
     for (let i = 0; i < currents.length; i++) {
       await characterDataManager.updateCharacter(file.uuid, currents[i])
       projectStore.loadingProgress = loadCount + i + 1
@@ -367,9 +370,9 @@ async function applyScriptToEntireProject() {
 
     bulkCompleted = true
     if (skippedNoDecomp > 0) {
-      message.success(`已写回 ${currents.length} 个字符；已跳过 ${skippedNoDecomp} 个缺少 decomposition / matches 的字符`)
+      message.success(t('panels.globalAdvancedEdit.writeBackPartial', { count: currents.length, skipped: skippedNoDecomp }))
     } else {
-      message.success('已写回全部字符')
+      message.success(t('panels.globalAdvancedEdit.writeBackAll'))
     }
   } finally {
     projectStore.loading = false
@@ -391,13 +394,13 @@ async function applyScriptToEntireProject() {
     <div class="scripts-panel">
       <div class="left">
         <div class="sample-characters-section">
-          <h3>样例字符</h3>
+          <h3>{{ t('panels.globalAdvancedEdit.sampleChars') }}</h3>
           <n-input
             v-model:value="advancedEdit.sampleCharacters"
             type="textarea"
             :rows="4"
             :disabled="!advancedEdit.isEditingSample"
-            placeholder="请输入最多20个字符，每个字符不能重复"
+            :placeholder="t('panels.globalAdvancedEdit.samplePlaceholder')"
             :maxlength="20"
             show-count
           />
@@ -407,7 +410,7 @@ async function applyScriptToEntireProject() {
             style="margin: 12px 0"
             @click="handleToggleEditSample"
           >
-            {{ advancedEdit.isEditingSample ? '确认' : '编辑预览样例字符' }}
+            {{ advancedEdit.isEditingSample ? t('panels.globalAdvancedEdit.confirm') : t('panels.globalAdvancedEdit.editSampleChars') }}
           </n-button>
         </div>
         <div class="update-section">
@@ -418,7 +421,7 @@ async function applyScriptToEntireProject() {
             @click="handleApplyScript"
             @pointerup="handleApplyScript"
           >
-            一键更新全部字库
+            {{ t('panels.globalAdvancedEdit.applyAll') }}
           </n-button>
         </div>
       </div>
@@ -510,8 +513,8 @@ async function applyScriptToEntireProject() {
             <n-form-item label="centerSquareScale" label-placement="left" label-width="60">
               <n-input-number v-model:value="advancedEdit.freeLayoutCurrentGrid.centerSquareScale" :min="0" :max="1" :step="0.05" :precision="2" :show-button="false" :disabled="freeLayoutEditingTarget === 'initialGrid'" @update:value="onFreeLayoutGridParamChange" />
             </n-form-item>
-            <n-button block style="margin-bottom: 6px" @click="editFreeLayoutCurrentGrid">编辑当前布局</n-button>
-            <n-button block style="margin-bottom: 6px" :disabled="freeLayoutEditingTarget === 'initialGrid'" @click="resetFreeLayoutCurrentGrid">重置当前布局</n-button>
+            <n-button block style="margin-bottom: 6px" @click="editFreeLayoutCurrentGrid">{{ t('panels.globalAdvancedEdit.editCurrentGrid') }}</n-button>
+            <n-button block style="margin-bottom: 6px" :disabled="freeLayoutEditingTarget === 'initialGrid'" @click="resetFreeLayoutCurrentGrid">{{ t('panels.globalAdvancedEdit.resetCurrentGrid') }}</n-button>
 
             <div class="section-title">初始布局 (Initial Grid)</div>
             <n-form-item label="dx" label-placement="left" label-width="60">

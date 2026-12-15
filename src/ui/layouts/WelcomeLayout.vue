@@ -2,6 +2,25 @@
   <div class="welcome">
     <!-- 网页版功能提示：常驻欢迎页顶部，桌面端不显示（组件内部按 isTauri 隐藏） -->
     <WebNoticeBanner class="welcome-notice" />
+    <!-- 中英文切换（样式参照列表页，右上角；网页端下移让开提示条） -->
+    <div class="language-settings" :class="{ 'web-offset': !isTauri() }">
+      <div
+        class="language-choice-item"
+        :class="{ selected: locale === 'zh' }"
+        @click="handleLanguageChange('zh')"
+        @pointerup="handleLanguageChange('zh')"
+      >
+        中文
+      </div>
+      <div
+        class="language-choice-item"
+        :class="{ selected: locale === 'en' }"
+        @click="handleLanguageChange('en')"
+        @pointerup="handleLanguageChange('en')"
+      >
+        English
+      </div>
+    </div>
     <div class="main-panel">
       <div class="items-wrapper">
         <div class="item new-project-item" data-testid="new-project-button" @click="handleNewProject" @pointerup="handleNewProject">
@@ -83,7 +102,7 @@ import { hasRestorableSession } from '@/features/sessionSnapshot/SessionSnapshot
 import { restoreLastSession } from '@/features/sessionSnapshot/restoreSession'
 
 // 单包 SPA：全部静态导入（低带宽下把等待集中在首屏一次，点击零等待，见 router 注释）
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const message = useMessage()
 const dialog = useDialog()
 const projectStore = useProjectStore()
@@ -247,6 +266,25 @@ const handleProjectCreated = () => {
   // 工程创建成功后跳转到编辑器
   router.push('/editor')
 }
+
+// 中英文切换（与列表页 FilesBar 一致：切换 locale 并同步 Tauri 原生菜单语言）
+const _handleLanguageChange = async (lang: 'zh' | 'en') => {
+  locale.value = lang
+  if (isTauri()) {
+    try {
+      const { invoke } = await import('@tauri-apps/api/core')
+      await invoke('update_menu_language', { language: lang })
+    } catch (error) {
+      console.error('Failed to update menu language:', error)
+    }
+  }
+}
+// 防抖按参数区分：快速在 中文/English 之间连点不会被吞
+const handleLanguageChange = createDebouncedHandler(
+  _handleLanguageChange,
+  'WelcomeLayout.languageChange',
+  (args) => args[0],
+)
 </script>
 
 <style scoped>
@@ -273,6 +311,49 @@ const handleProjectCreated = () => {
   left: 0;
   right: 0;
   z-index: 10;
+}
+
+/* 中英文切换：右上角（样式参照列表页 FilesBar；深色底上用浅色文字，悬停与列表页一致） */
+.welcome .language-settings {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* 网页端：下移让开顶部功能提示条（Tauri 桌面端保持 top: 20px） */
+.welcome .language-settings.web-offset {
+  top: 56px;
+}
+
+.welcome .language-choice-item {
+  color: var(--light-0);
+  min-width: 50px;
+  text-align: center;
+  cursor: pointer;
+  padding: 2px 12px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome .language-choice-item.selected {
+  background-color: var(--primary-0);
+  color: var(--light-0);
+}
+
+.welcome .language-choice-item:not(.selected):hover {
+  background-color: var(--primary-5);
+  color: var(--primary-0);
 }
 
 /* 会话恢复入口：页面最底部居中的灰色小字，不影响主布局 */

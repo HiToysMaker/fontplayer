@@ -301,8 +301,8 @@
         </template>
       </div>
 
-      <!-- 返回字符列表按钮 -->
-      <div class="to-list" @click="handleToList" @pointerup="handleToList">
+      <!-- 返回字符列表按钮（英文文案较长时按内容放宽，中文保持固定宽度） -->
+      <div class="to-list" :class="{ 'to-list-en': locale === 'en' }" @click="handleToList" @pointerup="handleToList">
         <font-awesome-icon class="to-list-icon" :icon="['fas', 'table-cells']" />
         <span class="to-list-label">{{ t('panels.toolBar.characterList') }}</span>
       </div>
@@ -336,7 +336,7 @@ import {
 // DEV 环境标志: 生产环境隐藏骨架提取按钮及其分隔线
 const isDev = import.meta.env.DEV
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const dialog = useDialog()
 
 const editorStore = useEditorStore()
@@ -618,6 +618,16 @@ const handleToList = createDebouncedHandler(_handleToList, 'ToolBar.handleToList
 
 .to-list:hover {
   background-color: var(--primary-1);
+}
+
+/* 英文文案较长：按内容放宽宽度、不换行；中文保持上方固定 100px */
+.to-list.to-list-en {
+  flex: 0 0 auto;
+  padding: 0 16px;
+}
+
+.to-list.to-list-en .to-list-label {
+  white-space: nowrap;
 }
 
 .to-list-icon {

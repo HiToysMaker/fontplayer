@@ -13,6 +13,9 @@ import { useAdvancedEditStore } from '@/stores/advancedEdit'
 import { getValueParamName, VALUE_PARAM_DEFAULTS } from '@/features/advancedEdit/shiYanStyleConfig'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import CharacterZoomPreview from './CharacterZoomPreview.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const advancedEdit = useAdvancedEditStore()
 const { shiYanStyleItems, shiYanStyleSelections, shiYanStyleNumericValues, sampleCharactersList,
@@ -117,13 +120,13 @@ function getNumericConfig(itemLabel: string) {
     <div class="shiyan-style-panel">
       <div class="left">
         <div class="sample-characters-section">
-          <h3>样例字符</h3>
+          <h3>{{ t('panels.globalAdvancedEdit.sampleChars') }}</h3>
           <n-input
             v-model:value="advancedEdit.sampleCharacters"
             type="textarea"
             :rows="4"
             :disabled="!advancedEdit.isEditingSample"
-            placeholder="请输入最多20个字符，每个字符不能重复"
+            :placeholder="t('panels.globalAdvancedEdit.samplePlaceholder')"
             :maxlength="20"
             show-count
           />
@@ -133,7 +136,7 @@ function getNumericConfig(itemLabel: string) {
             class="sample-edit-btn"
             @click="handleToggleEditSample"
           >
-            {{ advancedEdit.isEditingSample ? '确认' : '编辑预览样例字符' }}
+            {{ advancedEdit.isEditingSample ? t('panels.globalAdvancedEdit.confirm') : t('panels.globalAdvancedEdit.editSampleChars') }}
           </n-button>
         </div>
         <div class="update-section">
@@ -144,7 +147,7 @@ function getNumericConfig(itemLabel: string) {
             @click="handleApplyShiYan"
             @pointerup="handleApplyShiYan"
           >
-            一键更新全部字库
+            {{ t('panels.globalAdvancedEdit.applyAll') }}
           </n-button>
         </div>
       </div>
@@ -174,7 +177,7 @@ function getNumericConfig(itemLabel: string) {
       <div class="right">
         <n-scrollbar style="max-height: 100%">
           <div class="style-config-wrap">
-            <div class="title">风格样式参数</div>
+            <div class="title">{{ t('panels.globalAdvancedEdit.styleParams') }}</div>
             <div class="style-list">
               <div
                 v-for="item in shiYanStyleItems"
@@ -228,12 +231,12 @@ function getNumericConfig(itemLabel: string) {
             </div>
           </div>
           <div v-if="strokeStyleTagOptions.length > 0" class="style-config-wrap" style="margin-top: 16px; border-top: 1px solid var(--light-5);">
-            <div class="title">笔画风格切换</div>
+            <div class="title">{{ t('panels.globalAdvancedEdit.strokeStyleSwitch') }}</div>
             <div style="padding: 10px; padding-bottom: 20px;">
               <n-select
                 :value="strokeStyleTagSelected"
-                :options="[{ label: '默认风格', value: '' }, ...strokeStyleTagOptions.map((t: string) => ({ label: t, value: t }))]"
-                placeholder="选择笔画风格"
+                :options="[{ label: t('panels.globalAdvancedEdit.defaultStyle'), value: '' }, ...strokeStyleTagOptions.map((t: string) => ({ label: t, value: t }))]"
+                :placeholder="t('panels.globalAdvancedEdit.selectStrokeStyle')"
                 @update:value="(val: string) => { strokeStyleTagSelected = val; handleStrokeStyleChange() }"
               />
             </div>
