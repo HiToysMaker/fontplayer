@@ -53,7 +53,7 @@
       "minimumSystemVersion": "10.13"
     },
     "active": true,
-    "targets": "all",
+    "targets": ["nsis"],
     "resources": [
       "resources/default-template.fpz"
     ],
