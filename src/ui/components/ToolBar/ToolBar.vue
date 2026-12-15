@@ -322,7 +322,11 @@ import { useCharacterStore } from '@/stores/character'
 import { useProjectStore } from '@/stores/project'
 import { EditStatus } from '@/core/types'
 import { isTauri } from '@/utils/env'
-import { ShapeUnion16Filled, ShapeIntersect16Filled, ShapeSubtract16Filled } from '@vicons/fluent'
+// 深路径按需导入：@vicons/fluent 桶导入会把整个图标库打进 vite deps 预构建（约 12MB），
+// 拖慢 dev 首次加载；改为单图标模块导入，预构建产物仅含用到的 3 个图标
+import ShapeUnion16Filled from '@vicons/fluent/es/ShapeUnion16Filled'
+import ShapeIntersect16Filled from '@vicons/fluent/es/ShapeIntersect16Filled'
+import ShapeSubtract16Filled from '@vicons/fluent/es/ShapeSubtract16Filled'
 import { genPictureComponent } from '@/features/tools/picture'
 import { createDebouncedHandler } from '@/utils/debounce-click'
 import { markToListNavigation } from '@/utils/listNavGuard'

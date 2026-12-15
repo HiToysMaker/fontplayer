@@ -10,73 +10,73 @@ import { warmupDictionary } from '@/features/dictionary/DictionaryService'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
-// 按需导入图标 - 从 @fortawesome/free-solid-svg-icons
-import {
-	faArrowPointer,
-	faPenNib,
-	faDrawPolygon,
-	faImage,
-	faFont,
-	faTerminal,
-	faSliders,
-	faTableCells,
-	faLayerGroup,
-	faTextWidth,
-	faHand as faHandSolid,
-	faPercent,
-	faArrowDownWideShort,
-	faGamepad,
-	faMinus,
-	faPlus,
-	faXmark,
-	faMagnifyingGlass,
-	faCircleInfo,
-	faWrench,
-	faBolt,
-	faCopy,
-	faTrash,
-	faFolderOpen,
-	faArchive,
-	faArrowsLeftRight,
-	faFile,
-	faFileImport,
-	faPencil,
-	faUpload,
-	faDownload,
-	faTicket,
-	faGear,
-	faGears,
-	faCubes,
-	faFlask,
-	faList,
-	faCircleCheck,
-	faCircleXmark,
-	faLock,
-	faLockOpen,
-	faEye,
-	faEyeSlash,
-  faPenToSquare,
-  faMagnifyingGlassMinus,
-  faMagnifyingGlassPlus,
-	faArrowUp,
-	faArrowDown,
-	faChevronLeft,
-	faChevronRight,
-	faChevronUp,
-	faChevronDown,
-	faEllipsisVertical,
-	faPlay,
-	faStop,
-	faGripVertical,
-	faFilm,
-	faRotate,
-	faSquarePlus,
-	faDiagramProject,
-	faFileCode,
-	faCircleQuestion,
-	faQuestion,
-	faShapes,
-} from '@fortawesome/free-solid-svg-icons'
+// 按需导入图标 - 深路径导入避免把整个 solid 图标库打进 vite deps 预构建（约 1MB）
+import { faHand as faHandSolid } from '@fortawesome/free-solid-svg-icons/faHand'
+import { faArrowPointer } from '@fortawesome/free-solid-svg-icons/faArrowPointer'
+import { faPenNib } from '@fortawesome/free-solid-svg-icons/faPenNib'
+import { faDrawPolygon } from '@fortawesome/free-solid-svg-icons/faDrawPolygon'
+import { faImage } from '@fortawesome/free-solid-svg-icons/faImage'
+import { faFont } from '@fortawesome/free-solid-svg-icons/faFont'
+import { faTerminal } from '@fortawesome/free-solid-svg-icons/faTerminal'
+import { faSliders } from '@fortawesome/free-solid-svg-icons/faSliders'
+import { faTableCells } from '@fortawesome/free-solid-svg-icons/faTableCells'
+import { faLayerGroup } from '@fortawesome/free-solid-svg-icons/faLayerGroup'
+import { faTextWidth } from '@fortawesome/free-solid-svg-icons/faTextWidth'
+import { faHand as HandSolid } from '@fortawesome/free-solid-svg-icons/faHand'
+import { faPercent } from '@fortawesome/free-solid-svg-icons/faPercent'
+import { faArrowDownWideShort } from '@fortawesome/free-solid-svg-icons/faArrowDownWideShort'
+import { faGamepad } from '@fortawesome/free-solid-svg-icons/faGamepad'
+import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus'
+import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus'
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass'
+import { faCircleInfo } from '@fortawesome/free-solid-svg-icons/faCircleInfo'
+import { faWrench } from '@fortawesome/free-solid-svg-icons/faWrench'
+import { faBolt } from '@fortawesome/free-solid-svg-icons/faBolt'
+import { faCopy } from '@fortawesome/free-solid-svg-icons/faCopy'
+import { faTrash } from '@fortawesome/free-solid-svg-icons/faTrash'
+import { faFolderOpen } from '@fortawesome/free-solid-svg-icons/faFolderOpen'
+import { faArchive } from '@fortawesome/free-solid-svg-icons/faArchive'
+import { faArrowsLeftRight } from '@fortawesome/free-solid-svg-icons/faArrowsLeftRight'
+import { faFile } from '@fortawesome/free-solid-svg-icons/faFile'
+import { faFileImport } from '@fortawesome/free-solid-svg-icons/faFileImport'
+import { faPencil } from '@fortawesome/free-solid-svg-icons/faPencil'
+import { faUpload } from '@fortawesome/free-solid-svg-icons/faUpload'
+import { faDownload } from '@fortawesome/free-solid-svg-icons/faDownload'
+import { faTicket } from '@fortawesome/free-solid-svg-icons/faTicket'
+import { faGear } from '@fortawesome/free-solid-svg-icons/faGear'
+import { faGears } from '@fortawesome/free-solid-svg-icons/faGears'
+import { faCubes } from '@fortawesome/free-solid-svg-icons/faCubes'
+import { faFlask } from '@fortawesome/free-solid-svg-icons/faFlask'
+import { faList } from '@fortawesome/free-solid-svg-icons/faList'
+import { faCircleCheck } from '@fortawesome/free-solid-svg-icons/faCircleCheck'
+import { faCircleXmark } from '@fortawesome/free-solid-svg-icons/faCircleXmark'
+import { faLock } from '@fortawesome/free-solid-svg-icons/faLock'
+import { faLockOpen } from '@fortawesome/free-solid-svg-icons/faLockOpen'
+import { faEye } from '@fortawesome/free-solid-svg-icons/faEye'
+import { faEyeSlash } from '@fortawesome/free-solid-svg-icons/faEyeSlash'
+import { faPenToSquare } from '@fortawesome/free-solid-svg-icons/faPenToSquare'
+import { faMagnifyingGlassMinus } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlassMinus'
+import { faMagnifyingGlassPlus } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlassPlus'
+import { faArrowUp } from '@fortawesome/free-solid-svg-icons/faArrowUp'
+import { faArrowDown } from '@fortawesome/free-solid-svg-icons/faArrowDown'
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons/faChevronLeft'
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight'
+import { faChevronUp } from '@fortawesome/free-solid-svg-icons/faChevronUp'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons/faChevronDown'
+import { faEllipsisVertical } from '@fortawesome/free-solid-svg-icons/faEllipsisVertical'
+import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay'
+import { faStop } from '@fortawesome/free-solid-svg-icons/faStop'
+import { faGripVertical } from '@fortawesome/free-solid-svg-icons/faGripVertical'
+import { faFilm } from '@fortawesome/free-solid-svg-icons/faFilm'
+import { faRotate } from '@fortawesome/free-solid-svg-icons/faRotate'
+import { faSquarePlus } from '@fortawesome/free-solid-svg-icons/faSquarePlus'
+import { faDiagramProject } from '@fortawesome/free-solid-svg-icons/faDiagramProject'
+import { faFileCode } from '@fortawesome/free-solid-svg-icons/faFileCode'
+import { faCircleQuestion } from '@fortawesome/free-solid-svg-icons/faCircleQuestion'
+import { faQuestion } from '@fortawesome/free-solid-svg-icons/faQuestion'
+import { faShapes } from '@fortawesome/free-solid-svg-icons/faShapes'
+
 
 // 按需导入图标 - 从 @fortawesome/free-regular-svg-icons
 import {
