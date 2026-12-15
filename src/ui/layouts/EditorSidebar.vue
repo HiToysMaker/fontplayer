@@ -112,10 +112,6 @@ import NewProjectDialog from '@/ui/dialogs/NewProjectDialog.vue'
 import AddCharacterDialog from '@/ui/dialogs/AddCharacterDialog.vue'
 import AddIconDialog from '@/ui/dialogs/AddIconDialog.vue'
 import AddGlyphDialog from '@/ui/dialogs/AddGlyphDialog.vue'
-// AI 生成对话框按需加载：onnxruntime（约 3MB 含 wasm）只在该对话框首次打开时加载，
-// 避免拖慢应用启动；网页版隐藏了 AI 入口，完全不会加载
-const RandomStrokeDialog = defineAsyncComponent(() => import('@/ui/dialogs/RandomStrokeDialog.vue'))
-const RandomCharDialog = defineAsyncComponent(() => import('@/ui/dialogs/RandomCharDialog.vue'))
 import GlyphComponentsDialog from '@/ui/dialogs/GlyphComponentsDialog.vue'
 import FontSettingsDialog from '@/ui/dialogs/FontSettingsDialog.vue'
 import FontSettingsMoreDialog from '@/ui/dialogs/FontSettingsMoreDialog.vue'
@@ -134,6 +130,10 @@ import { createMenuHandlers, createDisabledRules } from '@/features/editor/menus
 import type { MenuHandlerContext } from '@/features/editor/menus/menuHandlerTypes'
 import { useDialogsStore } from '@/stores/dialogs'
 import { saveCharPngsCount, saveCharPngsTotal } from '@/stores/saveCharPngs'
+// AI 生成对话框按需加载：onnxruntime（约 3MB 含 wasm）只在该对话框首次打开时加载，
+// 避免拖慢应用启动；网页版隐藏了 AI 入口，完全不会加载
+const RandomStrokeDialog = defineAsyncComponent(() => import('@/ui/dialogs/RandomStrokeDialog.vue'))
+const RandomCharDialog = defineAsyncComponent(() => import('@/ui/dialogs/RandomCharDialog.vue'))
 
 const { t } = useI18n()
 const message = useMessage()
