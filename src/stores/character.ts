@@ -11,7 +11,7 @@ import { useEditorStore } from './editor'
 import { instanceManager } from '@/core/instance/InstanceManager'
 import { editModeFixedBounds } from '@/features/tools/select/PenSelectTool'
 import { Character } from '@/core/instance/Character'
-import { executeCharacterScript } from '@/core/script/ScriptExecutor'
+import { executeCharacterScript, executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { selectedItemByUUID } from '@/core/utils/component'
 import { genUUID } from '@/utils/uuid'
 import * as R from 'ramda'
@@ -562,6 +562,19 @@ export const useCharacterStore = defineStore('character', () => {
       if (v) {
         v.contour = undefined
         v.preview = undefined
+      }
+    }
+
+    // 嵌套子组件（如「平滑连接组」内的部件）参数变化时，直接重跑父字形脚本，确保并集/平滑结果实时联动
+    const isTopLevelComp = (editingCharacter.value.components || []).some((c) => c.uuid === uuid)
+    if (!isTopLevelComp && Object.keys(options).some((k) => k === 'value' || k === 'x' || k === 'y' || k === 'rotation')) {
+      const parent = (editingCharacter.value.components || []).find((c) =>
+        c.type === 'glyph' &&
+        Array.isArray((c.value as any)?.components) &&
+        (c.value as any).components.some((ch: any) => ch.uuid === uuid),
+      )
+      if (parent && parent.type === 'glyph') {
+        executeGlyphScript(parent.value as any, parent.uuid)
       }
     }
 

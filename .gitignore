@@ -37,6 +37,7 @@ docs/*
 
 .github
 .claude
+.dsh
 
 src/templates/private/icons_v1
 

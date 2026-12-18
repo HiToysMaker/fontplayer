@@ -48,6 +48,15 @@
                 @contextmenu="(e: MouseEvent) => openPopover(e, component.uuid)"
               >
                 <span class="name">
+                  <n-icon
+                    v-if="hasChildren(component)"
+                    class="tool-icon expand-icon"
+                    :class="{ 'expanded': isExpanded(component) }"
+                    size="12"
+                    @click.stop="(e: MouseEvent) => toggleExpand(component.uuid)"
+                    @pointerup.stop="(e: MouseEvent) => toggleExpand(component.uuid)">
+                    <font-awesome-icon :icon="isExpanded(component) ? ['fas', 'chevron-down'] : ['fas', 'chevron-right']" />
+                  </n-icon>
                   {{ component.name || component.type }}
                 </span>
                 <span class="tool-wrapper">
@@ -99,6 +108,17 @@
               </div>
             </div>
           </n-popover>
+          <div v-if="isExpanded(component) && getChildren(component).length" class="component-children">
+            <div
+              v-for="child in getChildren(component)"
+              :key="child.uuid"
+              class="component-child-item"
+              :class="{ 'selected': selectedComponentUUID === child.uuid }"
+              @click="(e: MouseEvent) => selectChild(e, child.uuid)"
+              @pointerup="(e: MouseEvent) => selectChild(e, child.uuid)">
+              <span class="child-name">{{ child.name }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </n-scrollbar>
@@ -125,6 +145,15 @@
                 @pointerup="(e: MouseEvent) => selectComponent(e, component.uuid)"
               >
                 <span class="name">
+                  <n-icon
+                    v-if="hasChildren(component)"
+                    class="tool-icon expand-icon"
+                    :class="{ 'expanded': isExpanded(component) }"
+                    size="12"
+                    @click.stop="(e: MouseEvent) => toggleExpand(component.uuid)"
+                    @pointerup.stop="(e: MouseEvent) => toggleExpand(component.uuid)">
+                    <font-awesome-icon :icon="isExpanded(component) ? ['fas', 'chevron-down'] : ['fas', 'chevron-right']" />
+                  </n-icon>
                   {{ component.name || component.type }}
                 </span>
                 <span class="tool-wrapper">
@@ -176,6 +205,17 @@
               </div>
             </div>
           </n-popover>
+          <div v-if="isExpanded(component) && getChildren(component).length" class="component-children">
+            <div
+              v-for="child in getChildren(component)"
+              :key="child.uuid"
+              class="component-child-item"
+              :class="{ 'selected': selectedComponentUUID === child.uuid }"
+              @click="(e: MouseEvent) => selectChild(e, child.uuid)"
+              @pointerup="(e: MouseEvent) => selectChild(e, child.uuid)">
+              <span class="child-name">{{ child.name }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </n-scrollbar>
@@ -229,6 +269,40 @@ const handleFilterChange = (value: string) => {
 
 // 右键菜单可见性映射
 const popoverVisibleMap = reactive<Record<string, boolean>>({})
+
+// 展开的子组件（字形组件）uuid 集合
+const expandedUuids = reactive<Set<string>>(new Set())
+
+// 字形组件是否有子组件可展开
+const hasChildren = (component: IComponent): boolean => {
+  if (component.type !== 'glyph') return false
+  const children = (component.value as any)?.components
+  return Array.isArray(children) && children.length > 0
+}
+const getChildren = (component: IComponent): Array<{ uuid: string; name: string; type: string }> => {
+  if (component.type !== 'glyph') return []
+  const children = (component.value as any)?.components
+  return Array.isArray(children)
+    ? children.map((c: any) => ({ uuid: c.uuid, name: c.name || c.type, type: c.type }))
+    : []
+}
+const isExpanded = (component: IComponent): boolean => expandedUuids.has(component.uuid)
+const _toggleExpand = (uuid: string) => {
+  if (expandedUuids.has(uuid)) expandedUuids.delete(uuid)
+  else expandedUuids.add(uuid)
+}
+const toggleExpand = createDebouncedHandler(_toggleExpand, 'CharacterComponentList.toggleExpand', (args) => args[0])
+
+// 选中子组件（嵌套在字形组件内），右面板即可编辑其参数
+const selectedComponentUUID = computed(() => characterStore.selectedComponentUUID)
+const _selectChild = (e: MouseEvent, uuid: string) => {
+  if (e.button !== 0) return
+  e.stopPropagation()
+  e.preventDefault()
+  characterStore.setSelection(uuid)
+  if (toolStore.tool !== 'select') toolStore.setTool('select')
+}
+const selectChild = createDebouncedHandler(_selectChild, 'CharacterComponentList.selectChild', (args: any) => args[1])
 
 // 拖拽相关状态
 let draggedItem = ''
@@ -717,9 +791,45 @@ const openPopover = (e: MouseEvent, uuid: string) => {
   white-space: nowrap;
   text-overflow: ellipsis;
   max-width: 120px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   overflow-x: hidden;
   flex: auto;
+}
+
+.expand-icon {
+  flex: 0 0 auto;
+  cursor: pointer;
+  color: var(--primary-5);
+}
+
+.component-children {
+  margin: 2px 0 0 18px;
+  border-left: 1px solid var(--dark-4);
+  padding-left: 8px;
+}
+
+.component-child-item {
+  height: 26px;
+  line-height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--light-2);
+  border-radius: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.component-child-item:hover {
+  background-color: var(--dark-3);
+}
+.component-child-item.selected {
+  background-color: var(--primary-3);
+  color: var(--primary-5);
+  font-weight: 600;
 }
 
 .component .tool-wrapper {

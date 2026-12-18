@@ -3,6 +3,7 @@ import type { IComponent } from '@/core/types'
 import { EditStatus } from '@/core/types'
 import { ContourConverter } from '@/core/font/converter'
 import { removeOverlapFromContours, pathToEditingPenComponents } from '@/features/editor/services/RemoveOverlapService'
+import { useCharacterGridEditStore } from '@/stores/characterGridEdit'
 
 export function createToolsHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
   const { projectStore, dialog, formatContainerGlyphComponents, message, characterStore, editorStore, glyphStore, t } = ctx
@@ -167,6 +168,8 @@ export function createToolsHandlers(ctx: MenuHandlerContext): MenuHandlersMap {
       editing.components = container.components
       editing.orderedList = container.orderedList
       ;(characterStore as any).updateCharacterListFromEditFile()
+      // 触发主画布同步重绘（否则需再次点选组件才会刷新）
+      useCharacterGridEditStore().bumpMainCanvasRerender()
 
       projectStore.markFileUnsaved(file.uuid)
       message.success('当前字符已格式化（脚本字形组件已展开为普通轮廓组件）。')

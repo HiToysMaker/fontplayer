@@ -247,11 +247,14 @@ export const expandGlyphComponent = (
   const isGlyphSkeleton = glyph.skeleton?.type === 'glyphSkeleton'
 
   // 同原工程：脚本生成的组件 + 字形内非 glyph 普通组件，一并展开
+  // 排除幽灵（isGhost）子部件：它们只是「平滑连接组」的可视化参照，不应被格式化进结果
   const convertedComponents = isGlyphSkeleton
     ? []
-    : glyphGeneratedComponents.map((comp: any) =>
-        convertGeneratedComponent(comp, glyphComponent),
-      )
+    : glyphGeneratedComponents
+        .filter((comp: any) => !comp.isGhost)
+        .map((comp: any) =>
+          convertGeneratedComponent(comp, glyphComponent),
+        )
 
   const glyphNormalComponents: IComponent[] = (glyph.components || [])
     .filter((c: any) => c && c.type !== ComponentType.CustomGlyph) as any

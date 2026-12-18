@@ -69,6 +69,7 @@ const menus = {
 			symbols: '符号模板',
 			test: '测试模板',
 			icons: '图标模板',
+			parts: '部件模板',
 		},
 		tools: {
 			remove_overlap: '去除重叠',
@@ -182,6 +183,7 @@ const menus = {
 			symbols: 'Symbols Template',
 			test: 'Test Template',
 			icons: 'Icon Template',
+			parts: 'Part Template',
 		},
 		tools: {
 			remove_overlap: 'Remove Overlap',

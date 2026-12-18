@@ -840,5 +840,382 @@ const flipPenComponent = (
 	return comp
 }
 
-export { interpolateFromKeyframes, rotatePenComponent, flipPenComponent, rotateSkeleton, subtractOp, intersectOp, unionOp, subtractOpAll }
+/**
+ * 对钢笔组件闭合轮廓的尖锐拐角做圆角平滑。
+ * 采样轮廓为折线，转角超过阈值的顶点用二次贝塞尔替换，控制点取原顶点（两切边延长线交点）。
+ * radius 为圆角半径（会按相邻边长度自动夹取，保证不重叠）。
+ */
+const roundCorners = (pen: PenComponent, radius: number): PenComponent => {
+	if (!pen || !pen.points || pen.points.length < 4 || radius <= 0) return pen
+
+	try {
+		const path = penComponentToPaperPath(pen)
+		path.flatten(0.8)
+		const pts: Array<{ x: number; y: number }> = []
+		for (let i = 0; i < path.segments.length; i++) {
+			const s = path.segments[i]
+			pts.push({ x: s.point.x, y: s.point.y })
+		}
+		path.remove()
+
+		if (pts.length < 3) return pen
+		const first = pts[0]
+		const last = pts[pts.length - 1]
+		if (Math.hypot(first.x - last.x, first.y - last.y) < 1e-6) pts.pop()
+		if (pts.length < 3) return pen
+
+		const roundedPoints = roundPolylineCorners(pts, radius)
+		if (!roundedPoints || roundedPoints.length < 4) return pen
+
+		const comp = new PenComponent()
+		comp.points = roundedPoints
+		comp.isClosed = true
+		comp.contour = []
+		comp.preview = []
+		return comp
+	} catch (e) {
+		if (import.meta.env.DEV) {
+			console.warn('[PenComponentOps] roundCorners failed:', e)
+		}
+		return pen
+	}
+}
+
+const roundPolylineCorners = (
+	pts: Array<{ x: number; y: number }>,
+	radius: number,
+	junctionPoints?: Array<{ x: number; y: number }>,
+): Array<{ uuid: string; type: string; x: number; y: number; origin: string | null }> => {
+	const n = pts.length
+	const norm = (v: { x: number; y: number }) => {
+		const l = Math.hypot(v.x, v.y) || 1
+		return { x: v.x / l, y: v.y / l }
+	}
+	const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y)
+	const dot = (a: { x: number; y: number }, b: { x: number; y: number }) => a.x * b.x + a.y * b.y
+	const sub = (a: { x: number; y: number }, b: { x: number; y: number }) => ({ x: a.x - b.x, y: a.y - b.y })
+	const add = (a: { x: number; y: number }, b: { x: number; y: number }) => ({ x: a.x + b.x, y: a.y + b.y })
+	const mul = (a: { x: number; y: number }, s: number) => ({ x: a.x * s, y: a.y * s })
+
+	const dIn: Array<{ x: number; y: number }> = new Array(n)
+	const dOut: Array<{ x: number; y: number }> = new Array(n)
+	const turnDeg: number[] = new Array(n)
+
+	// 第一遍：算每个顶点的入/出方向与转角（0°=直线，90°=直角）
+	for (let i = 0; i < n; i++) {
+		const prev = pts[(i - 1 + n) % n]
+		const cur = pts[i]
+		const next = pts[(i + 1) % n]
+		const di = norm(sub(prev, cur))
+		const dout = norm(sub(next, cur))
+		dIn[i] = di
+		dOut[i] = dout
+		const cosA = dot(di, dout)
+		turnDeg[i] = Math.acos(Math.max(-1, Math.min(1, -cosA))) * (180 / Math.PI)
+	}
+
+	// 识别「真实拐角」：转角 > 30°（圆弧上的 flatten 密点转角 <1°，不会误判）
+	const isCorner = turnDeg.map((t) => t > 30)
+
+	// 第二遍：对每个拐角，求其到前后相邻「真实拐角」的折线长度，用于半径夹取
+	// （这样半径不会被 flatten 出来的短小段夹到接近 0，从而漏掉接缝圆角）
+	const distToPrevCorner: number[] = new Array(n).fill(0)
+	const distToNextCorner: number[] = new Array(n).fill(0)
+	for (let i = 0; i < n; i++) {
+		if (!isCorner[i]) continue
+		let d = 0
+		let j = i
+		for (let s = 0; s < n; s++) {
+			const prev = (j - 1 + n) % n
+			d += dist(pts[prev], pts[j])
+			if (isCorner[prev]) break
+			j = prev
+		}
+		distToPrevCorner[i] = d
+		d = 0
+		j = i
+		for (let s = 0; s < n; s++) {
+			const next = (j + 1) % n
+			d += dist(pts[j], pts[next])
+			if (isCorner[next]) break
+			j = next
+		}
+		distToNextCorner[i] = d
+	}
+
+	// 沿折线走，返回「累计转角」未超过阈值 maxTurn 的最大距离。
+	// 曲线边（如月牙弧）切点走太远会越过曲线转折，与边切线方向失配产生毛刺；用此距离限制半径。
+	const maxRadiusAlongEdge = (startIdx: number, step: number): number => {
+		let acc = 0
+		let j = startIdx
+		let cumTurn = 0
+		let prevDir: { x: number; y: number } | null = null
+		for (let s = 0; s < n; s++) {
+			const k = (j + step + n) % n
+			const d = dist(pts[k], pts[j])
+			if (d < 1e-9) break
+			const dir = { x: (pts[k].x - pts[j].x) / d, y: (pts[k].y - pts[j].y) / d }
+			if (prevDir) {
+				const dotp = dir.x * prevDir.x + dir.y * prevDir.y
+				const a = Math.acos(Math.max(-1, Math.min(1, dotp)))
+				cumTurn += a
+				if (cumTurn > Math.PI / 6) return acc // 累计转角 > 30°
+			}
+			prevDir = dir
+			acc += d
+			j = k
+			if (j === startIdx) break
+		}
+		return acc
+	}
+
+	const rounded: boolean[] = new Array(n)
+	const rArr: number[] = new Array(n)
+	// 交点容差：并集后拐角可能与真实交点有少量偏移
+	const junctionTol = 6
+	for (let i = 0; i < n; i++) {
+		if (!isCorner[i]) {
+			rounded[i] = false
+			continue
+		}
+		// 若指定了交点集，则只圆角「靠近交点」的拐角，保护部件自身的顶点（如月牙尖）
+		if (junctionPoints && junctionPoints.length) {
+			const p = pts[i]
+			const near = junctionPoints.some((j) => Math.hypot(p.x - j.x, p.y - j.y) < junctionTol)
+			if (!near) {
+				rounded[i] = false
+				continue
+			}
+		}
+		const edgeLimit = Math.min(distToPrevCorner[i] * 0.49, distToNextCorner[i] * 0.49)
+		// 曲线边限制：半径不超过边「累计转 30°」的距离，避免切点越过曲线转折产生毛刺
+		const curveLimit = Math.min(maxRadiusAlongEdge(i, -1), maxRadiusAlongEdge(i, +1))
+		// 转角因子：90° 附近允许最大半径；越接近直线（浅角）或回头（尖角），半径越小，
+		// 避免大半径在浅角上拉出过长的双向切线、在尖角上切出毛刺。
+		let turnFactor = 1
+		if (turnDeg[i] > 90) {
+			turnFactor = Math.max(0, (180 - turnDeg[i]) / 90) // 90°→1, 135°→0.5, 180°→0
+		} else {
+			turnFactor = 0.5 + 0.5 * (turnDeg[i] / 90) // 0°→0.5, 45°→0.75, 90°→1
+		}
+		const r = Math.min(radius, edgeLimit * turnFactor, curveLimit * turnFactor)
+		rArr[i] = r
+		rounded[i] = r > 0.5
+	}
+
+	// 沿折线走 r 距离得到切点（落在边上），并记录切点所在边与边的切线方向，
+	// 用于生成「与曲线边相切」的三次贝塞尔圆角（二次贝塞尔只对直边相切，曲线边会失配）。
+	const tan1: Array<{ x: number; y: number } | null> = new Array(n).fill(null)
+	const tan2: Array<{ x: number; y: number } | null> = new Array(n).fill(null)
+	const tan1Dir: Array<{ x: number; y: number }> = new Array(n).fill({ x: 1, y: 0 })
+	const tan2Dir: Array<{ x: number; y: number }> = new Array(n).fill({ x: 1, y: 0 })
+	const tan2Edge: number[] = new Array(n).fill(-1) // tan2[i] 落在边 pts[j]→pts[(j+1)%n] 上，j=tan2Edge
+	for (let i = 0; i < n; i++) {
+		if (!rounded[i]) continue
+		const r = rArr[i]
+		// 向后（prev 方向）沿折线走 r
+		let acc = 0
+		let j = i
+		while (acc < r) {
+			const prev = (j - 1 + n) % n
+			const d = dist(pts[prev], pts[j])
+			if (acc + d >= r) {
+				const t = d > 1e-9 ? (r - acc) / d : 0
+				tan1[i] = { x: pts[j].x + t * (pts[prev].x - pts[j].x), y: pts[j].y + t * (pts[prev].y - pts[j].y) }
+				// 入边方向（沿边朝拐角）：prev → j
+				const dx = pts[j].x - pts[prev].x
+				const dy = pts[j].y - pts[prev].y
+				const l = Math.hypot(dx, dy) || 1
+				tan1Dir[i] = { x: dx / l, y: dy / l }
+				break
+			}
+			acc += d
+			j = prev
+			if (j === i) break
+		}
+		// 向前（next 方向）沿折线走 r
+		acc = 0
+		j = i
+		while (acc < r) {
+			const next = (j + 1) % n
+			const d = dist(pts[next], pts[j])
+			if (acc + d >= r) {
+				const t = d > 1e-9 ? (r - acc) / d : 0
+				tan2[i] = { x: pts[j].x + t * (pts[next].x - pts[j].x), y: pts[j].y + t * (pts[next].y - pts[j].y) }
+				tan2Edge[i] = j
+				// 出边方向（沿边离开拐角）：j → next
+				const dx = pts[next].x - pts[j].x
+				const dy = pts[next].y - pts[j].y
+				const l = Math.hypot(dx, dy) || 1
+				tan2Dir[i] = { x: dx / l, y: dy / l }
+				break
+			}
+			acc += d
+			j = next
+			if (j === i) break
+		}
+		if (tan2[i] && tan2Edge[i] < 0) tan2Edge[i] = i
+	}
+
+	const points: Array<{ uuid: string; type: string; x: number; y: number; origin: string | null }> = []
+	const lineTo = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+		const endUuid = genUUID()
+		points.push({ uuid: genUUID(), type: 'control', x: from.x, y: from.y, origin: points[points.length - 1].uuid })
+		points.push({ uuid: genUUID(), type: 'control', x: to.x, y: to.y, origin: endUuid })
+		points.push({ uuid: endUuid, type: 'anchor', x: to.x, y: to.y, origin: null })
+	}
+	const bezierTo = (c1: { x: number; y: number }, c2: { x: number; y: number }, to: { x: number; y: number }) => {
+		const endUuid = genUUID()
+		points.push({ uuid: genUUID(), type: 'control', x: c1.x, y: c1.y, origin: points[points.length - 1].uuid })
+		points.push({ uuid: genUUID(), type: 'control', x: c2.x, y: c2.y, origin: endUuid })
+		points.push({ uuid: endUuid, type: 'anchor', x: to.x, y: to.y, origin: null })
+	}
+
+	// 起始锚点：顶点0 若圆角则取其出边切点 tan2[0]，否则取顶点0
+	const start = rounded[0] && tan2[0] ? tan2[0] : pts[0]
+	points.push({ uuid: genUUID(), type: 'anchor', x: start.x, y: start.y, origin: null })
+
+	// 沿折线「跳步」遍历：圆角拐角画入边线 + 圆角，并跳过被圆角覆盖的中间点（避免重描回退产生毛刺）
+	const i0 = rounded[0] && tan2Edge[0] >= 0 ? (tan2Edge[0] + 1) % n : 0
+	let cur = start
+	let i = i0
+	let guard = 0
+	while (guard++ <= n + 1) {
+		const idx = ((i % n) + n) % n
+		const nextIdx = (idx + 1) % n
+		if (rounded[nextIdx] && tan1[nextIdx] && tan2[nextIdx]) {
+			lineTo(cur, tan1[nextIdx]!)
+			// 三次贝塞尔圆角：控制点沿边的切线方向，与曲线边相切（二次贝塞尔只对直边相切）
+			const rr = rArr[nextIdx]
+			const k = 0.55 * rr
+			const c1 = { x: tan1[nextIdx]!.x + tan1Dir[nextIdx].x * k, y: tan1[nextIdx]!.y + tan1Dir[nextIdx].y * k }
+			const c2 = { x: tan2[nextIdx]!.x - tan2Dir[nextIdx].x * k, y: tan2[nextIdx]!.y - tan2Dir[nextIdx].y * k }
+			bezierTo(c1, c2, tan2[nextIdx]!)
+			cur = tan2[nextIdx]!
+			i = (tan2Edge[nextIdx] + 1) % n
+		} else {
+			lineTo(cur, pts[nextIdx])
+			cur = pts[nextIdx]
+			i = nextIdx
+		}
+		if (i === i0) break
+	}
+
+	return points
+}
+
+/**
+ * 忽略并集里的小凸起（delta）：圆头字重（边长）与运笔字重（字重）差异很小时，
+ * 连接处会产出「高度很小、转角明显」的微小凸起；把它们去掉，得到更连贯的轮廓。
+ * 只处理「靠近交点」的点，避免误删部件自身轮廓上的平滑弧点（如月牙弧）。
+ */
+const removeSmallBumps = (
+	pts: Array<{ x: number; y: number }>,
+	maxHeight: number,
+	junctionPoints?: Array<{ x: number; y: number }>,
+): Array<{ x: number; y: number }> => {
+	const n = pts.length
+	if (n < 4) return pts
+	const tol = 6
+	const out: Array<{ x: number; y: number }> = []
+	for (let i = 0; i < n; i++) {
+		const prev = pts[(i - 1 + n) % n]
+		const cur = pts[i]
+		const next = pts[(i + 1) % n]
+		// 高度：cur 到 prev-next 弦的距离
+		const dx = next.x - prev.x
+		const dy = next.y - prev.y
+		const len = Math.hypot(dx, dy) || 1
+		const height = Math.abs((cur.x - prev.x) * dy - (cur.y - prev.y) * dx) / len
+		// 转角
+		const d1x = prev.x - cur.x, d1y = prev.y - cur.y
+		const d2x = next.x - cur.x, d2y = next.y - cur.y
+		const l1 = Math.hypot(d1x, d1y) || 1, l2 = Math.hypot(d2x, d2y) || 1
+		const dotp = (d1x / l1) * (d2x / l2) + (d1y / l1) * (d2y / l2)
+		const turn = Math.acos(Math.max(-1, Math.min(1, -dotp))) * (180 / Math.PI)
+		// 只删除「靠近交点」的小凸起（高度小且转角明显）
+		const nearJunction = junctionPoints && junctionPoints.length
+			? junctionPoints.some((j) => Math.hypot(cur.x - j.x, cur.y - j.y) < tol)
+			: true
+		if (nearJunction && height < maxHeight && turn > 10) continue
+		out.push(cur)
+	}
+	return out.length >= 3 ? out : pts
+}
+
+/**
+ * 对多个部件做「仅连接处圆角」的平滑：
+ * 1. 求两两轮廓的交点（连接处）；
+ * 2. 并集得到整体轮廓；
+ * 3. 只对「靠近交点」的拐角做圆角（保护部件自身的顶点，如月牙尖）。
+ */
+const roundJunctionCorners = (pens: PenComponent[], radius: number): PenComponent | null => {
+	if (!pens || pens.length === 0 || radius <= 0) return null
+	if (pens.length === 1) return roundCorners(pens[0], radius)
+
+	try {
+		const paths = pens.map((p) => penComponentToPaperPath(p))
+
+		// 求两两交点
+		const junctions: Array<{ x: number; y: number }> = []
+		for (let i = 0; i < paths.length; i++) {
+			for (let j = i + 1; j < paths.length; j++) {
+				const inters = paths[i].getIntersections(paths[j])
+				for (const inter of inters) {
+					junctions.push({ x: inter.point.x, y: inter.point.y })
+				}
+			}
+		}
+
+		// 并集（及时移除中间结果，避免 paper 项目累积路径导致内存泄漏）
+		let merged: paper.PathItem = paths[0].clone()
+		for (let i = 1; i < paths.length; i++) {
+			const next = merged.unite(paths[i]) as paper.PathItem
+			if (next && next !== merged) {
+				merged.remove()
+				merged = next
+			}
+		}
+		for (const p of paths) p.remove()
+
+		const mergedPen = paperResultToPenComponent(merged as paper.PathItem)
+		if (merged) merged.remove()
+		if (!mergedPen) return null
+
+		// flatten + 只圆角交点附近
+		const path = penComponentToPaperPath(mergedPen)
+		path.flatten(0.8)
+		const pts: Array<{ x: number; y: number }> = []
+		for (const s of path.segments) {
+			pts.push({ x: s.point.x, y: s.point.y })
+		}
+		path.remove()
+
+		if (pts.length < 3) return mergedPen
+		const first = pts[0]
+		const last = pts[pts.length - 1]
+		if (Math.hypot(first.x - last.x, first.y - last.y) < 1e-6) pts.pop()
+		if (pts.length < 3) return mergedPen
+
+		// 忽略小 delta：只去掉「连接处」的小凸起（圆头字重≈运笔字重时产生的微小凸起），保留部件自身弧线
+		const cleanedPts = removeSmallBumps(pts, 6, junctions)
+
+		const roundedPoints = roundPolylineCorners(cleanedPts, radius, junctions)
+		if (!roundedPoints || roundedPoints.length < 4) return mergedPen
+
+		const comp = new PenComponent()
+		comp.points = roundedPoints
+		comp.isClosed = true
+		comp.contour = []
+		comp.preview = []
+		return comp
+	} catch (e) {
+		if (import.meta.env.DEV) {
+			console.warn('[PenComponentOps] roundJunctionCorners failed:', e)
+		}
+		return null
+	}
+}
+
+export { interpolateFromKeyframes, rotatePenComponent, flipPenComponent, rotateSkeleton, subtractOp, intersectOp, unionOp, subtractOpAll, roundCorners, roundJunctionCorners, paperResultToPenComponent, paperResultToPenComponents }
 export type { IKeyframe, IInterpolationResult, JointData }

@@ -348,11 +348,14 @@ export class CustomGlyph implements IInstance {
       console.log('[CustomGlyph.render] Rendering _components:', {
         _componentsCount: this._components.length,
         componentTypes: this._components.map((c: any) => c.type || 'unknown'),
+        ghosts: this._components.map((c: any) => ({ isGhost: !!c.isGhost, fillColor: c.fillColor })),
         isGlyphSkeleton,
       })
     }
     if (!isGlyphSkeleton) {
+    const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
     this._components.forEach((component: any, index: number) => {
+      if (isGhostComponent(component)) return // 幽灵子部件最后单独渲染
       if (component._postProcessed && component.contour?.length) {
         if (import.meta.env.DEV) { console.log('[render] drawEditContour glyph=' + this._glyph.name + ' offset=(' + offset.x + ',' + offset.y + ')') }
         this.drawEditContour(ctx, component.contour as IContour, offset, scale)
@@ -394,14 +397,6 @@ export class CustomGlyph implements IInstance {
     if (fontRenderStyle.value === 'black' || fill) {
       if (import.meta.env.DEV) {
         console.log(`[CustomGlyph.render] fill("nonzero") for "${this._glyph.name}", _components: ${this._components.length}`)
-        this._components.forEach((c: any, i: number) => {
-          const pts = c.points || []
-          if (pts.length >= 4) {
-            const x1 = pts[1].x - pts[0].x, y1 = pts[1].y - pts[0].y
-            const x2 = pts[2].x - pts[1].x, y2 = pts[2].y - pts[1].y
-            console.log(`  [${i}] pts=${pts.length} (${pts[0].x.toFixed(0)},${pts[0].y.toFixed(0)})→(${pts[1].x.toFixed(0)},${pts[1].y.toFixed(0)})→(${pts[2].x.toFixed(0)},${pts[2].y.toFixed(0)}) ${x1*y2 - y1*x2 > 0 ? 'CW' : 'CCW'}`)
-          }
-        })
       }
       ctx.fillStyle = '#000'
       ctx.fill("nonzero")
@@ -414,6 +409,22 @@ export class CustomGlyph implements IInstance {
       // 线框模式下，确保路径被清除，避免残留
       ctx.closePath()
     }
+
+    // 最后渲染幽灵子部件：虚线蓝色描边，叠加在并集之上（不填充，确保可见、可区分）
+    const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
+    this._components.forEach((component: any) => {
+      if (!isGhostComponent(component) || !component.render) return
+      ctx.beginPath()
+      ctx.setLineDash([6, 8])
+      component.render(canvas, {
+        offset,
+        scale: scale,
+        fillColor: component.fillColor || '#5b8def',
+      })
+      ctx.setLineDash([])
+      ctx.closePath()
+      ctx.beginPath()
+    })
   }
 
   /**
@@ -571,6 +582,7 @@ export class CustomGlyph implements IInstance {
 
     if (import.meta.env.DEV) {
       console.log(`[CG.render_grid] "${this._glyph.name}" gridComps=${gridComps.length} types=[${gridComps.map(c => c.type).join(',')}] useSkeletonGrid=${useSkeletonGrid}`)
+      console.log('[CG.render_grid] _components:', this._components.map((c: any) => ({ isGhost: !!c.isGhost, fillColor: c.fillColor, type: c.type })))
     }
     renderCanvas(gridComps, canvas, {
       needsBeginPath: needsBeginPath,
@@ -594,7 +606,9 @@ export class CustomGlyph implements IInstance {
           ctx.beginPath()
         }
         const fillColorForComps = fontRenderStyle.value === 'black' ? '#000' : (fillColor || '#000')
+        const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
         this._components.forEach((component: any) => {
+          if (isGhostComponent(component)) return // 幽灵子部件最后单独渲染
           if (component._postProcessed && component.contour?.length) {
             this.drawEditContour(ctx, component.contour as IContour, offset, scale)
           } else if (component.render) {
@@ -618,7 +632,9 @@ export class CustomGlyph implements IInstance {
           }
         })
       } else {
+        const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
         this._components.forEach((component: any) => {
+          if (isGhostComponent(component)) return // 幽灵子部件最后单独渲染
           if (component._postProcessed && component.contour?.length) {
             this.drawEditContour(ctx, component.contour as IContour, offset, scale)
           } else if (component.render_grid) {
@@ -672,6 +688,22 @@ export class CustomGlyph implements IInstance {
     } else {
       ctx.closePath()
     }
+
+    // 最后渲染幽灵子部件：虚线蓝色描边，叠加在并集之上（不填充，确保可见、可区分）
+    const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
+    this._components.forEach((component: any) => {
+      if (!isGhostComponent(component)) return
+      ctx.beginPath()
+      ctx.setLineDash([6, 8])
+      if (component.render) {
+        component.render(canvas, { offset, scale, fillColor: component.fillColor || '#5b8def' })
+      } else if (component.render_grid) {
+        component.render_grid(canvas, { offset, scale, grid, fillColor: component.fillColor || '#5b8def' })
+      }
+      ctx.setLineDash([])
+      ctx.closePath()
+      ctx.beginPath()
+    })
   }
 
   render_grid_forceUpdate(
@@ -731,7 +763,9 @@ export class CustomGlyph implements IInstance {
           }
         })
       } else {
+        const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
         this._components.forEach((component: any) => {
+          if (isGhostComponent(component)) return // 幽灵子部件最后单独渲染
           if (component._postProcessed && component.contour?.length) {
             this.drawEditContour(ctx, component.contour as IContour, offset, scale)
           } else if (component.render_grid) {
@@ -772,6 +806,22 @@ export class CustomGlyph implements IInstance {
     } else {
       ctx.closePath()
     }
+
+    // 最后渲染幽灵子部件：虚线蓝色描边，叠加在并集之上（不填充）
+    const isGhostComponent = (c: any) => c?.isGhost === true || c?.fillColor === '#5b8def'
+    this._components.forEach((component: any) => {
+      if (!isGhostComponent(component)) return
+      ctx.beginPath()
+      ctx.setLineDash([6, 8])
+      if (component.render) {
+        component.render(canvas, { offset, scale, fillColor: component.fillColor || '#5b8def' })
+      } else if (component.render_grid) {
+        component.render_grid(canvas, { offset, scale, grid, fillColor: component.fillColor || '#5b8def' })
+      }
+      ctx.setLineDash([])
+      ctx.closePath()
+      ctx.beginPath()
+    })
   }
 
   /**

@@ -249,6 +249,16 @@
               <ShapeSubtract16Filled />
             </n-icon></template>{{ t('panels.toolBar.boolean.subtract') }}
           </n-tooltip>
+          <n-tooltip trigger="hover" placement="bottom"><template #trigger>
+            <n-icon
+              class="tool-icon boolean-icon"
+              :class="{ 'selected': smoothConnectStore.active }"
+              size="24"
+              @click="handleSmoothConnectToggle"
+              @pointerup="handleSmoothConnectToggle">
+              <font-awesome-icon icon="fa-solid fa-bezier-curve" />
+            </n-icon></template>{{ t('panels.toolBar.smoothConnect') }}
+          </n-tooltip>
         </template>
 
         <!-- 高级编辑 + 信息按钮 - 仅在字符编辑模式显示，共用一个分隔（信息为 toggle，不抢占当前工具） -->
@@ -320,6 +330,7 @@ import { useDialogsStore } from '@/stores/dialogs'
 import { useGlyphStore } from '@/stores/glyph'
 import { useCharacterStore } from '@/stores/character'
 import { useProjectStore } from '@/stores/project'
+import { useSmoothConnectStore } from '@/stores/smoothConnect'
 import { EditStatus } from '@/core/types'
 import { isTauri } from '@/utils/env'
 // 深路径按需导入：@vicons/fluent 桶导入会把整个图标库打进 vite deps 预构建（约 12MB），
@@ -349,6 +360,7 @@ const dialogsStore = useDialogsStore()
 const glyphStore = useGlyphStore()
 const characterStore = useCharacterStore()
 const projectStore = useProjectStore()
+const smoothConnectStore = useSmoothConnectStore()
 
 const editStatus = computed(() => editorStore.editStatus)
 const tool = computed(() => toolStore.tool)
@@ -478,6 +490,19 @@ const _handleBooleanOp = (op: BooleanOp) => {
   window.dispatchEvent(new CustomEvent('editor-component-boolean', { detail: { operation: op } }))
 }
 const handleBooleanOp = createDebouncedHandler(_handleBooleanOp, 'ToolBar.booleanOp', (args: any) => args[0])
+
+// ---- 平滑连接工具：切换激活态（点击进入，再点退出），右侧面板展示选项 ----
+const _handleSmoothConnectToggle = () => {
+  if (smoothConnectStore.active) {
+    smoothConnectStore.deactivate()
+    // 退出后回到选择工具
+    if (toolStore.tool === 'smooth-connect') toolStore.setTool('select')
+  } else {
+    toolStore.setTool('smooth-connect')
+    smoothConnectStore.activate()
+  }
+}
+const handleSmoothConnectToggle = createDebouncedHandler(_handleSmoothConnectToggle, 'ToolBar.smoothConnectToggle')
 
 let cleanupProgrammingBridge: (() => void) | null = null
 onMounted(async () => {
