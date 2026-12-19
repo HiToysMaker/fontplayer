@@ -52,15 +52,15 @@
         :class="{ selected: editStatus === EditStatus.RadicalGlyphList }"
       >{{ t('panels.editorMain.radical') }}</span>
       <span
-        class="comp-glyph-list"
-        @click="handleTabChange(EditStatus.CompGlyphList)"
-        :class="{ selected: editStatus === EditStatus.CompGlyphList }"
-      >{{ t('panels.editorMain.comp') }}</span>
-      <span
         class="glyph-list"
         @click="handleTabChange(EditStatus.GlyphList)"
         :class="{ selected: editStatus === EditStatus.GlyphList }"
       >{{ t('panels.editorMain.glyph') }}</span>
+      <span
+        class="comp-glyph-list"
+        @click="handleTabChange(EditStatus.CompGlyphList)"
+        :class="{ selected: editStatus === EditStatus.CompGlyphList }"
+      >{{ t('panels.editorMain.comp') }}</span>
     </div>
   </div>
 </template>

@@ -1724,6 +1724,8 @@ const handleFormatGlyphComponent = () => {
         await nextTick()
         glyphStore.updateGlyphListFromEditFile()
       }
+      // 强制主画布同步重绘（否则格式化后需重新点选组件才刷新）
+      characterGridEditStore.bumpMainCanvasRerender()
       projectStore.markFileUnsaved(projectStore.selectedFile!.uuid)
     },
   })

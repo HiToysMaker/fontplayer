@@ -6,6 +6,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed, reactive } from 'vue'
 import type { ICustomGlyph, IGlyphComponent } from '@/core/types'
+import { executeGlyphScript } from '@/core/script/ScriptExecutor'
 import { useProjectStore } from './project'
 import { useEditorStore } from './editor'
 import { instanceManager } from '@/core/instance/InstanceManager'
@@ -371,6 +372,21 @@ export const useGlyphStore = defineStore('glyph', () => {
       if (isTopLevelPen && (editingGlyph.value.skeleton as any)?.skeletonBindData || isTopLevelPen && (editingGlyph.value.skeleton as any)?.glyphSkeletonBindData) {
         requestSkeletonRebindForEditingGlyph()
       }
+    }
+
+    // 嵌套子组件（如「平滑连接组」内的部件）参数变化时，直接重跑父字形脚本并 bump 预览 tick，
+    // 确保并集/平滑结果实时联动（顶层 deep watch 对嵌套 value 替换可能漏触发）
+    const isTopLevel = (editingGlyph.value.components || []).some((c) => c.uuid === uuid)
+    if (!isTopLevel && Object.keys(options).some((k) => k === 'value' || k === 'x' || k === 'y' || k === 'rotation')) {
+      const parent = (editingGlyph.value.components || []).find((c) =>
+        c.type === 'glyph' &&
+        Array.isArray((c.value as any)?.components) &&
+        (c.value as any).components.some((ch: any) => ch.uuid === uuid),
+      )
+      if (parent && parent.type === 'glyph') {
+        executeGlyphScript(parent.value as ICustomGlyph, parent.uuid)
+      }
+      programmingPreviewTick.value++
     }
 
     return true

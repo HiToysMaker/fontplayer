@@ -109,6 +109,7 @@ const getWebMenu = (): Array<IMenu> => {
 				{ label: tm('menus.templates.digits'), key: 'template-digits', click: (handlers: IHandlerMap) => { handlers['template-digits']() } },
 				{ label: tm('menus.templates.letters'), key: 'template-letters', click: (handlers: IHandlerMap) => { handlers['template-letters']() } },
 				{ label: tm('menus.templates.symbols'), key: 'template-symbols', click: (handlers: IHandlerMap) => { handlers['template-symbols']() } },
+				{ label: tm('menus.templates.parts'), key: 'template-parts', click: (handlers: IHandlerMap) => { handlers['template-parts']() } },
 				// 测试模板 / 图标模板: 仅 DEV 显示
 				...((import.meta as any).env.DEV ? [
 					{ label: tm('menus.templates.test'), key: 'template-test', click: (handlers: IHandlerMap) => { handlers['template-test']() } },

@@ -47,6 +47,7 @@ import { digits } from '@/templates/digits'
 import { symbols_en, symbols_zh } from '@/templates/symbols'
 import { strokes } from '@/templates/private/v1/strokes'
 import { paramsFromStroke, buildShiYanStrokeParameters } from '@/templates/private/v1/strokeParamBuilder'
+import { parts, paramsFromPart } from '@/templates/parts/parts'
 import { applyRestrictRuleMinMaxToGlyph } from '@/templates/config/restrict'
 import { ensureStrokeParamCompatibility } from '@/features/strokeStyleReplace'
 
@@ -661,6 +662,47 @@ export async function importTemplateTest(): Promise<void>{
   }, i18n.global.t('menus.templates.test')))
 }
 
+/**
+ * 字玩部件模板：从 public/templates/parts/<name>.js 加载 8 个部件脚本，
+ * 生成到 file.comp_glyphs（「部件」字形 tab）。重复导入同名同风格幂等刷新。
+ */
+export async function importTemplateParts(): Promise<void>{
+  return runTemplateImport(() => withWebBusy(async () => {
+
+  const projectStore = useProjectStore()
+  const editorStore = useEditorStore()
+  const file = projectStore.selectedFile
+  if (!file) return
+  ensureCompGlyphs(file)
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i]
+    const { name } = part
+    const uuid = genUUID()
+    const parameters = paramsFromPart(part)
+
+    const res = await fetch(getScriptUrl(`/templates/parts/${name}.js`), { cache: "no-store" })
+    const part_script = await res.text()
+    const glyph = createBaseGlyph(
+      name,
+      '字玩部件',
+      `function script_${uuid.replaceAll('-', '_')} (glyph, constants, FP) {\n${indentScriptBody(part_script)}\n}`,
+      parameters,
+    )
+    glyph.uuid = uuid
+
+    // 同名同风格幂等刷新
+    const existingIdx = (file.comp_glyphs as ICustomGlyph[]).findIndex(
+      (x) => x.name === name && (x.style ?? '') === (glyph.style ?? ''),
+    )
+    if (existingIdx !== -1) file.comp_glyphs!.splice(existingIdx, 1)
+    file.comp_glyphs!.push(glyph)
+  }
+  projectStore.markFileUnsaved(file.uuid)
+  editorStore.setEditStatus(EditStatus.CompGlyphList)
+
+  }, i18n.global.t('menus.templates.parts')))
+}
+
 export async function importTemplateIcons(): Promise<void>{
   return runTemplateImport(() => withWebBusy(async () => {
 
@@ -991,4 +1033,5 @@ export const templateHandlers: Record<string, () => Promise<void>> = {
   'template-symbols': importTemplateSymbols,
   'template-test': importTemplateTest,
   'template-icons': importTemplateIcons,
+  'template-parts': importTemplateParts,
 }

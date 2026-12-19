@@ -76,6 +76,7 @@ import { faFileCode } from '@fortawesome/free-solid-svg-icons/faFileCode'
 import { faCircleQuestion } from '@fortawesome/free-solid-svg-icons/faCircleQuestion'
 import { faQuestion } from '@fortawesome/free-solid-svg-icons/faQuestion'
 import { faShapes } from '@fortawesome/free-solid-svg-icons/faShapes'
+import { faBezierCurve } from '@fortawesome/free-solid-svg-icons/faBezierCurve'
 
 
 // 按需导入图标 - 从 @fortawesome/free-regular-svg-icons
@@ -127,7 +128,7 @@ if (!import.meta.env.DEV) {
   console.debug = noop
   console.warn = noop
 } else {
-  const PROBE_PREFIXES = ['[dragCost', '[dragProbe', '[memCensus', '[probe]', '[faceBox', '[InfoPanel']
+  const PROBE_PREFIXES = ['[dragCost', '[dragProbe', '[memCensus', '[probe]', '[faceBox', '[InfoPanel', '[CustomGlyph.render', '[CG.render']
   const fullLogs = (() => {
     try {
       return localStorage.getItem('debugConsole') === '1'
@@ -299,6 +300,7 @@ library.add(
 	faEllipsisVertical,
 	faTrash,
   faShapes,
+  faBezierCurve,
 )
 
 app.use(pinia)

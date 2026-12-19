@@ -2953,6 +2953,8 @@ const FP = {
 	get subtractOpAll() { return PenComponentOps.subtractOpAll },
 	get intersectOp() { return PenComponentOps.intersectOp },
 	get unionOp() { return PenComponentOps.unionOp },
+	get roundCorners() { return PenComponentOps.roundCorners },
+	get roundJunctionCorners() { return PenComponentOps.roundJunctionCorners },
 	SeededRandom,
 	seededRandom,
 	valueNoise,

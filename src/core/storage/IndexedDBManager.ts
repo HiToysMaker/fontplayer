@@ -245,6 +245,69 @@ export class IndexedDBManager {
   }
 
   /**
+   * 删除指定前缀下、但「不以 keepPrefix 开头」的记录。
+   * 用于清理其它工程的遗留数据（如 character_<otherFileUUID>_*，只保留当前工程的 character_<fileUUID>_*）。
+   */
+  async removeByPrefixExcept(
+    prefix: string,
+    keepPrefix: string,
+    onProgress?: (done: number, total: number) => void,
+  ): Promise<void> {
+    const raw = await this.getRawIdb()
+    if (raw) {
+      try {
+        await new Promise<void>((resolve, reject) => {
+          const tx = raw.idb.transaction(raw.storeName, 'readwrite')
+          const store = tx.objectStore(raw.storeName)
+          const range = IDBKeyRange.bound(prefix, `${prefix}\uffff`)
+          let deleted = 0
+          const countReq = store.count(range)
+          countReq.onsuccess = () => {
+            const total = countReq.result
+            if (onProgress) onProgress(0, total)
+            const req = store.openCursor(range)
+            req.onsuccess = () => {
+              const cursor = req.result
+              if (cursor) {
+                const key = String(cursor.key)
+                if (!key.startsWith(keepPrefix)) {
+                  cursor.delete()
+                  deleted++
+                  if (deleted % 20 === 0 && onProgress) onProgress(deleted, total)
+                }
+                cursor.continue()
+              } else if (onProgress) {
+                onProgress(deleted, total)
+              }
+            }
+            req.onerror = () => reject(req.error || new Error('removeByPrefixExcept cursor error'))
+          }
+          countReq.onerror = () => reject(countReq.error || new Error('removeByPrefixExcept count error'))
+          tx.oncomplete = () => resolve()
+          tx.onabort = () => reject(tx.error || new Error('removeByPrefixExcept transaction aborted'))
+          tx.onerror = () => reject(tx.error || new Error('removeByPrefixExcept transaction error'))
+        })
+        return
+      } catch (error) {
+        if (import.meta.env.DEV) {
+          console.warn('[IndexedDBManager] removeByPrefixExcept via raw IndexedDB failed, falling back to keys+chunked remove:', error)
+        }
+      }
+    }
+    const allKeys = await this.keys()
+    const target = allKeys.filter((k) => k.startsWith(prefix) && !k.startsWith(keepPrefix))
+    if (target.length > 0) {
+      if (onProgress) onProgress(0, target.length)
+      const CHUNK = 50
+      for (let i = 0; i < target.length; i += CHUNK) {
+        const slice = target.slice(i, i + CHUNK)
+        await Promise.all(slice.map((key) => this.remove(key)))
+        if (onProgress) onProgress(Math.min(i + CHUNK, target.length), target.length)
+      }
+    }
+  }
+
+  /**
    * 清空所有数据
    */
   async clear(): Promise<void> {

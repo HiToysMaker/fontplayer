@@ -361,11 +361,11 @@ export class CanvasManager {
   static async setRenderCache(uuid: string, imageData: ImageData): Promise<void> {
     // 添加到内存缓存
     this.addToMemoryCache(uuid, imageData)
-    
-    // 异步存储到 IndexedDB（不阻塞主线程）
-    this.saveToIndexedDB(uuid, imageData).catch(error => {
-      console.error(`Failed to save cache to IndexedDB for ${uuid}:`, error)
-    })
+
+    // 异步存储到 IndexedDB。此前是 fire-and-forget：快速滚动大工程（7000 字）时，
+    // 每字符 40KB 的 ImageData 写会无界堆积，滚动停止后仍持续写盘，导致持续发热。
+    // 改为 await 串行化：写入随渲染队列（每批 5 个）自然节流，不再堆积。
+    await this.saveToIndexedDB(uuid, imageData)
   }
   
   /**

@@ -40,6 +40,7 @@ export function createTemplateMenuHandlers(ctx: MenuHandlerContext): MenuHandler
     'template-symbols': () => runTemplate('template-symbols'),
     'template-test': () => runTemplate('template-test'),
     'template-icons': () => runTemplate('template-icons'),
+    'template-parts': () => runTemplate('template-parts'),
   }
 }
 

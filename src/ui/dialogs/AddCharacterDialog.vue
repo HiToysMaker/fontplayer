@@ -17,7 +17,7 @@
       </div>
     </div>
 
-    <div v-if="isTauri()" class="template-section">
+    <div class="template-section">
       <n-checkbox
         :checked="useTemplate"
         @click="handleToggleUseTemplate"
@@ -78,6 +78,11 @@ const useTemplate = ref(false)
 // Tauri WKWebView: input 聚焦时点击 checkbox 的 click 可能被 blur 吞掉或延迟派发，
 // 按项目约定同时绑定 click + pointerup 并防抖（防双重触发）
 const handleToggleUseTemplate = createDebouncedHandler(() => {
+  // 网页端：不勾选（使用默认模板仅桌面版支持），只在页面上方弹出提示
+  if (!isTauri()) {
+    message.warning(t('dialogs.addTextDialog.templateWebHint'), { duration: 120000 })
+    return
+  }
   useTemplate.value = !useTemplate.value
 }, 'AddCharacterDialog.useTemplate')
 const templateStyle = ref('字玩标准黑体')

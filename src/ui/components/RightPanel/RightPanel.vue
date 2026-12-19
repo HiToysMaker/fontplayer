@@ -29,7 +29,9 @@ import EffectParamsPanel from './paramsEditPanels/EffectParamsPanel.vue'
 import SkeletonPanel from './paramsEditPanels/SkeletonPanel.vue'
 import InfoPanel from './paramsEditPanels/InfoPanel.vue'
 import AdvancedEditPanel from './paramsEditPanels/AdvancedEditPanel.vue'
+import SmoothConnectPanel from './paramsEditPanels/SmoothConnectPanel.vue'
 import { useEffectStore } from '@/features/effects/effectStore'
+import { useSmoothConnectStore } from '@/stores/smoothConnect'
 
 const { t } = useI18n()
 
@@ -39,6 +41,8 @@ const { tool } = storeToRefs(toolStore)
 const editorStore = useEditorStore()
 const { infoPanelVisible, advancedEditPanelVisible } = storeToRefs(editorStore)
 const effectStore = useEffectStore()
+const smoothConnectStore = useSmoothConnectStore()
+const { active: smoothConnectActive } = storeToRefs(smoothConnectStore)
 
 // 信息/高级编辑面板自动让位：切换工具 / 激活效果滤镜 / 离开编辑态时收起（选中组件让位由 characterStore.setSelection 处理）
 watch(tool, () => {
@@ -84,6 +88,10 @@ if (import.meta.env.DEV) {
     />
     <advanced-edit-panel
       v-else-if="editStatus === EditStatus.Edit && advancedEditPanelVisible"
+    />
+    <!-- 平滑连接工具面板：编辑/字形编辑态下激活时展示 -->
+    <smooth-connect-panel
+      v-else-if="smoothConnectActive && (editStatus === EditStatus.Edit || editStatus === EditStatus.Glyph)"
     />
     <!-- 骨架提取面板 -->
     <skeleton-panel
