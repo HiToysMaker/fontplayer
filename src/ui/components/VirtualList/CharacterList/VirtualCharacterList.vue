@@ -766,11 +766,20 @@ const processRenderQueue = async () => {
   try {
     const characters = characterList.value
     const fontSettings = projectStore.selectedFile?.fontSettings
+    // 当前可见 UUID 快照：跳过已滚出可视区的字符。
+    // 快速滚动大工程时，若把「曾经可见」的字符全渲染完（7000 字）会持续高 CPU 发热；
+    // 只渲染当前仍在可视区的项，滚出后立刻跳过（重新可见时 scheduleRender 会再加回）。
+    const visibleUUIDs = new Set(visibleItems.value.map((c) => c.uuid))
     let processed = 0
     const maxBatch = 5 // 每批处理5个
     
     while (renderQueue.value.length > 0 && processed < maxBatch) {
       const uuid = renderQueue.value.shift()!
+      
+      // 已滚出可视区：跳过渲染
+      if (!visibleUUIDs.has(uuid)) {
+        continue
+      }
       
       // 从可见项中查找，如果不存在则从IndexedDB加载
       let character: ICharacterFileLite | null = visibleItems.value.find(c => c.uuid === uuid) || null

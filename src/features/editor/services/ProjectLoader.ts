@@ -115,7 +115,13 @@ export class ProjectLoader {
     // 预览渲染缓存按字符 uuid 键控（不区分工程），模板派生工程共享字符 uuid
     // 会恢复出其它工程的旧预览；打开工程时整体清空（内存 + IDB），列表重算
     const cacheTotal = await CanvasManager.countCachedRecords()
-    const initTotal = charTotal + cacheTotal
+    // 跨工程清理也要计入进度，否则进度条走完后还会卡在「清其它工程/轮廓缓存」上
+    const previewTotal = await indexedDBManager.countByPrefix('preview_')
+    const contourTotal = await indexedDBManager.countByPrefix('contour_')
+    // 其它工程的字符数据 = 全部 character_* 减去当前工程（两者都是 O(1) 索引计数，避免全量游标扫描）
+    const allCharTotal = await indexedDBManager.countByPrefix('character_')
+    const otherCharTotal = Math.max(0, allCharTotal - charTotal)
+    const initTotal = charTotal + cacheTotal + previewTotal + contourTotal + otherCharTotal
     if (initTotal > 0) {
       const store = this.projectStore
       store.loadingTotal = initTotal
@@ -134,6 +140,29 @@ export class ProjectLoader {
         this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
       }
     })
+    done += cacheTotal
+    // 清理跨工程遗留数据：
+    // 1. 轮廓/预览缓存（preview_/contour_）按字符 uuid 键控、不区分工程，模板派生工程共享 uuid，
+    //    会错恢复出其它工程的旧预览，打开工程时整体清空；
+    // 2. 其它工程的字符数据（character_<otherFileUUID>_*），避免多工程编辑时 IndexedDB 无限增长。
+    await indexedDBManager.removeByPrefix('preview_', (d, total) => {
+      if (initTotal > 0 && total > 0) {
+        this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
+      }
+    })
+    done += previewTotal
+    await indexedDBManager.removeByPrefix('contour_', (d, total) => {
+      if (initTotal > 0 && total > 0) {
+        this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
+      }
+    })
+    done += contourTotal
+    await indexedDBManager.removeByPrefixExcept('character_', `character_${fileUuid}_`, (d, total) => {
+      if (initTotal > 0 && total > 0) {
+        this.updateProgress(done + d, t('panels.loading.clearingCache', { done: d, total }))
+      }
+    })
+    done += otherCharTotal
     // 打开工程一律不读应用缓存：清掉本工程的应用快照/字体副本/草稿，
     // 应用列表只以工程文件内保存的 applications 为准
     await clearProjectApplicationCaches(fileUuid)
