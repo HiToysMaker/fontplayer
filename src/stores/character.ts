@@ -235,6 +235,9 @@ export const useCharacterStore = defineStore('character', () => {
   function clearCharacterGlyphPlacementEditingMarks() {
     for (const id of markedGlyphPlacementUUIDsForCharacterEdit.value) {
       instanceManager.unmarkEditing(id)
+      // 释放临时实例标记：placement 实例往往在渲染/脚本执行时被 acquireTemporaryInstance 标记为临时，
+      // 只 unmark 不 release 会一直占池（排在 LRU 淘汰末位），频繁切换字符时加剧池内抖动 → 触发脚本重建。
+      instanceManager.releaseTemporaryInstance(id)
     }
     markedGlyphPlacementUUIDsForCharacterEdit.value = []
   }

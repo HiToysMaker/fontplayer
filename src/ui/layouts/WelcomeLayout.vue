@@ -242,7 +242,7 @@ const handleImportFont = createDebouncedHandler(_handleImportFont, 'WelcomeLayou
 
 const _handleImportTemplate = async () => {
   if (!isTauri()) {
-    message.warning(t('welcome.template.webOnlyHint'))
+    message.warning(t('welcome.template.webOnlyHint'), { duration: 120000 })
     return
   }
   try {

@@ -120,6 +120,7 @@ const dialogs = {
 			batchAddChars: '批量添加字符',
 			batchAddCharsTip: '选择一个包含所有需要添加字符的 .txt 文本文件，文件中字符将去重后批量导入字库。',
 			viewSelectedChars: '查看已选字符',
+			templateWebHint: '网页版不支持使用默认模板功能，请下载桌面版客户端使用。',
 		},
 		addGlyphDialog: {
 			title: '添加字形',
@@ -617,6 +618,7 @@ const dialogs = {
 			batchAddChars: 'Batch Add Characters',
 			batchAddCharsTip: 'Select a .txt file containing all characters to add. Characters will be deduplicated and imported in batch.',
 			viewSelectedChars: 'View Selected Characters',
+			templateWebHint: 'The "Use Default Template" feature is not supported in the web version. Please download the desktop app to use it.',
 		},
 		addGlyphDialog: {
 			title: 'Add Glyph',

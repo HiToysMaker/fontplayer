@@ -518,7 +518,7 @@ function runRenderCanvasSync() {
 
   const useOverlay =
     !!draggingUUID &&
-    components.length > 8 &&
+    components.length > 1 &&
     !layoutTransformGrid.value &&
     !editingCharacter.value?.info?.useSkeletonGrid
 
@@ -941,6 +941,8 @@ onUnmounted(() => {
   // 清理拟合预览 overlay
   removeFitPreviewOverlay()
   clearPolygonToPenPreview()
+  // 清理拖拽叠加层 canvas（拖拽中途退出编辑时避免悬空引用）
+  removeDragOverlay()
   // 清理骨架渲染事件监听
   window.removeEventListener('editor-skeleton-render', onSkeletonRender)
   // 清理骨架自由编辑状态，避免退出后再进入时残留状态
@@ -975,6 +977,11 @@ onUnmounted(() => {
     // 被写回列表/IDB，列表预览与再次进入时的参数不一致。
     const ch = (characterStore as any).editingCharacter as ICharacterFileLite | null
     const exitingUUID = editingCharacterUUID
+    // 同步释放字符实例与编辑标记（不能放进 scheduleIdle）：
+    // 快速切换 A→B 时，idle 回调会被下方守卫跳过，导致 A 的 editing 标记与 Character 实例永久泄漏；
+    // 且 InstanceManager.cleanupPool 会跳过所有 editing 实例，从而绕过 maxPoolSize=50 的 LRU 上限，池子只增不减。
+    instanceManager.unmarkEditing(exitingUUID)
+    instanceManager.releaseInstance(exitingUUID)
     // 返回字符列表时的脚本重算较重（梵高笔触丛等），改为放到空闲时间执行：
     // 让列表先用旧内容即时显示（不再被全屏 loading 阻塞 1-2s），后台再重算并更新单个字符预览。
     const scheduleIdle = (cb: () => void) => {
@@ -985,7 +992,7 @@ onUnmounted(() => {
       }
     }
     scheduleIdle(() => {
-      // 空闲回调前用户已重新进入编辑，则跳过（避免误重置新编辑状态）
+      // 空闲回调前用户已重新进入编辑，则跳过数据写回（字符实例已在上方同步释放）
       if ((characterStore as any).editingCharacterUUID !== exitingUUID) return
       // 先执行字符脚本（生成字形组件），再执行字形脚本
       if (ch?.script) {
@@ -1000,8 +1007,6 @@ onUnmounted(() => {
           console.error('[CharacterEditor] rebuildCharacterListPreviewAfterExitEdit', e)
         }
       })
-      instanceManager.unmarkEditing(exitingUUID)
-      instanceManager.releaseInstance(exitingUUID)
       ;(characterStore as any).resetEditCharacterFile()
     })
   }

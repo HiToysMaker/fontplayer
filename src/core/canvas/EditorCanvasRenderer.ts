@@ -417,6 +417,13 @@ export function renderCanvas(
         }
       }
 
+      // 无脚本且无骨架的字形（如「格式化字形组件」）：executeGlyphScript 只会 clear() 而不会重新填充，
+      // _components 永远为空 → needsScriptExecution 永远为 true → 每帧重复 clear + 空跑脚本。
+      const hasScript = !!(glyphValue.script || (glyphValue as ICustomGlyph).script_reference)
+      if (!hasScript && !hasSkeleton) {
+        needsScriptExecution = false
+      }
+
       if (import.meta.env.DEV) {
         console.log('[EditorCanvasRenderer] Checking script execution:', {
           instanceKey,
