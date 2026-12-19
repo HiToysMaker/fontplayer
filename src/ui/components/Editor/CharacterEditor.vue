@@ -974,11 +974,19 @@ onUnmounted(() => {
     // 离开前用已提交的全局常量重算顶层字形脚本，避免「未提交草稿」或仅局部重算导致的内存几何
     // 被写回列表/IDB，列表预览与再次进入时的参数不一致。
     const ch = (characterStore as any).editingCharacter as ICharacterFileLite | null
-    // 返回字符列表时的脚本重算较重（梵高笔触丛等），先显示 loading，
-    // 下一帧再执行同步重计算，避免界面卡住无反馈
-    projectStore.loading = true
-    projectStore.loadingMessage = i18n.global.t('panels.loading.updatingCharacterPreview')
-    requestAnimationFrame(() => {
+    const exitingUUID = editingCharacterUUID
+    // 返回字符列表时的脚本重算较重（梵高笔触丛等），改为放到空闲时间执行：
+    // 让列表先用旧内容即时显示（不再被全屏 loading 阻塞 1-2s），后台再重算并更新单个字符预览。
+    const scheduleIdle = (cb: () => void) => {
+      if ('requestIdleCallback' in window) {
+        ;(window as any).requestIdleCallback(cb, { timeout: 3000 })
+      } else {
+        setTimeout(cb, 80)
+      }
+    }
+    scheduleIdle(() => {
+      // 空闲回调前用户已重新进入编辑，则跳过（避免误重置新编辑状态）
+      if ((characterStore as any).editingCharacterUUID !== exitingUUID) return
       // 先执行字符脚本（生成字形组件），再执行字形脚本
       if (ch?.script) {
         executeCharacterScript(ch, ch.uuid)
@@ -987,19 +995,14 @@ onUnmounted(() => {
       ;(characterStore as any).updateCharacterListFromEditFile()
 
 
-      void rebuildCharacterListPreviewAfterExitEdit(editingCharacterUUID).catch((e) => {
+      void rebuildCharacterListPreviewAfterExitEdit(exitingUUID).catch((e) => {
         if (import.meta.env.DEV) {
           console.error('[CharacterEditor] rebuildCharacterListPreviewAfterExitEdit', e)
         }
       })
-      instanceManager.unmarkEditing(editingCharacterUUID)
-      instanceManager.releaseInstance(editingCharacterUUID)
+      instanceManager.unmarkEditing(exitingUUID)
+      instanceManager.releaseInstance(exitingUUID)
       ;(characterStore as any).resetEditCharacterFile()
-      // 等下一帧绘制完成后再关闭 loading
-      requestAnimationFrame(() => {
-        projectStore.loading = false
-        projectStore.loadingMessage = ''
-      })
     })
   }
 })
